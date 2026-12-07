@@ -1,0 +1,683 @@
+# Aspire tutorial finder and full index (build 2026-11-30)
+
+## Coverage
+
+| Version | Watched | Transcript | Description | Unavailable | Total |
+|---|---|---|---|---|---|
+| V12.5 | 18 | 3 | 123 | 0 | 144 |
+| V10.5 | 0 | 6 | 3 | 0 | 9 |
+| V10 | 0 | 58 | 25 | 0 | 83 |
+| All | 18 | 67 | 151 | 0 | 236 |
+
+- Official V12.5 Aspire videos covered: **142/142**.
+- Watched in full or in part (audio + screen): **18** official V12.5 videos; two of them only partly (the two-sided project copy breaks after about 2:23, the import/export 3D copy after about 5:33).
+- V10/V10.5 tutorials come from Vectric's V10 and V10.5 YouTube playlists. The local V10.0 Tutorial Browser list (101 categories / 86 tailored-learning items) is not published online; send its Index.html to reconcile item by item.
+- Some V10 transcripts were rate-limited or unavailable. Those step files are built from the description, bookmarks and V10.0 manual and are marked "description".
+- Dwi's controller and post-processor are not confirmed; every output step ends at the post test gate.
+
+## Best tutorials per feature (top 5)
+
+### Job Setup (single, double, rotary) (39 matches)
+- V10 · transcript · **Interface Guide** → `V10__interface-guide.md` · 10.5: likely same
+- V10 · transcript · **Introduction to Two Sided Machining** → `V10__introduction-to-two-sided-machining.md` · 10.5: likely same
+- V12.5 · description · 21:02 · **How to add a clearance tool to your v-carving in Vectric VCarve & Aspire** → `V12.5__how-to-add-a-clearance-tool-to-your-v-carving.md` · 10.5: same
+- V12.5 · description · 10:44 · **Introduction to wrapped rotary** → `V12.5__introduction-to-wrapped-rotary.md` · 10.5: same
+- V12.5 · description · 9:17 · **Introduction to two-sided machining** → `V12.5__introduction-to-two-sided-machining.md` · 10.5: same
+
+### Interface, views and navigation (50 matches)
+- V10 · transcript · **Interface Guide** → `V10__interface-guide.md` · 10.5: likely same
+- V12.5 · description · 18:02 · **How to Preview Toolpaths** → `V12.5__how-to-preview-toolpaths.md` · 10.5: same
+- V12.5 · description · 13:35 · **How to use the interface** → `V12.5__how-to-use-the-interface.md` · 10.5: differs
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Working with Job Templates** → `V10.5__working-with-job-templates.md` · 10.5: same
+- V10 · transcript · **Bulls Head** → `V10__bulls-head.md` · 10.5: likely same
+
+### Import vectors (DXF, SVG, PDF) (24 matches)
+- V12.5 · description · 14:08 · **How to import vectors and create profile toolpaths in Vectric software** → `V12.5__import-vectors-and-create-profile-toolpaths.md` · 10.5: differs
+- V10 · transcript · **Importing 3D Toolpaths** → `V10__importing-3d-toolpaths.md` · 10.5: likely same
+- V10 · transcript · **Child's Name Plaque** → `V10__childs-name-plaque.md` · 10.5: likely same
+- V10 · transcript · **Working With Imported Vectors Guide** → `V10__working-with-imported-vectors-guide.md` · 10.5: likely same
+- V10 · transcript · **Raised Panel Door** → `V10__raised-panel-door.md` · 10.5: likely same
+
+### Bitmap tracing (24 matches)
+- V12.5 · description · 8:50 · **How to trace a bitmap** → `V12.5__how-to-trace-a-bitmap.md` · 10.5: same
+- V12.5 · description · 3:19 · **How to edit bitmaps** → `V12.5__how-to-edit-bitmaps.md` · 10.5: same
+- V10 · transcript · **Image to Vector Logo** → `V10__image-to-vector-logo.md` · 10.5: likely same
+- V10 · transcript · **US Buckle** → `V10__us-buckle.md` · 10.5: likely same
+- V10 · transcript · **Lithophane Creation** → `V10__lithophane-creation.md` · 10.5: likely same
+
+### Text tools (39 matches)
+- V10 · transcript · **Introduction to Rotary Wrapped Text** → `V10__introduction-to-rotary-wrapped-text.md` · 10.5: likely same
+- V12.5 · description · 2:03 · **How to convert text to curves** → `V12.5__how-to-convert-text-to-curves.md` · 10.5: same
+- V12.5 · description · 4:20 · **How to create text in a box** → `V12.5__how-to-create-text-in-a-box.md` · 10.5: same
+- V12.5 · description · 7:52 · **How to create text** → `V12.5__how-to-create-text.md` · 10.5: same
+- V12.5 · description · 8:10 · **How to wrap text on a curve** → `V12.5__how-to-wrap-text-on-a-curve.md` · 10.5: same
+
+### Drawing shapes and polylines (63 matches)
+- V10.5 · transcript · **Introduction to Drawing** → `V10.5__introduction-to-drawing.md` · 10.5: same
+- V10 · transcript · **Introduction To Drawing Vectors** → `V10__introduction-to-drawing-vectors.md` · 10.5: likely same
+- V12.5 · description · 4:09 · **How to draw a circle** → `V12.5__how-to-draw-a-circle.md` · 10.5: same
+- V12.5 · description · 5:09 · **How to draw an ellipse** → `V12.5__how-to-draw-an-ellipse.md` · 10.5: same
+- V12.5 · description · 7:13 · **How to draw a rectangle** → `V12.5__how-to-draw-a-rectangle.md` · 10.5: same
+
+### Node editing (16 matches)
+- V12.5 · watched · 11:14 · **How to node edit vectors** → `V12.5__how-to-node-edit-vectors.md` · 10.5: differs
+- V10 · transcript · **Lily Leaf Molding** → `V10__lily-leaf-molding.md` · 10.5: likely same
+- V10 · transcript · **Image to Vector Logo** → `V10__image-to-vector-logo.md` · 10.5: likely same
+- V10 · transcript · **US Buckle** → `V10__us-buckle.md` · 10.5: likely same
+- V10 · transcript · **VCarve Toolpath Guide** → `V10__vcarve-toolpath-guide.md` · 10.5: likely same
+
+### Trim and snipping (6 matches)
+- V12.5 · watched · 7:04 · **How to trim vectors** → `V12.5__how-to-trim-vectors.md` · 10.5: differs
+- V10 · description · **Gothic Quatrefoil** → `V10__gothic-quatrefoil.md` · 10.5: likely same
+- V10 · transcript · **Child's Name Plaque** → `V10__childs-name-plaque.md` · 10.5: likely same
+- V10 · transcript · **Lily Leaf Molding** → `V10__lily-leaf-molding.md` · 10.5: likely same
+- V10 · transcript · **Mantel Assembly** → `V10__mantel-assembly.md` · 10.5: likely same
+
+### Join vectors (6 matches)
+- V12.5 · watched · 5:04 · **How to join vectors** → `V12.5__how-to-join-vectors.md` · 10.5: same
+- V10 · transcript · **Lily Leaf Molding** → `V10__lily-leaf-molding.md` · 10.5: likely same
+- V10 · transcript · **Working With Imported Vectors Guide** → `V10__working-with-imported-vectors-guide.md` · 10.5: likely same
+- V10 · transcript · **Rocket Nameplate** → `V10__rocket-nameplate.md` · 10.5: likely same
+- V10 · transcript · **Child's Name Plaque** → `V10__childs-name-plaque.md` · 10.5: likely same
+
+### Fillets (3 matches)
+- V12.5 · watched · 7:52 · **How to create fillets** → `V12.5__how-to-create-fillets.md` · 10.5: differs
+- V10 · description · **3 Legged Table** → `V10__3-legged-table.md` · 10.5: likely same
+- V10 · transcript · **Child's Name Plaque** → `V10__childs-name-plaque.md` · 10.5: likely same
+
+### Offset vectors (20 matches)
+- V12.5 · description · 03:00 · **How to Offset Components** → `V12.5__how-to-offset-components.md` · 10.5: same
+- V12.5 · watched · 4:35 · **How to offset vectors** → `V12.5__how-to-offset-vectors.md` · 10.5: differs
+- V10 · transcript · **Bulls Head** → `V10__bulls-head.md` · 10.5: likely same
+- V10 · transcript · **Rocket Nameplate** → `V10__rocket-nameplate.md` · 10.5: likely same
+- V10 · transcript · **Raised Panel Door** → `V10__raised-panel-door.md` · 10.5: likely same
+
+### Weld, subtract, overlap (14 matches)
+- V12.5 · watched · 2:55 · **How to weld, subtract and overlap vectors** → `V12.5__weld-subtract-and-overlap-vectors.md` · 10.5: same
+- V10 · transcript · **Teddy Bear Head** → `V10__teddy-bear-head.md` · 10.5: likely same
+- V10 · transcript · **Child's Name Plaque** → `V10__childs-name-plaque.md` · 10.5: likely same
+- V10 · transcript · **VCarve Toolpath Guide** → `V10__vcarve-toolpath-guide.md` · 10.5: likely same
+- V10 · description · **Gothic Quatrefoil** → `V10__gothic-quatrefoil.md` · 10.5: likely same
+
+### Vector boundary (24 matches)
+- V12.5 · description · 02:57 · **How to Create a Vector Boundary Around Your Components** → `V12.5__how-to-create-a-vector-boundary-around-your-components.md` · 10.5: same
+- V12.5 · watched · 2:38 · **How to create vector boundaries around vectors** → `V12.5__create-vector-boundaries-around-vectors.md` · 10.5: same
+- V12.5 · transcript · 24:02 · **How to slice a model** → `V12.5__how-to-slice-a-model.md` · 10.5: differs
+- V10 · transcript · **Shell Sign** → `V10__shell-sign.md` · 10.5: likely same
+- V10 · transcript · **Teddy Bear Head** → `V10__teddy-bear-head.md` · 10.5: likely same
+
+### Align, array, copy and transform (50 matches)
+- V12.5 · description · 5:15 · **How to distort objects** → `V12.5__how-to-distort-objects.md` · 10.5: same
+- V12.5 · description · 4:33 · **How to move objects** → `V12.5__how-to-move-objects.md` · 10.5: differs
+- V12.5 · description · 4:15 · **How to align objects** → `V12.5__how-to-align-objects.md` · 10.5: same
+- V12.5 · description · 4:15 · **How to mirror objects** → `V12.5__how-to-mirror-objects.md` · 10.5: same
+- V12.5 · description · 3:53 · **How to rotate objects** → `V12.5__how-to-rotate-objects.md` · 10.5: differs
+
+### Layers (22 matches)
+- V10 · transcript · **Layer Guide** → `V10__layer-guide.md` · 10.5: likely same
+- V12.5 · watched · 24:26 · **How to use layers** → `V12.5__how-to-use-layers.md` · 10.5: differs
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Working with Job Templates** → `V10.5__working-with-job-templates.md` · 10.5: same
+- V10 · transcript · **Child's Name Plaque** → `V10__childs-name-plaque.md` · 10.5: likely same
+- V10 · transcript · **Working With Imported Vectors Guide** → `V10__working-with-imported-vectors-guide.md` · 10.5: likely same
+
+### Vector Validator and cleanup (10 matches)
+- V12.5 · description · 9:08 · **How to use the vector validator** → `V12.5__how-to-use-the-vector-validator.md` · 10.5: same
+- V12.5 · description · 5:26 · **How to fit curves to vectors** → `V12.5__how-to-fit-curves-to-vectors.md` · 10.5: same
+- V10 · transcript · **VCarve Toolpath Guide** → `V10__vcarve-toolpath-guide.md` · 10.5: likely same
+- V12.5 · description · 26:37 · **How to use the VCarve toolpath** → `V12.5__how-to-use-the-vcarve-toolpath.md` · 10.5: same
+- V12.5 · watched · 5:04 · **How to join vectors** → `V12.5__how-to-join-vectors.md` · 10.5: same
+
+### Nesting (8 matches)
+- V12.5 · description · 29:51 · **How to nest cabinets for production** → `V12.5__how-to-nest-cabinets-for-production.md` · 10.5: unknown
+- V10 · description · **Nesting Guide** → `V10__nesting-guide.md` · 10.5: likely same
+- V12.5 · watched · 22:10 · **How to use the nesting tool** → `V12.5__how-to-use-the-nesting-tool.md` · 10.5: differs
+- V12.5 · description · 19:08 · **How to create a Template for Cabinet Import in Vectric’s Advanced Machining Module** → `V12.5__amm-template.md` · 10.5: not in 10.5
+- V10 · description · **Nested Cabinet Files** → `V10__nested-cabinet-files.md` · 10.5: likely same
+
+### Plate Production (batch plates/badges) (12 matches)
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Working with Job Templates** → `V10.5__working-with-job-templates.md` · 10.5: same
+- V12.5 · description · 16:12 · **How to use job templates** → `V12.5__how-to-use-job-templates.md` · 10.5: same
+- V12.5 · description · 19:08 · **How to create a Template for Cabinet Import in Vectric’s Advanced Machining Module** → `V12.5__amm-template.md` · 10.5: not in 10.5
+- V10 · description · **Plate Production Guide** → `V10__plate-production-guide.md` · 10.5: same
+- V12.5 · watched · 21:27 · **How to use the plate production tool** → `V12.5__how-to-use-the-plate-production-tool.md` · 10.5: differs
+
+### Dimensions, measure, guides and snapping (45 matches)
+- V10 · transcript · **Interface Guide** → `V10__interface-guide.md` · 10.5: likely same
+- V12.5 · description · 8:22 · **How to add dimensions to your drawings** → `V12.5__add-dimensions-to-your-drawings.md` · 10.5: same
+- V12.5 · description · 4:52 · **How to use the snapping options** → `V12.5__how-to-use-the-snapping-options.md` · 10.5: differs
+- V12.5 · description · 4:04 · **How to use the measure tool** → `V12.5__how-to-use-the-measure-tool.md` · 10.5: same
+- V12.5 · description · 19:30 · **How to use guides and snap grid** → `V12.5__how-to-use-guides-and-snap-grid.md` · 10.5: same
+
+### Material Setup (52 matches)
+- V12.5 · description · 09:49 · **How to set-up your material** → `V12.5__how-to-set-up-your-material.md` · 10.5: same
+- V10 · transcript · **Import Flower Model** → `V10__import-flower-model.md` · 10.5: likely same
+- V10 · transcript · **Shell Sign** → `V10__shell-sign.md` · 10.5: likely same
+- V10 · transcript · **Teddy Bear Head** → `V10__teddy-bear-head.md` · 10.5: likely same
+- V10 · transcript · **Tool Database Guide** → `V10__tool-database-guide.md` · 10.5: likely same
+
+### Tool Database (36 matches)
+- V10 · transcript · **Tool Database Guide** → `V10__tool-database-guide.md` · 10.5: likely same
+- V12.5 · description · 16:18 · **How to use the tool database** → `V12.5__how-to-use-the-tool-database.md` · 10.5: same
+- V12.5 · description · 08:19 · **How to use your Online Tool Database** → `V12.5__how-to-use-your-online-tool-database.md` · 10.5: not in 10.5
+- V12.5 · watched · 5:24 · **How to create a Form Tool in the Tool Database** → `V12.5__how-to-create-a-form-tool-in-the-tool-database.md` · 10.5: unknown
+- V10 · transcript · **Raised Panel Door** → `V10__raised-panel-door.md` · 10.5: likely same
+
+### 2D Profile (cut-outs) (57 matches)
+- V12.5 · description · 14:08 · **How to import vectors and create profile toolpaths in Vectric software** → `V12.5__import-vectors-and-create-profile-toolpaths.md` · 10.5: differs
+- V12.5 · description · 18:14 · **How to use the profile toolpath** → `V12.5__how-to-use-the-profile-toolpath.md` · 10.5: same
+- V10 · transcript · **Profile Toolpath Guide** → `V10__profile-toolpath-guide.md` · 10.5: likely same
+- V12.5 · description · 16:58 · **How to model a shape with a custom profile** → `V12.5__model-a-shape-with-a-custom-profile.md` · 10.5: not in 10.5
+- V10 · transcript · **Open Sign** → `V10__open-sign.md` · 10.5: likely same
+
+### Pocket (25 matches)
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Pocket Toolpath Guide 2D Toolpaths** → `V10.5__pocket-toolpath-guide-2d-toolpaths.md` · 10.5: differs
+- V10 · transcript · **Pocket Toolpath Guide** → `V10__pocket-toolpath-guide.md` · 10.5: differs
+- V12.5 · description · 17:38 · **How to use the pocket toolpath** → `V12.5__how-to-use-the-pocket-toolpath.md` · 10.5: same
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Thread Milling Toolpath Guide 2D Toolpaths** → `V10.5__thread-milling-toolpath-guide.md` · 10.5: same
+- V10 · transcript · **Importing 3D Toolpaths** → `V10__importing-3d-toolpaths.md` · 10.5: likely same
+
+### Drilling (9 matches)
+- V12.5 · description · 07:09 · **How to use the drilling toolpath** → `V12.5__how-to-use-the-drilling-toolpath.md` · 10.5: same
+- V12.5 · description · 16:19 · **How to use the Drill Bank Feature in Vectric’s Advanced Machining Module** → `V12.5__amm-drill-bank.md` · 10.5: not in 10.5
+- V10 · transcript · **Open Sign** → `V10__open-sign.md` · 10.5: likely same
+- V10 · transcript · **Vectophone** → `V10__vectophone.md` · 10.5: same
+- V12.5 · description · 21:02 · **How to add a clearance tool to your v-carving in Vectric VCarve & Aspire** → `V12.5__how-to-add-a-clearance-tool-to-your-v-carving.md` · 10.5: same
+
+### V-Carve (23 matches)
+- V10 · transcript · **PhotoVCarve Strategy** → `V10__photovcarve-strategies.md` · 10.5: likely same
+- V10 · transcript · **VCarve Toolpath Guide** → `V10__vcarve-toolpath-guide.md` · 10.5: likely same
+- V12.5 · description · 21:02 · **How to add a clearance tool to your v-carving in Vectric VCarve & Aspire** → `V12.5__how-to-add-a-clearance-tool-to-your-v-carving.md` · 10.5: same
+- V12.5 · description · 23:42 · **How to create a v-carved sign in Vectric software** → `V12.5__how-to-create-a-v-carved-sign.md` · 10.5: same
+- V12.5 · description · 20:15 · **How to use the PhotoVCarve toolpath** → `V12.5__how-to-use-the-photovcarve-toolpath.md` · 10.5: same
+
+### Prism (1 matches)
+- V12.5 · watched · 2:11 · **How to use the prism toolpath** → `V12.5__how-to-use-the-prism-toolpath.md` · 10.5: same
+
+### Fluting (5 matches)
+- V10 · transcript · **Fluting Toolpath Guide** → `V10__fluting-toolpath-guide.md` · 10.5: likely same
+- V10 · transcript · **Creating a Fluted Column** → `V10__creating-a-fluted-column.md` · 10.5: likely same
+- V12.5 · description · 18:09 · **How to use the fluting toolpath** → `V12.5__how-to-use-the-fluting-toolpath.md` · 10.5: same
+- V12.5 · description · 10:38 · **How to create a fluted column** → `V12.5__how-to-create-a-fluted-column.md` · 10.5: same
+- V10 · description · **Creating a Column** → `V10__creating-a-column-3d.md` · 10.5: likely same
+
+### Moulding toolpath (4 matches)
+- V12.5 · description · 19:02 · **How to use the moulding toolpath** → `V12.5__how-to-use-the-moulding-toolpath.md` · 10.5: differs
+- V10 · description · **Moulding Toolpath Guide** → `V10__moulding-toolpath-guide.md` · 10.5: likely same
+- V10 · transcript · **Lily Leaf Molding** → `V10__lily-leaf-molding__xFpJQjzQvgU.md` · 10.5: likely same
+- V10 · transcript · **Lily Leaf Molding** → `V10__lily-leaf-molding.md` · 10.5: likely same
+
+### Inlay (3 matches)
+- V10 · transcript · **Auto Inlay Toolpath Guide** → `V10__auto-inlay-toolpath-guide.md` · 10.5: same
+- V12.5 · description · 14:43 · **How to use the auto inlay toolpath** → `V12.5__how-to-use-the-auto-inlay-toolpath.md` · 10.5: same
+- V12.5 · description · 14:48 · **How to use the VCarve inlay toolpath** → `V12.5__how-to-use-the-vcarve-inlay-toolpath.md` · 10.5: not in 10.5
+
+### Chamfer (4 matches)
+- V12.5 · description · 21:44 · **How to use the chamfer toolpath** → `V12.5__how-to-use-the-chamfer-toolpath.md` · 10.5: same
+- V10.5 · description · **Vectric V10.5 Tutorials | Chamfer Toolpath Guide 2.5D Toolpaths** → `V10.5__chamfer-toolpath-guide.md` · 10.5: same
+- V12.5 · description · 21:02 · **How to add a clearance tool to your v-carving in Vectric VCarve & Aspire** → `V12.5__how-to-add-a-clearance-tool-to-your-v-carving.md` · 10.5: same
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Thread Milling Toolpath Guide 2D Toolpaths** → `V10.5__thread-milling-toolpath-guide.md` · 10.5: same
+
+### Thread milling (2 matches)
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Thread Milling Toolpath Guide 2D Toolpaths** → `V10.5__thread-milling-toolpath-guide.md` · 10.5: same
+- V12.5 · description · 20:56 · **How to use the threadmilling toolpath** → `V12.5__threadmilling-toolpath.md` · 10.5: same
+
+### Texture toolpath and vector textures (14 matches)
+- V10 · transcript · **Vector Textures** → `V10__vector-textures-2d-toolpaths.md` · 10.5: likely same
+- V12.5 · description · 17:02 · **How to create vector textures** → `V12.5__how-to-create-vector-textures.md` · 10.5: same
+- V12.5 · description · 14:27 · **How to use the texture toolpath** → `V12.5__how-to-use-the-texture-toolpath.md` · 10.5: same
+- V12.5 · description · 16:45 · **How to use the texture area tool in Aspire** → `V12.5__how-to-use-the-texture-area-tool.md` · 10.5: same
+- V10 · description · **Vector Textures** → `V10__vector-textures.md` · 10.5: likely same
+
+### Photo V-Carve (3 matches)
+- V10 · transcript · **PhotoVCarve Strategy** → `V10__photovcarve-strategies.md` · 10.5: likely same
+- V12.5 · description · 20:15 · **How to use the PhotoVCarve toolpath** → `V12.5__how-to-use-the-photovcarve-toolpath.md` · 10.5: same
+- V10 · transcript · **Import PVC Files** → `V10__import-pvc-files.md` · 10.5: likely same
+
+### Quick engraving (6 matches)
+- V12.5 · description · 11:49 · **How to use the laser sketch engraving toolpath** → `V12.5__how-to-use-the-laser-sketch-engraving-toolpath.md` · 10.5: not in 10.5
+- V12.5 · description · 07:26 · **How to use the laser sketch engraving toolpath in Cut2D** → `V12.5__how-to-use-the-laser-sketch-engraving-toolpath-in-cut2d.md` · 10.5: not in 10.5
+- V12.5 · description · 15:00 · **How to use the quick engraving toolpath** → `V12.5__quick-engraving-toolpath.md` · 10.5: same
+- V10 · description · **Quick Engraving Toolpath Guide** → `V10__quick-engraving-toolpath-guide.md` · 10.5: same
+- V12.5 · watched · 21:27 · **How to use the plate production tool** → `V12.5__how-to-use-the-plate-production-tool.md` · 10.5: differs
+
+### Laser (6 matches)
+- V12.5 · description · 27:40 · **How to create a Hybrid CNC and Laser Project with Vectric's Laser Module** → `V12.5__how-to-create-a-hybrid-cnc-and-laser-project-with-vectric-s-laser-module.md` · 10.5: same
+- V12.5 · description · 10:36 · **How to use the Laser Picture Toolpath in Vectric's Laser Module** → `V12.5__how-to-use-the-laser-picture-toolpath-in-vectric-s-laser-module.md` · 10.5: differs
+- V12.5 · description · 09:06 · **How to Project a Laser Toolpath onto a 3D Model in Vectric's Laser Module** → `V12.5__how-to-project-a-laser-toolpath-onto-a-3d-model-in-vectric-s-laser-module.md` · 10.5: same
+- V12.5 · description · 11:49 · **How to use the laser sketch engraving toolpath** → `V12.5__how-to-use-the-laser-sketch-engraving-toolpath.md` · 10.5: not in 10.5
+- V12.5 · description · 16:06 · **How to use the Laser Cut and Fill Toolpath in Vectric's Laser Module** → `V12.5__how-to-use-the-laser-cut-and-fill-toolpath-in-vectric-s-laser-module.md` · 10.5: differs
+
+### Tabs, ramps and leads (37 matches)
+- V10 · description · **3 Legged Table** → `V10__3-legged-table___0yS5-HDiUo.md` · 10.5: likely same
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Pocket Toolpath Guide 2D Toolpaths** → `V10.5__pocket-toolpath-guide-2d-toolpaths.md` · 10.5: differs
+- V10 · transcript · **Wing Rib** → `V10__wing-rib.md` · 10.5: likely same
+- V10 · transcript · **Interface Guide** → `V10__interface-guide.md` · 10.5: likely same
+- V10 · transcript · **Pocket Toolpath Guide** → `V10__pocket-toolpath-guide.md` · 10.5: differs
+
+### Toolpath templates and merging (13 matches)
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Working with Job Templates** → `V10.5__working-with-job-templates.md` · 10.5: same
+- V12.5 · description · 16:12 · **How to use job templates** → `V12.5__how-to-use-job-templates.md` · 10.5: same
+- V12.5 · description · 7:36 · **How to merge toolpaths** → `V12.5__how-to-merge-toolpaths.md` · 10.5: same
+- V12.5 · description · 19:08 · **How to create a Template for Cabinet Import in Vectric’s Advanced Machining Module** → `V12.5__amm-template.md` · 10.5: not in 10.5
+- V10 · description · **Array Copy & Merging Toolpaths Guide** → `V10__array-copy-merging.md` · 10.5: likely same
+
+### Edit, duplicate, recalculate toolpaths (12 matches)
+- V12.5 · watched · 5:11 · **How to Edit, Duplicate, Delete and Recalculate Toolpaths** → `V12.5__how-to-edit-duplicate-delete-and-recalculate-toolpaths.md` · 10.5: same
+- V10 · transcript · **Working With Imported Vectors Guide** → `V10__working-with-imported-vectors-guide.md` · 10.5: likely same
+- V12.5 · description · 17:23 · **How to use sheets** → `V12.5__how-to-use-sheets.md` · 10.5: not in 10.5
+- V12.5 · description · 25:40 · **How to Use the Vector Unwrapper Tool** → `V12.5__how-to-use-the-vector-unwrapper-tool.md` · 10.5: same
+- V10 · transcript · **Wing Rib** → `V10__wing-rib.md` · 10.5: likely same
+
+### Preview and simulation (35 matches)
+- V12.5 · description · 18:02 · **How to Preview Toolpaths** → `V12.5__how-to-preview-toolpaths.md` · 10.5: same
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Working with Job Templates** → `V10.5__working-with-job-templates.md` · 10.5: same
+- V10 · transcript · **Bulls Head** → `V10__bulls-head.md` · 10.5: likely same
+- V10 · transcript · **Open Sign** → `V10__open-sign.md` · 10.5: likely same
+- V10 · transcript · **Wing Rib** → `V10__wing-rib.md` · 10.5: likely same
+
+### Time estimates (4 matches)
+- V12.5 · watched · 10:15 · **How to Estimate Toolpath Times** → `V12.5__how-to-estimate-toolpath-times.md` · 10.5: differs
+- V10 · description · **Gothic Quatrefoil** → `V10__gothic-quatrefoil.md` · 10.5: likely same
+- V10 · description · **Nested Cabinet Files** → `V10__nested-cabinet-files.md` · 10.5: likely same
+- V10 · description · **Introduction to Modeling** → `V10__introduction-to-modeling.md` · 10.5: likely same
+
+### Save toolpaths and post-processors (40 matches)
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Toolpath Saving Guide 2D Toolpaths** → `V10.5__toolpath-saving-guide-2d-toolpaths.md` · 10.5: same
+- V12.5 · description · 14:14 · **How to save toolpaths** → `V12.5__how-to-save-toolpaths.md` · 10.5: differs
+- V10 · transcript · **Toolpath Tiling** → `V10__toolpath-tiling.md` · 10.5: likely same
+- V10 · transcript · **Five Star Coffee Sign** → `V10__five-star-coffee-sign-2-5d.md` · 10.5: likely same
+- V10 · transcript · **3D Tiling** → `V10__3d-tiling.md` · 10.5: likely same
+
+### Component Tree and components (64 matches)
+- V12.5 · transcript · 10:32 · **How to Bake a Component** → `V12.5__how-to-bake-a-component.md` · 10.5: differs
+- V10 · transcript · **Component Tree Guide** → `V10__component-tree-guide.md` · 10.5: likely same
+- V12.5 · description · 03:33 · **How to Crop and Split components in Aspire** → `V12.5__how-to-crop-and-split-components-in-aspire.md` · 10.5: same
+- V12.5 · description · 03:14 · **How to Smooth Components** → `V12.5__how-to-smooth-components.md` · 10.5: same
+- V12.5 · description · 02:57 · **How to Create a Vector Boundary Around Your Components** → `V12.5__how-to-create-a-vector-boundary-around-your-components.md` · 10.5: same
+
+### Create Shape (27 matches)
+- V10 · transcript · **Create Shape Guide** → `V10__create-shape-guide.md` · 10.5: likely same
+- V12.5 · description · 16:58 · **How to model a shape with a custom profile** → `V12.5__model-a-shape-with-a-custom-profile.md` · 10.5: not in 10.5
+- V12.5 · description · 13:16 · **How to model a smooth shape** → `V12.5__how-to-model-a-smooth-shape.md` · 10.5: not in 10.5
+- V12.5 · description · 13:29 · **How to model a round shape in Aspire** → `V12.5__how-to-model-a-round-shape.md` · 10.5: differs
+- V12.5 · description · 13:02 · **How to model an angled shape in Aspire** → `V12.5__how-to-model-an-angled-shape.md` · 10.5: differs
+
+### Extrude and Weave (6 matches)
+- V10 · transcript · **Extrude and Weave Guide** → `V10__extrude-and-weave-guide.md` · 10.5: likely same
+- V12.5 · description · 18:22 · **How to use the extrude and weave tool in Aspire** → `V12.5__how-to-use-the-extrude-and-weave-tool.md` · 10.5: same
+- V10 · transcript · **Lily Leaf Molding** → `V10__lily-leaf-molding__xFpJQjzQvgU.md` · 10.5: likely same
+- V10 · transcript · **Fleur De Lys** → `V10__fleur-de-lys.md` · 10.5: likely same
+- V10 · transcript · **Aspire Clipart Guide** → `V10__aspire-clipart-guide.md` · 10.5: likely same
+
+### Two Rail Sweep (11 matches)
+- V12.5 · description · 17:52 · **How to use the two rail sweep in Aspire** → `V12.5__how-to-use-the-two-rail-sweep.md` · 10.5: same
+- V10 · transcript · **Lily Leaf Molding** → `V10__lily-leaf-molding__xFpJQjzQvgU.md` · 10.5: likely same
+- V10 · transcript · **Oak Leaf Branch** → `V10__oak-leaf-branch.md` · 10.5: likely same
+- V10 · transcript · **Trout** → `V10__trout.md` · 10.5: likely same
+- V10 · transcript · **Modeling a Spindle** → `V10__modeling-a-spindle-3d.md` · 10.5: likely same
+
+### Sculpting (9 matches)
+- V12.5 · description · 24:52 · **How to model and sculpt a lioness in Aspire** → `V12.5__model-and-sculpt-a-lioness.md` · 10.5: same
+- V10 · transcript · **Trout** → `V10__trout.md` · 10.5: likely same
+- V10 · transcript · **Creating a Carved Recess** → `V10__creating-a-carved-recess.md` · 10.5: likely same
+- V12.5 · description · 18:24 · **How to use the custom brush function in Aspire** → `V12.5__how-to-use-the-custom-brush-function.md` · 10.5: not in 10.5
+- V12.5 · description · 14:01 · **How to create a carved recess in Aspire** → `V12.5__how-to-create-a-carved-recess.md` · 10.5: differs
+
+### Import 3D models (STL/OBJ) (34 matches)
+- V12.5 · transcript · 17:51 · **How to Segment 3D Models in Aspire** → `V12.5__how-to-segment-3d-models-in-aspire.md` · 10.5: not in 10.5
+- V10 · transcript · **Slicing a 3D Model** → `V10__slicing-a-3d-model.md` · 10.5: likely same
+- V12.5 · description · 30:08 · **How to import and machine a 3D model in Vectric VCarve & Aspire** → `V12.5__how-to-import-and-machine-a-3d-model.md` · 10.5: not in 10.5
+- V12.5 · description · 09:06 · **How to Project a Laser Toolpath onto a 3D Model in Vectric's Laser Module** → `V12.5__how-to-project-a-laser-toolpath-onto-a-3d-model-in-vectric-s-laser-module.md` · 10.5: same
+- V12.5 · description · 23:34 · **How to Import and Unwrap a Full 3D Model for Rotary Machining** → `V12.5__how-to-import-and-unwrap-a-full-3d-model-for-rotary-machining.md` · 10.5: differs
+
+### Slice, bake, split, zero plane (17 matches)
+- V12.5 · transcript · 24:02 · **How to slice a model** → `V12.5__how-to-slice-a-model.md` · 10.5: differs
+- V12.5 · transcript · 10:32 · **How to Bake a Component** → `V12.5__how-to-bake-a-component.md` · 10.5: differs
+- V10 · transcript · **Slicing a 3D Model** → `V10__slicing-a-3d-model.md` · 10.5: likely same
+- V12.5 · description · 03:33 · **How to Crop and Split components in Aspire** → `V12.5__how-to-crop-and-split-components-in-aspire.md` · 10.5: same
+- V12.5 · description · unknown · **How to create a zero plane** → `V12.5__how-to-create-a-zero-plane.md` · 10.5: same
+
+### Level clipping, draft, height (14 matches)
+- V12.5 · description · 02:49 · **How to Add a Draft to a Component in Aspire** → `V12.5__how-to-add-a-draft-to-a-component-in-aspire.md` · 10.5: same
+- V12.5 · description · 17:42 · **How to use level effects - Clipping and mirror mode** → `V12.5__how-to-use-level-effects.md` · 10.5: same
+- V10.5 · description · **Level Clipping** → `V10.5__level-clipping.md` · 10.5: same
+- V10 · transcript · **Shell Sign** → `V10__shell-sign.md` · 10.5: likely same
+- V10 · transcript · **Teddy Bear Head** → `V10__teddy-bear-head.md` · 10.5: likely same
+
+### Dished and carved recesses (7 matches)
+- V10 · transcript · **Creating a Carved Recess** → `V10__creating-a-carved-recess.md` · 10.5: likely same
+- V12.5 · description · 15:19 · **How to put a model in a dish recess** → `V12.5__how-to-put-a-model-a-dish-recess.md` · 10.5: same
+- V12.5 · description · 14:01 · **How to create a carved recess in Aspire** → `V12.5__how-to-create-a-carved-recess.md` · 10.5: differs
+- V10 · description · **Creating a Dished Recess** → `V10__creating-a-dished-recess.md` · 10.5: likely same
+- V10 · transcript · **Golf Award** → `V10__golf-award.md` · 10.5: likely same
+
+### 3D roughing (29 matches)
+- V12.5 · watched · 7:23 · **How to use the 3D Roughing Toolpath** → `V12.5__how-to-use-the-3d-roughing-toolpath.md` · 10.5: differs
+- V10 · transcript · **Import Flower Model** → `V10__import-flower-model.md` · 10.5: likely same
+- V10 · transcript · **Shell Sign** → `V10__shell-sign.md` · 10.5: likely same
+- V10 · transcript · **Teddy Bear Head** → `V10__teddy-bear-head.md` · 10.5: likely same
+- V10 · transcript · **Slicing a 3D Model** → `V10__slicing-a-3d-model.md` · 10.5: likely same
+
+### 3D finishing (30 matches)
+- V12.5 · watched · 11:22 · **How to use the 3D Finishing Toolpath** → `V12.5__how-to-use-the-3d-finishing-toolpath.md` · 10.5: differs
+- V10 · transcript · **Import Flower Model** → `V10__import-flower-model.md` · 10.5: likely same
+- V10 · transcript · **Shell Sign** → `V10__shell-sign.md` · 10.5: likely same
+- V10 · transcript · **Teddy Bear Head** → `V10__teddy-bear-head.md` · 10.5: likely same
+- V10 · transcript · **Slicing a 3D Model** → `V10__slicing-a-3d-model.md` · 10.5: likely same
+
+### Tiling large jobs (6 matches)
+- V10 · transcript · **Toolpath Tiling** → `V10__toolpath-tiling.md` · 10.5: likely same
+- V10 · transcript · **3D Tiling** → `V10__3d-tiling.md` · 10.5: likely same
+- V12.5 · description · 10:34 · **How to Tile your Toolpaths (3D)** → `V12.5__how-to-tile-your-toolpaths-3d.md` · 10.5: same
+- V12.5 · description · 15:06 · **How to Tile your Toolpaths (2D)** → `V12.5__how-to-tile-your-toolpaths-2d.md` · 10.5: same
+- V12.5 · description · 16:45 · **How to use the texture area tool in Aspire** → `V12.5__how-to-use-the-texture-area-tool.md` · 10.5: same
+
+### Two-sided machining (9 matches)
+- V10 · transcript · **Introduction to Two Sided Machining** → `V10__introduction-to-two-sided-machining.md` · 10.5: likely same
+- V12.5 · description · 9:17 · **Introduction to two-sided machining** → `V12.5__introduction-to-two-sided-machining.md` · 10.5: same
+- V12.5 · description · 25:53 · **How to create your own two sided model** → `V12.5__how-to-create-a-two-sided-model.md` · 10.5: same
+- V12.5 · description · 29:14 · **How to import a 3D model for two sided machining** → `V12.5__import-a-3d-model-for-two-sided-machining.md` · 10.5: same
+- V12.5 · watched · 14:33 · **How to create a simple two sided project** → `V12.5__how-to-create-a-two-sided-project.md` · 10.5: same
+
+### Rotary and wrapped machining (25 matches)
+- V10 · transcript · **Introduction to Rotary Wrapped Text** → `V10__introduction-to-rotary-wrapped-text.md` · 10.5: likely same
+- V10 · transcript · **Creating a Fluted Column** → `V10__creating-a-fluted-column.md` · 10.5: likely same
+- V10 · transcript · **Import and Unwrap a Full 3D Model for Rotary** → `V10__import-and-unwrap-full-3d-model-3d.md` · 10.5: likely same
+- V10 · transcript · **Modeling a Spindle** → `V10__modeling-a-spindle-3d.md` · 10.5: likely same
+- V12.5 · description · 13:08 · **How to create 2D Toolpaths on a Spindle for Rotary Machining** → `V12.5__how-to-create-2d-toolpaths-on-a-spindle-for-rotary-machining.md` · 10.5: same
+
+### Unwrapping models for rotary (5 matches)
+- V12.5 · description · 25:40 · **How to Use the Vector Unwrapper Tool** → `V12.5__how-to-use-the-vector-unwrapper-tool.md` · 10.5: same
+- V10 · transcript · **Import and Unwrap a Full 3D Model for Rotary** → `V10__import-and-unwrap-full-3d-model-3d.md` · 10.5: likely same
+- V12.5 · description · 23:34 · **How to Import and Unwrap a Full 3D Model for Rotary Machining** → `V12.5__how-to-import-and-unwrap-a-full-3d-model-for-rotary-machining.md` · 10.5: differs
+- V10 · transcript · **Modeling a Spindle** → `V10__modeling-a-spindle-3d.md` · 10.5: likely same
+- V10 · description · **Creating a Column** → `V10__creating-a-column-3d.md` · 10.5: likely same
+
+### Advanced Machining Module (V12.5) (5 matches)
+- V12.5 · description · 15:31 · **How to use the cabinet cut list import and cabinet labelling feature Import in Vectric’s Advanced Machining Module** → `V12.5__amm-cabinet-cut-list-import.md` · 10.5: not in 10.5
+- V12.5 · description · 4:22 · **How to apply Cutter Compensation in Vectric’s Advanced Machining Module** → `V12.5__amm-cutter-comp.md` · 10.5: not in 10.5
+- V12.5 · description · 6:43 · **How to export cabinet files from 3rd party software** → `V12.5__amm-3rd-party-software.md` · 10.5: not in 10.5
+- V12.5 · description · 16:19 · **How to use the Drill Bank Feature in Vectric’s Advanced Machining Module** → `V12.5__amm-drill-bank.md` · 10.5: not in 10.5
+- V12.5 · description · 19:08 · **How to create a Template for Cabinet Import in Vectric’s Advanced Machining Module** → `V12.5__amm-template.md` · 10.5: not in 10.5
+
+### Gadgets (5 matches)
+- V10 · transcript · **Creating a Fluted Column** → `V10__creating-a-fluted-column.md` · 10.5: likely same
+- V10 · transcript · **Creating a Rounded Toolpath** → `V10__creating-a-rounded-toolpath-3d.md` · 10.5: likely same
+- V10 · description · **Creating a Spiral Column** → `V10__creating-a-spiral-column.md` · 10.5: likely same
+- V12.5 · description · 10:38 · **How to create a fluted column** → `V12.5__how-to-create-a-fluted-column.md` · 10.5: same
+- V12.5 · description · 9:02 · **How to create a spiral column** → `V12.5__how-to-create-a-spiral-column.md` · 10.5: same
+
+### Clipart and projects (23 matches)
+- V10 · transcript · **Aspire Clipart Guide** → `V10__aspire-clipart-guide.md` · 10.5: likely same
+- V10 · transcript · **Vcarve Clipart Guide** → `V10__vcarve-clipart-guide.md` · 10.5: likely same
+- V10 · transcript · **Design & Make Project** → `V10__design-make-project.md` · 10.5: likely same
+- V12.5 · description · 09:06 · **How to Project a Laser Toolpath onto a 3D Model in Vectric's Laser Module** → `V12.5__how-to-project-a-laser-toolpath-onto-a-3d-model-in-vectric-s-laser-module.md` · 10.5: same
+- V12.5 · watched · 14:33 · **How to create a simple two sided project** → `V12.5__how-to-create-a-two-sided-project.md` · 10.5: same
+
+### Job sheet and job notes (2 matches)
+- V12.5 · description · 16:44 · **How to make a toolpath setup sheet** → `V12.5__how-to-make-a-toolpath-setup-sheet.md` · 10.5: same
+- V10 · transcript · **Introduction to Two Sided Machining** → `V10__introduction-to-two-sided-machining.md` · 10.5: likely same
+
+## Full index (build 2026-11-30)
+
+One line per tutorial: version · evidence · duration · title → step file · 10.5 status. Evidence order: watched > transcript > description. Values inside step files are tutorial examples, not machine settings.
+
+## Drawing and Job Setup (47)
+
+- V12.5 · description · 21:02 · **How to add a clearance tool to your v-carving in Vectric VCarve & Aspire** → `steps/V12.5/01_drawing_setup/V12.5__how-to-add-a-clearance-tool-to-your-v-carving.md` · 10.5: same
+- V12.5 · description · 8:22 · **How to add dimensions to your drawings** → `steps/V12.5/01_drawing_setup/V12.5__add-dimensions-to-your-drawings.md` · 10.5: same
+- V12.5 · description · 2:03 · **How to convert text to curves** → `steps/V12.5/01_drawing_setup/V12.5__how-to-convert-text-to-curves.md` · 10.5: same
+- V12.5 · description · 36:26 · **How to create a relief model in Vectric Aspire** → `steps/V12.5/01_drawing_setup/V12.5__how-to-create-a-relief-model.md` · 10.5: unknown
+- V12.5 · description · 21:32 · **How to create a simple sign in Vectric software** → `steps/V12.5/01_drawing_setup/V12.5__how-to-create-a-simple-sign.md` · 10.5: same
+- V12.5 · description · 23:42 · **How to create a v-carved sign in Vectric software** → `steps/V12.5/01_drawing_setup/V12.5__how-to-create-a-v-carved-sign.md` · 10.5: same
+- V12.5 · description · 7:52 · **How to create text** → `steps/V12.5/01_drawing_setup/V12.5__how-to-create-text.md` · 10.5: same
+- V12.5 · description · 4:20 · **How to create text in a box** → `steps/V12.5/01_drawing_setup/V12.5__how-to-create-text-in-a-box.md` · 10.5: same
+- V12.5 · description · 17:02 · **How to create vector textures** → `steps/V12.5/01_drawing_setup/V12.5__how-to-create-vector-textures.md` · 10.5: same
+- V12.5 · description · 4:09 · **How to draw a circle** → `steps/V12.5/01_drawing_setup/V12.5__how-to-draw-a-circle.md` · 10.5: same
+- V12.5 · description · 4:00 · **How to draw a polygon** → `steps/V12.5/01_drawing_setup/V12.5__how-to-draw-a-polygon.md` · 10.5: same
+- V12.5 · description · 7:13 · **How to draw a rectangle** → `steps/V12.5/01_drawing_setup/V12.5__how-to-draw-a-rectangle.md` · 10.5: same
+- V12.5 · description · 4:34 · **How to draw a star** → `steps/V12.5/01_drawing_setup/V12.5__how-to-draw-a-star.md` · 10.5: same
+- V12.5 · description · 2:55 · **How to draw an arc** → `steps/V12.5/01_drawing_setup/V12.5__how-to-draw-an-arc.md` · 10.5: same
+- V12.5 · description · 5:09 · **How to draw an ellipse** → `steps/V12.5/01_drawing_setup/V12.5__how-to-draw-an-ellipse.md` · 10.5: same
+- V12.5 · description · 6:49 · **How to edit text spacing** → `steps/V12.5/01_drawing_setup/V12.5__how-to-edit-text-spacing.md` · 10.5: same
+- V12.5 · watched · 28:29 · **How to import and export 3D data** → `steps/V12.5/01_drawing_setup/V12.5__how-to-import-and-export-3d-data.md` · 10.5: differs
+- V12.5 · description · 30:08 · **How to import and machine a 3D model in Vectric VCarve & Aspire** → `steps/V12.5/01_drawing_setup/V12.5__how-to-import-and-machine-a-3d-model.md` · 10.5: not in 10.5
+- V12.5 · description · 14:08 · **How to import vectors and create profile toolpaths in Vectric software** → `steps/V12.5/01_drawing_setup/V12.5__import-vectors-and-create-profile-toolpaths.md` · 10.5: differs
+- V12.5 · description · 34:08 · **How to model a 3D sign in Vectric Aspire** → `steps/V12.5/01_drawing_setup/V12.5__how-to-model-a-3d-sign.md` · 10.5: not in 10.5
+- V12.5 · description · 8:50 · **How to trace a bitmap** → `steps/V12.5/01_drawing_setup/V12.5__how-to-trace-a-bitmap.md` · 10.5: same
+- V12.5 · description · 19:30 · **How to use guides and snap grid** → `steps/V12.5/01_drawing_setup/V12.5__how-to-use-guides-and-snap-grid.md` · 10.5: same
+- V12.5 · watched · 24:26 · **How to use layers** → `steps/V12.5/01_drawing_setup/V12.5__how-to-use-layers.md` · 10.5: differs
+- V12.5 · description · 17:23 · **How to use sheets** → `steps/V12.5/01_drawing_setup/V12.5__how-to-use-sheets.md` · 10.5: not in 10.5
+- V12.5 · description · 1:18 · **How to use the freehand drawing tool** → `steps/V12.5/01_drawing_setup/V12.5__freehand-drawing-tool.md` · 10.5: not in 10.5
+- V12.5 · description · 13:35 · **How to use the interface** → `steps/V12.5/01_drawing_setup/V12.5__how-to-use-the-interface.md` · 10.5: differs
+- V12.5 · description · 8:49 · **How to use the polyline tool** → `steps/V12.5/01_drawing_setup/V12.5__how-to-use-the-polyline-tool.md` · 10.5: same
+- V12.5 · description · 8:10 · **How to wrap text on a curve** → `steps/V12.5/01_drawing_setup/V12.5__how-to-wrap-text-on-a-curve.md` · 10.5: same
+- V10.5 · transcript · **Introduction to Drawing** → `steps/V10.5/01_drawing_setup/V10.5__introduction-to-drawing.md` · 10.5: same
+- V10 · description · **3 Legged Table** → `steps/V10/01_drawing_setup/V10__3-legged-table.md` · 10.5: likely same
+- V10 · transcript · **Avalon Nameplate** → `steps/V10/01_drawing_setup/V10__avalon-nameplate.md` · 10.5: differs
+- V10 · transcript · **Bulls Head** → `steps/V10/01_drawing_setup/V10__bulls-head.md` · 10.5: likely same
+- V10 · transcript · **Child's Name Plaque** → `steps/V10/01_drawing_setup/V10__childs-name-plaque.md` · 10.5: likely same
+- V10 · description · **Five Star Coffee Sign** → `steps/V10/01_drawing_setup/V10__five-star-coffee-sign.md` · 10.5: likely same
+- V10 · description · **Gothic Quatrefoil** → `steps/V10/01_drawing_setup/V10__gothic-quatrefoil.md` · 10.5: likely same
+- V10 · transcript · **Image to Vector Logo** → `steps/V10/01_drawing_setup/V10__image-to-vector-logo.md` · 10.5: likely same
+- V10 · transcript · **Import Flower Model** → `steps/V10/01_drawing_setup/V10__import-flower-model.md` · 10.5: likely same
+- V10 · transcript · **Importing 3D Toolpaths** → `steps/V10/01_drawing_setup/V10__importing-3d-toolpaths.md` · 10.5: likely same
+- V10 · transcript · **Introduction To Drawing Vectors** → `steps/V10/01_drawing_setup/V10__introduction-to-drawing-vectors.md` · 10.5: likely same
+- V10 · transcript · **Lily Leaf Molding** → `steps/V10/01_drawing_setup/V10__lily-leaf-molding.md` · 10.5: likely same
+- V10 · description · **Magic Beans Coffee Sign** → `steps/V10/01_drawing_setup/V10__magic-beans-coffee-sign-vector-drawing.md` · 10.5: likely same
+- V10 · transcript · **Open Sign** → `steps/V10/01_drawing_setup/V10__open-sign.md` · 10.5: likely same
+- V10 · transcript · **Rocket Nameplate** → `steps/V10/01_drawing_setup/V10__rocket-nameplate.md` · 10.5: likely same
+- V10 · transcript · **US Buckle** → `steps/V10/01_drawing_setup/V10__us-buckle.md` · 10.5: likely same
+- V10 · description · **Vector Textures** → `steps/V10/01_drawing_setup/V10__vector-textures.md` · 10.5: likely same
+- V10 · transcript · **Wing Rib** → `steps/V10/01_drawing_setup/V10__wing-rib.md` · 10.5: likely same
+- V10 · transcript · **Working With Imported Vectors Guide** → `steps/V10/01_drawing_setup/V10__working-with-imported-vectors-guide.md` · 10.5: likely same
+
+## Editing, Layers and Nesting (45)
+
+- V12.5 · description · 4:15 · **How to align objects** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-align-objects.md` · 10.5: same
+- V12.5 · description · 4:56 · **How to copy vectors along vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-copy-vectors-along-vectors.md` · 10.5: same
+- V12.5 · description · 3:42 · **How to create a circular array** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-create-a-circular-array.md` · 10.5: same
+- V12.5 · watched · 7:52 · **How to create fillets** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-create-fillets.md` · 10.5: differs
+- V12.5 · watched · 2:38 · **How to create vector boundaries around vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__create-vector-boundaries-around-vectors.md` · 10.5: same
+- V12.5 · description · 5:15 · **How to distort objects** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-distort-objects.md` · 10.5: same
+- V12.5 · description · 3:19 · **How to edit bitmaps** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-edit-bitmaps.md` · 10.5: same
+- V12.5 · description · 2:35 · **How to extend vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-extend-vectors.md` · 10.5: same
+- V12.5 · description · 5:26 · **How to fit curves to vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-fit-curves-to-vectors.md` · 10.5: same
+- V12.5 · description · 3:56 · **How to group and ungroup vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__group-and-ungroup-vectors.md` · 10.5: same
+- V12.5 · watched · 5:04 · **How to join vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-join-vectors.md` · 10.5: same
+- V12.5 · description · 16:44 · **How to make a toolpath setup sheet** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-make-a-toolpath-setup-sheet.md` · 10.5: same
+- V12.5 · description · 7:36 · **How to merge toolpaths** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-merge-toolpaths.md` · 10.5: same
+- V12.5 · description · 4:15 · **How to mirror objects** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-mirror-objects.md` · 10.5: same
+- V12.5 · description · 4:33 · **How to move objects** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-move-objects.md` · 10.5: differs
+- V12.5 · description · 29:51 · **How to nest cabinets for production** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-nest-cabinets-for-production.md` · 10.5: unknown
+- V12.5 · watched · 11:14 · **How to node edit vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-node-edit-vectors.md` · 10.5: differs
+- V12.5 · watched · 4:35 · **How to offset vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-offset-vectors.md` · 10.5: differs
+- V12.5 · description · 3:53 · **How to rotate objects** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-rotate-objects.md` · 10.5: differs
+- V12.5 · description · 1:53 · **How to select vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-select-vectors.md` · 10.5: same
+- V12.5 · description · 4:51 · **How to set the size of objects** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-set-the-size-of-objects.md` · 10.5: same
+- V12.5 · description · 5:00 · **How to transform vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-transform-vectors.md` · 10.5: same
+- V12.5 · watched · 7:04 · **How to trim vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-trim-vectors.md` · 10.5: differs
+- V12.5 · description · 16:12 · **How to use job templates** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-job-templates.md` · 10.5: same
+- V12.5 · description · 4:48 · **How to use the array copy tool** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-array-copy-tool.md` · 10.5: same
+- V12.5 · description · 13:49 · **How to use the array copy toolpath** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-array-copy-toolpath.md` · 10.5: same
+- V12.5 · description · 4:04 · **How to use the measure tool** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-measure-tool.md` · 10.5: same
+- V12.5 · watched · 22:10 · **How to use the nesting tool** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-nesting-tool.md` · 10.5: differs
+- V12.5 · watched · 21:27 · **How to use the plate production tool** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-plate-production-tool.md` · 10.5: differs
+- V12.5 · description · 4:52 · **How to use the snapping options** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-snapping-options.md` · 10.5: differs
+- V12.5 · description · 9:08 · **How to use the vector validator** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-vector-validator.md` · 10.5: same
+- V12.5 · watched · 2:55 · **How to weld, subtract and overlap vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__weld-subtract-and-overlap-vectors.md` · 10.5: same
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Working with Job Templates** → `steps/V10.5/02_editing_layout_nesting/V10.5__working-with-job-templates.md` · 10.5: same
+- V10 · transcript · **Aspire Clipart Guide** → `steps/V10/02_editing_layout_nesting/V10__aspire-clipart-guide.md` · 10.5: likely same
+- V10 · transcript · **Import PVC Files** → `steps/V10/02_editing_layout_nesting/V10__import-pvc-files.md` · 10.5: likely same
+- V10 · description · **Importing and Exporting 3D Data** → `steps/V10/02_editing_layout_nesting/V10__importing-and-exporting-3d-data.md` · 10.5: likely same
+- V10 · transcript · **Interface Guide** → `steps/V10/02_editing_layout_nesting/V10__interface-guide.md` · 10.5: likely same
+- V10 · transcript · **Layer Guide** → `steps/V10/02_editing_layout_nesting/V10__layer-guide.md` · 10.5: likely same
+- V10 · transcript · **Lithophane Creation** → `steps/V10/02_editing_layout_nesting/V10__lithophane-creation.md` · 10.5: likely same
+- V10 · description · **Nested Cabinet Files** → `steps/V10/02_editing_layout_nesting/V10__nested-cabinet-files.md` · 10.5: likely same
+- V10 · description · **Nesting Guide** → `steps/V10/02_editing_layout_nesting/V10__nesting-guide.md` · 10.5: likely same
+- V10 · description · **Plate Production Guide** → `steps/V10/02_editing_layout_nesting/V10__plate-production-guide.md` · 10.5: same
+- V10 · transcript · **Slicing a 3D Model** → `steps/V10/02_editing_layout_nesting/V10__slicing-a-3d-model.md` · 10.5: likely same
+- V10 · transcript · **Tool Database Guide** → `steps/V10/02_editing_layout_nesting/V10__tool-database-guide.md` · 10.5: likely same
+- V10 · transcript · **Vcarve Clipart Guide** → `steps/V10/02_editing_layout_nesting/V10__vcarve-clipart-guide.md` · 10.5: likely same
+
+## 2D and 2.5D Toolpaths (57)
+
+- V12.5 · watched · 5:24 · **How to create a Form Tool in the Tool Database** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-create-a-form-tool-in-the-tool-database.md` · 10.5: unknown
+- V12.5 · description · 27:40 · **How to create a Hybrid CNC and Laser Project with Vectric's Laser Module** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-create-a-hybrid-cnc-and-laser-project-with-vectric-s-laser-module.md` · 10.5: same
+- V12.5 · watched · 5:11 · **How to Edit, Duplicate, Delete and Recalculate Toolpaths** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-edit-duplicate-delete-and-recalculate-toolpaths.md` · 10.5: same
+- V12.5 · watched · 10:15 · **How to Estimate Toolpath Times** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-estimate-toolpath-times.md` · 10.5: differs
+- V12.5 · description · 06:43 · **How to manage keep-out zones** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-manage-keep-out-zones.md` · 10.5: not in 10.5
+- V12.5 · description · 18:02 · **How to Preview Toolpaths** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-preview-toolpaths.md` · 10.5: same
+- V12.5 · description · 09:06 · **How to Project a Laser Toolpath onto a 3D Model in Vectric's Laser Module** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-project-a-laser-toolpath-onto-a-3d-model-in-vectric-s-laser-module.md` · 10.5: same
+- V12.5 · description · 14:14 · **How to save toolpaths** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-save-toolpaths.md` · 10.5: differs
+- V12.5 · description · 15:16 · **How to set-up your machine configuration** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__set-up-your-machine-configuration.md` · 10.5: differs
+- V12.5 · description · 09:49 · **How to set-up your material** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-set-up-your-material.md` · 10.5: same
+- V12.5 · description · 15:06 · **How to Tile your Toolpaths (2D)** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-tile-your-toolpaths-2d.md` · 10.5: same
+- V12.5 · description · 10:34 · **How to Tile your Toolpaths (3D)** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-tile-your-toolpaths-3d.md` · 10.5: same
+- V12.5 · description · 14:43 · **How to use the auto inlay toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-auto-inlay-toolpath.md` · 10.5: same
+- V12.5 · description · 21:44 · **How to use the chamfer toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-chamfer-toolpath.md` · 10.5: same
+- V12.5 · description · 07:09 · **How to use the drilling toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-drilling-toolpath.md` · 10.5: same
+- V12.5 · description · 18:09 · **How to use the fluting toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-fluting-toolpath.md` · 10.5: same
+- V12.5 · description · 16:06 · **How to use the Laser Cut and Fill Toolpath in Vectric's Laser Module** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-laser-cut-and-fill-toolpath-in-vectric-s-laser-module.md` · 10.5: differs
+- V12.5 · description · 10:36 · **How to use the Laser Picture Toolpath in Vectric's Laser Module** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-laser-picture-toolpath-in-vectric-s-laser-module.md` · 10.5: differs
+- V12.5 · description · 11:49 · **How to use the laser sketch engraving toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-laser-sketch-engraving-toolpath.md` · 10.5: not in 10.5
+- V12.5 · description · 07:26 · **How to use the laser sketch engraving toolpath in Cut2D** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-laser-sketch-engraving-toolpath-in-cut2d.md` · 10.5: not in 10.5
+- V12.5 · description · 19:02 · **How to use the moulding toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-moulding-toolpath.md` · 10.5: differs
+- V12.5 · description · 20:15 · **How to use the PhotoVCarve toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-photovcarve-toolpath.md` · 10.5: same
+- V12.5 · description · 17:38 · **How to use the pocket toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-pocket-toolpath.md` · 10.5: same
+- V12.5 · watched · 2:11 · **How to use the prism toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-prism-toolpath.md` · 10.5: same
+- V12.5 · description · 18:14 · **How to use the profile toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-profile-toolpath.md` · 10.5: same
+- V12.5 · description · 15:00 · **How to use the quick engraving toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__quick-engraving-toolpath.md` · 10.5: same
+- V12.5 · description · 21:07 · **How to use the sketch carving toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-sketch-carving-toolpath.md` · 10.5: not in 10.5
+- V12.5 · description · 14:27 · **How to use the texture toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-texture-toolpath.md` · 10.5: same
+- V12.5 · description · 20:56 · **How to use the threadmilling toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__threadmilling-toolpath.md` · 10.5: same
+- V12.5 · description · 16:18 · **How to use the tool database** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-tool-database.md` · 10.5: same
+- V12.5 · description · 14:48 · **How to use the VCarve inlay toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-vcarve-inlay-toolpath.md` · 10.5: not in 10.5
+- V12.5 · description · 26:37 · **How to use the VCarve toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-vcarve-toolpath.md` · 10.5: same
+- V12.5 · description · 08:19 · **How to use your Online Tool Database** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-your-online-tool-database.md` · 10.5: not in 10.5
+- V10.5 · description · **Vectric V10.5 Tutorials | Chamfer Toolpath Guide 2.5D Toolpaths** → `steps/V10.5/03_toolpaths_2d_25d/V10.5__chamfer-toolpath-guide.md` · 10.5: same
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Pocket Toolpath Guide 2D Toolpaths** → `steps/V10.5/03_toolpaths_2d_25d/V10.5__pocket-toolpath-guide-2d-toolpaths.md` · 10.5: differs
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Thread Milling Toolpath Guide 2D Toolpaths** → `steps/V10.5/03_toolpaths_2d_25d/V10.5__thread-milling-toolpath-guide.md` · 10.5: same
+- V10.5 · description · **Vectric V10.5 Tutorials | Toolpath Groups Guide** → `steps/V10.5/03_toolpaths_2d_25d/V10.5__toolpath-groups-guide.md` · 10.5: same
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Toolpath Saving Guide 2D Toolpaths** → `steps/V10.5/03_toolpaths_2d_25d/V10.5__toolpath-saving-guide-2d-toolpaths.md` · 10.5: same
+- V10 · transcript · **Five Star Coffee Sign** → `steps/V10/03_toolpaths_2d_25d/V10__five-star-coffee-sign-2-5d.md` · 10.5: likely same
+- V10 · transcript · **Fluting Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__fluting-toolpath-guide.md` · 10.5: likely same
+- V10 · transcript · **Gothic Quatrefoil** → `steps/V10/03_toolpaths_2d_25d/V10__gothic-quatrefoil-2-5d.md` · 10.5: likely same
+- V10 · description · **Moulding Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__moulding-toolpath-guide.md` · 10.5: likely same
+- V10 · transcript · **PhotoVCarve Strategy** → `steps/V10/03_toolpaths_2d_25d/V10__photovcarve-strategies.md` · 10.5: likely same
+- V10 · description · **Rocket Nameplate** → `steps/V10/03_toolpaths_2d_25d/V10__rocket-nameplate-2-5d.md` · 10.5: likely same
+- V10 · transcript · **VCarve Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__vcarve-toolpath-guide.md` · 10.5: likely same
+- V10 · description · **Vector Textures** → `steps/V10/03_toolpaths_2d_25d/V10__vector-textures-2-5d-toolpaths.md` · 10.5: likely same
+- V10 · description · **3 Legged Table** → `steps/V10/03_toolpaths_2d_25d/V10__3-legged-table___0yS5-HDiUo.md` · 10.5: likely same
+- V10 · description · **Array Copy & Merging Toolpaths Guide** → `steps/V10/03_toolpaths_2d_25d/V10__array-copy-merging.md` · 10.5: likely same
+- V10 · transcript · **Auto Inlay Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__auto-inlay-toolpath-guide.md` · 10.5: same
+- V10 · description · **Childs Name Plaque** → `steps/V10/03_toolpaths_2d_25d/V10__childs-name-plaque-2d.md` · 10.5: likely same
+- V10 · transcript · **Pocket Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__pocket-toolpath-guide.md` · 10.5: differs
+- V10 · transcript · **Profile Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__profile-toolpath-guide.md` · 10.5: likely same
+- V10 · description · **Quick Engraving Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__quick-engraving-toolpath-guide.md` · 10.5: same
+- V10 · transcript · **Raised Panel Door** → `steps/V10/03_toolpaths_2d_25d/V10__raised-panel-door.md` · 10.5: likely same
+- V10 · transcript · **Toolpath Tiling** → `steps/V10/03_toolpaths_2d_25d/V10__toolpath-tiling.md` · 10.5: likely same
+- V10 · transcript · **Vectophone** → `steps/V10/03_toolpaths_2d_25d/V10__vectophone.md` · 10.5: same
+- V10 · transcript · **Vector Textures** → `steps/V10/03_toolpaths_2d_25d/V10__vector-textures-2d-toolpaths.md` · 10.5: likely same
+
+## 3D Modeling (50)
+
+- V12.5 · description · 02:49 · **How to Add a Draft to a Component in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-add-a-draft-to-a-component-in-aspire.md` · 10.5: same
+- V12.5 · transcript · 10:32 · **How to Bake a Component** → `steps/V12.5/04_modeling_3d/V12.5__how-to-bake-a-component.md` · 10.5: differs
+- V12.5 · description · 14:01 · **How to create a carved recess in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-create-a-carved-recess.md` · 10.5: differs
+- V12.5 · description · 03:21 · **How to Create a Component from a Visible Model** → `steps/V12.5/04_modeling_3d/V12.5__how-to-create-a-component-from-a-visible-model.md` · 10.5: same
+- V12.5 · description · 05:18 · **How to create a component texture in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-create-a-component-texture.md` · 10.5: same
+- V12.5 · description · 02:16 · **How to create a cross section vector** → `steps/V12.5/04_modeling_3d/V12.5__how-to-create-a-cross-section-vector.md` · 10.5: not in 10.5
+- V12.5 · description · 02:57 · **How to Create a Vector Boundary Around Your Components** → `steps/V12.5/04_modeling_3d/V12.5__how-to-create-a-vector-boundary-around-your-components.md` · 10.5: same
+- V12.5 · description · unknown · **How to create a zero plane** → `steps/V12.5/04_modeling_3d/V12.5__how-to-create-a-zero-plane.md` · 10.5: same
+- V12.5 · description · 03:33 · **How to Crop and Split components in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-crop-and-split-components-in-aspire.md` · 10.5: same
+- V12.5 · description · 23:14 · **How to make a 3D project with Design and Make models** → `steps/V12.5/04_modeling_3d/V12.5__make-a-3d-project-with-design-and-make.md` · 10.5: same
+- V12.5 · description · 16:50 · **How to make lithophanes in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-make-lithophanes.md` · 10.5: same
+- V12.5 · description · 09:19 · **How to model a flat plane in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-model-a-flat-plane.md` · 10.5: differs
+- V12.5 · description · 13:29 · **How to model a round shape in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-model-a-round-shape.md` · 10.5: differs
+- V12.5 · description · 16:58 · **How to model a shape with a custom profile** → `steps/V12.5/04_modeling_3d/V12.5__model-a-shape-with-a-custom-profile.md` · 10.5: not in 10.5
+- V12.5 · description · 13:16 · **How to model a smooth shape** → `steps/V12.5/04_modeling_3d/V12.5__how-to-model-a-smooth-shape.md` · 10.5: not in 10.5
+- V12.5 · description · 13:02 · **How to model an angled shape in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-model-an-angled-shape.md` · 10.5: differs
+- V12.5 · description · 24:52 · **How to model and sculpt a lioness in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__model-and-sculpt-a-lioness.md` · 10.5: same
+- V12.5 · description · 03:00 · **How to Offset Components** → `steps/V12.5/04_modeling_3d/V12.5__how-to-offset-components.md` · 10.5: same
+- V12.5 · description · 15:19 · **How to put a model in a dish recess** → `steps/V12.5/04_modeling_3d/V12.5__how-to-put-a-model-a-dish-recess.md` · 10.5: same
+- V12.5 · transcript · 17:51 · **How to Segment 3D Models in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-segment-3d-models-in-aspire.md` · 10.5: not in 10.5
+- V12.5 · transcript · 24:02 · **How to slice a model** → `steps/V12.5/04_modeling_3d/V12.5__how-to-slice-a-model.md` · 10.5: differs
+- V12.5 · description · 03:14 · **How to Smooth Components** → `steps/V12.5/04_modeling_3d/V12.5__how-to-smooth-components.md` · 10.5: same
+- V12.5 · description · 17:42 · **How to use level effects - Clipping and mirror mode** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-level-effects.md` · 10.5: same
+- V12.5 · description · 19:10 · **How to use the component tree** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-the-component-tree.md` · 10.5: differs
+- V12.5 · description · 18:24 · **How to use the custom brush function in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-the-custom-brush-function.md` · 10.5: not in 10.5
+- V12.5 · description · 18:22 · **How to use the extrude and weave tool in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-the-extrude-and-weave-tool.md` · 10.5: same
+- V12.5 · description · 16:45 · **How to use the texture area tool in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-the-texture-area-tool.md` · 10.5: same
+- V12.5 · description · 13:37 · **How to use the turn and spin tool in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-the-turn-and-spin-tool.md` · 10.5: same
+- V12.5 · description · 17:52 · **How to use the two rail sweep in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-the-two-rail-sweep.md` · 10.5: same
+- V12.5 · description · 11:31 · **Introduction to 3D modeling** → `steps/V12.5/04_modeling_3d/V12.5__introduction-to-3d-modeling.md` · 10.5: same
+- V10.5 · transcript · **Create Shape Guide** → `steps/V10.5/04_modeling_3d/V10.5__create-shape-guide.md` · 10.5: same
+- V10.5 · description · **Level Clipping** → `steps/V10.5/04_modeling_3d/V10.5__level-clipping.md` · 10.5: same
+- V10 · transcript · **Coat of Arms** → `steps/V10/04_modeling_3d/V10__coat-of-arms.md` · 10.5: likely same
+- V10 · transcript · **Component Tree Guide** → `steps/V10/04_modeling_3d/V10__component-tree-guide.md` · 10.5: likely same
+- V10 · transcript · **Create Shape Guide** → `steps/V10/04_modeling_3d/V10__create-shape-guide.md` · 10.5: likely same
+- V10 · transcript · **Creating a Carved Recess** → `steps/V10/04_modeling_3d/V10__creating-a-carved-recess.md` · 10.5: likely same
+- V10 · description · **Creating a Dished Recess** → `steps/V10/04_modeling_3d/V10__creating-a-dished-recess.md` · 10.5: likely same
+- V10 · transcript · **Design & Make Project** → `steps/V10/04_modeling_3d/V10__design-make-project.md` · 10.5: likely same
+- V10 · transcript · **Extrude and Weave Guide** → `steps/V10/04_modeling_3d/V10__extrude-and-weave-guide.md` · 10.5: likely same
+- V10 · transcript · **Fleur De Lys** → `steps/V10/04_modeling_3d/V10__fleur-de-lys.md` · 10.5: likely same
+- V10 · transcript · **Golf Award** → `steps/V10/04_modeling_3d/V10__golf-award.md` · 10.5: likely same
+- V10 · description · **Introduction to Modeling** → `steps/V10/04_modeling_3d/V10__introduction-to-modeling.md` · 10.5: likely same
+- V10 · transcript · **Lily Leaf Molding** → `steps/V10/04_modeling_3d/V10__lily-leaf-molding__xFpJQjzQvgU.md` · 10.5: likely same
+- V10 · transcript · **Lioness** → `steps/V10/04_modeling_3d/V10__lioness.md` · 10.5: likely same
+- V10 · description · **Magic Beans Coffee Sign** → `steps/V10/04_modeling_3d/V10__magic-beans-coffee-sign.md` · 10.5: likely same
+- V10 · transcript · **Mantel Assembly** → `steps/V10/04_modeling_3d/V10__mantel-assembly.md` · 10.5: likely same
+- V10 · transcript · **Oak Leaf Branch** → `steps/V10/04_modeling_3d/V10__oak-leaf-branch.md` · 10.5: likely same
+- V10 · transcript · **Shell Sign** → `steps/V10/04_modeling_3d/V10__shell-sign.md` · 10.5: likely same
+- V10 · transcript · **Teddy Bear Head** → `steps/V10/04_modeling_3d/V10__teddy-bear-head.md` · 10.5: likely same
+- V10 · transcript · **Trout** → `steps/V10/04_modeling_3d/V10__trout.md` · 10.5: likely same
+
+## 3D, Two-Sided and Rotary Machining (37)
+
+- V12.5 · description · 4:22 · **How to apply Cutter Compensation in Vectric’s Advanced Machining Module** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__amm-cutter-comp.md` · 10.5: not in 10.5
+- V12.5 · description · 13:08 · **How to create 2D Toolpaths on a Spindle for Rotary Machining** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-2d-toolpaths-on-a-spindle-for-rotary-machining.md` · 10.5: same
+- V12.5 · description · 29:29 · **How to Create a Column** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-a-column.md` · 10.5: same
+- V12.5 · description · 10:38 · **How to create a fluted column** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-a-fluted-column.md` · 10.5: same
+- V12.5 · description · 8:22 · **How to create a rounded toolpath** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-a-rounded-toolpath.md` · 10.5: same
+- V12.5 · watched · 14:33 · **How to create a simple two sided project** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-a-two-sided-project.md` · 10.5: same
+- V12.5 · description · 9:02 · **How to create a spiral column** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-a-spiral-column.md` · 10.5: same
+- V12.5 · description · 19:08 · **How to create a Template for Cabinet Import in Vectric’s Advanced Machining Module** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__amm-template.md` · 10.5: not in 10.5
+- V12.5 · description · 25:53 · **How to create your own two sided model** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-a-two-sided-model.md` · 10.5: same
+- V12.5 · description · 6:43 · **How to export cabinet files from 3rd party software** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__amm-3rd-party-software.md` · 10.5: not in 10.5
+- V12.5 · description · 29:14 · **How to import a 3D model for two sided machining** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__import-a-3d-model-for-two-sided-machining.md` · 10.5: same
+- V12.5 · description · 23:34 · **How to Import and Unwrap a Full 3D Model for Rotary Machining** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-import-and-unwrap-a-full-3d-model-for-rotary-machining.md` · 10.5: differs
+- V12.5 · description · 14:00 · **How to import relief models for rotary machining** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__import-relief-models-for-rotary-machining.md` · 10.5: differs
+- V12.5 · description · 15:54 · **How to Model a Simple Spindle for Rotary Machining** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-model-a-simple-spindle-for-rotary-machining.md` · 10.5: same
+- V12.5 · watched · 11:22 · **How to use the 3D Finishing Toolpath** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-use-the-3d-finishing-toolpath.md` · 10.5: differs
+- V12.5 · watched · 7:23 · **How to use the 3D Roughing Toolpath** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-use-the-3d-roughing-toolpath.md` · 10.5: differs
+- V12.5 · description · 15:31 · **How to use the cabinet cut list import and cabinet labelling feature Import in Vectric’s Advanced Machining Module** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__amm-cabinet-cut-list-import.md` · 10.5: not in 10.5
+- V12.5 · description · 16:19 · **How to use the Drill Bank Feature in Vectric’s Advanced Machining Module** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__amm-drill-bank.md` · 10.5: not in 10.5
+- V12.5 · description · 25:40 · **How to Use the Vector Unwrapper Tool** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-use-the-vector-unwrapper-tool.md` · 10.5: same
+- V12.5 · description · 9:17 · **Introduction to two-sided machining** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__introduction-to-two-sided-machining.md` · 10.5: same
+- V12.5 · description · 10:44 · **Introduction to wrapped rotary** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__introduction-to-wrapped-rotary.md` · 10.5: same
+- V10 · transcript · **3D Tiling** → `steps/V10/05_3d_two_sided_rotary/V10__3d-tiling.md` · 10.5: likely same
+- V10 · description · **Con Rod** → `steps/V10/05_3d_two_sided_rotary/V10__con-rod-two-sided.md` · 10.5: likely same
+- V10 · description · **Creating a Column** → `steps/V10/05_3d_two_sided_rotary/V10__creating-a-column-3d.md` · 10.5: likely same
+- V10 · transcript · **Creating a Fluted Column** → `steps/V10/05_3d_two_sided_rotary/V10__creating-a-fluted-column.md` · 10.5: likely same
+- V10 · transcript · **Creating a Rounded Toolpath** → `steps/V10/05_3d_two_sided_rotary/V10__creating-a-rounded-toolpath-3d.md` · 10.5: likely same
+- V10 · description · **Creating a Spiral Column** → `steps/V10/05_3d_two_sided_rotary/V10__creating-a-spiral-column.md` · 10.5: likely same
+- V10 · transcript · **Fleur De Lys** → `steps/V10/05_3d_two_sided_rotary/V10__fleur-de-lys__ifb9bPNLvcM.md` · 10.5: likely same
+- V10 · transcript · **Golf Award** → `steps/V10/05_3d_two_sided_rotary/V10__golf-award__LAfY6kzOlm8.md` · 10.5: likely same
+- V10 · transcript · **Import and Unwrap a Full 3D Model for Rotary** → `steps/V10/05_3d_two_sided_rotary/V10__import-and-unwrap-full-3d-model-3d.md` · 10.5: likely same
+- V10 · description · **Importing Relief Models for Rotary Machining** → `steps/V10/05_3d_two_sided_rotary/V10__importing-relief-models-for-rotary-3d.md` · 10.5: likely same
+- V10 · transcript · **Introduction to Rotary Wrapped Text** → `steps/V10/05_3d_two_sided_rotary/V10__introduction-to-rotary-wrapped-text.md` · 10.5: likely same
+- V10 · transcript · **Introduction to Two Sided Machining** → `steps/V10/05_3d_two_sided_rotary/V10__introduction-to-two-sided-machining.md` · 10.5: likely same
+- V10 · description · **Lioness** → `steps/V10/05_3d_two_sided_rotary/V10__lioness__84mM5NCEgyQ.md` · 10.5: likely same
+- V10 · description · **Magic Beans Coffee Sign** → `steps/V10/05_3d_two_sided_rotary/V10__magic-beans-coffee-sign__BTmeUpfii1c.md` · 10.5: likely same
+- V10 · transcript · **Modeling a Spindle** → `steps/V10/05_3d_two_sided_rotary/V10__modeling-a-spindle-3d.md` · 10.5: likely same
+- V10 · transcript · **Two Sided Marlin** → `steps/V10/05_3d_two_sided_rotary/V10__two-sided-marlin.md` · 10.5: likely same
+
+## Unresolved placeholders (not counted as tutorials)
+
+- V10:unavailable:VectorDrawing-RSS-tail-13 · Unrecovered RSS feed entry 13 (title unavailable) · Unrecovered playlist RSS entry: the source RSS response exposed only 12 entries, while the playlist is reported as 18 videos. Three allowed web searches did not
+- V10:unavailable:VectorDrawing-RSS-tail-14 · Unrecovered RSS feed entry 14 (title unavailable) · Unrecovered playlist RSS entry: the source RSS response exposed only 12 entries, while the playlist is reported as 18 videos. Three allowed web searches did not
+- V10:unavailable:VectorDrawing-RSS-tail-15 · Unrecovered RSS feed entry 15 (title unavailable) · Unrecovered playlist RSS entry: the source RSS response exposed only 12 entries, while the playlist is reported as 18 videos. Three allowed web searches did not
+- V10:unavailable:search-lead:text-creation-guide · Unverified search lead: Text Creation Guide · Unverified lead: the candidate token FyqTdMUzTI8 appeared in a third-party mirror URL, but the mirror returned unrelated music content. No official video ID/tit
+- V10:unavailable:search-lead:vectophone · Unverified search lead: Vectophone · Unverified lead: a third-party index suggests “Vectophone,” but none of the three web searches verified an official V10 Vector Drawing playlist entry or direct 
+- V10:unavailable:search-lead:vectric-widget · Unverified search lead: Vectric Widget · Unverified lead: the candidate token 2SGXMBBW7_o appeared only in a third-party mirror slug; the page reported a failed YouTube search. Official video identity 

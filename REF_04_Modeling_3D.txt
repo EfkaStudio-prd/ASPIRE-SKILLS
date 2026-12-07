@@ -1,0 +1,311 @@
+# Aspire reference: 3D Modeling (build 2026-11-30)
+
+Companion file of the Aspire skill. Contents: playbook, full tool reference (V10.0 manual, cross-checked with V12.5), and every tutorial in this area with its step-file path inside Aspire_Tutorial_Steps.zip.
+
+## Playbook
+
+These are workflow patterns grounded in the fetched V10 manual. They are not machine-ready cut recipes. Confirm the actual stock, workholding, tool geometry and postprocessor before calculating or running toolpaths on the ISMATECH TPM 1325. Video step files are currently synopsis/bookmark-based and need transcript verification.
+
+### 1. Rounded / domed 3D letters for signage
+
+1. Prepare closed letter vectors and check that the intended lettering is closed and correctly sized in the mm job.
+2. Use **Create Shape** with a **Curved** profile for rounded caps, or **Angle** for a bevel-like face. Choose **No Limit**, **Limit to Height**, or **Scale to Exact Height** deliberately; remember Base Height is additional.
+3. Set the component’s combine mode and position in **Component Properties**. For raised lettering within a plaque, start with Add when contained; use Merge High only where a partial overlap should retain the higher surface.
+4. Inspect 3D preview and the component tree order. Verify every letter height against material thickness, then derive a silhouette boundary if needed for 3D toolpaths.
+
+References: [Create Shape](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Shape), [Component Properties](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Component%20Properties), [Create Vector Boundary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-vector-boundary-from-selected-components). Related step synopsis: `steps/V10__create-shape-guide.md`, `steps/V10.5__create-shape-guide.md`.
+
+### 2. 3D sign with a swept border
+
+1. Draw inner and outer closed border rails; ensure start points and corresponding corners/nodes align.
+2. Open **Two Rail Sweep**, use the two vectors as rails, then attach an open-vector cross-section. Add sections at corners/features where proportional rail positions do not correspond.
+3. Use **Fill center of inner closed vector rails** when the desired result is a filled plaque center; leave it off for a hollow frame. Toggle width scaling only if height should track rail spacing.
+4. Inspect section orientation, rail order and preview; reverse/swap rails if the cross-section hangs incorrectly. Set combine mode for border-to-sign interaction and confirm the border does not create unintended ridges.
+
+References: [Two Rail Sweep](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Two%20Rail%20Sweep), [Component Tree](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/component-tree). Related step synopsis: `steps/V10__magic-beans-coffee-sign.md`, `steps/V10__shell-sign.md`.
+
+### 3. Combine clipart or imported Blender/Fusion STL/OBJ components
+
+1. Import native Aspire/clipart when available; for a mesh, use **Import a Component or 3D Model** and choose a suitable orientation. Select mm for the job and confirm the import scale because mesh files may lack reliable units.
+2. In the flat-job import form, lock XYZ ratio unless intentional distortion is required; inspect the zero-plane cutoff and discard-below-zero setting. For two-sided jobs, choose **Create both sides** only when the job is genuinely configured as two-sided.
+3. Place each component on an intentional level, set name/combine mode, and order components bottom-to-top in the **Component Tree**. Use Add for contained raised detail, Subtract for recesses, Merge High/Low for partial intersections.
+4. Keep the editable source components; use **Create Component from Visible Model** or Ctrl-Bake only when an operation requires consolidation. Inspect the composite and hide non-target components before output.
+
+References: [Import Component/3D Model](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/import-a-component-or-3d-model), [Import 3D Model into Single or Two Sided Job](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Orientate%203D%20Model%20Flat), [Create Component from Visible Model](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-component-from-visible-model), [Component Tree](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/component-tree). Related step synopsis: `steps/V10__mantel-assembly.md`, `steps/V10__design-make-project.md`.
+
+### 4. Repeating texture panels
+
+1. Convert an image directly with **Create Component from Bitmap** when using grayscale relief, particularly if the source has 16-bit image data. Adjust its default height and combine mode.
+2. For a repeating surface, use **Create Texture Area** with a seed component and closed boundary vector. Set X/Y spacing and shift as percentages; positive spacing creates gaps, negative spacing overlaps.
+3. Use reflection to vary repetition. Edit tile size through **Edit Textured Area Component**; resizing the texture area changes the tiled region, not tile size.
+4. Preview the boundary, seams and grayscale relief; ensure no texture spills into letter faces or cutout borders.
+
+References: [Create Component from Bitmap](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-component-from-bitmap), [Create Texture Area](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Texture%20Area). Related step synopsis: `steps/V10__magic-beans-coffee-sign.md`, `steps/V10__trout.md`.
+
+### 5. Prepare a model for two-sided machining or limited material thickness
+
+1. For a two-sided import, set up the correct double-sided job first; use **Create both sides** in the import form and inspect both resulting components.
+2. Use **Scale Model Height** to set an exact Z height or proportionally limit the composite; select **Scale Both Sides** when both sides must match.
+3. For models exceeding available stock/tool/gantry limits, use **Slice Model** with a deliberate slice thickness or slice count, optionally creating boundary vectors. Hide components that should not be included.
+4. Use **Replace Below** to remove/flatten an unwanted base or imported scan thickness; compare the result to the zero plane. Validate that the opposing side datum, alignment and stock thickness are handled in the job setup—not guessed from the relief model.
+
+References: [Import 3D Model into Single or Two Sided Job](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Orientate%203D%20Model%20Flat), [Scale Model Height](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Scale%20Model%20Height), [Slice Model](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Slice%20Model), [Replace Below](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Replace%20Below).
+
+### 6. Export an STL geometry file for the Iguana 3D printer
+
+1. In Aspire’s STL export, select **Approximate tolerance** or **Maximum number of triangles**; balance surface fidelity against file size and inspect the triangulation preview and reported maximum error.
+2. Choose a back-face option based on intended geometry: **Close with a flat plane** for a closed relief mesh; use the two-sided option only for a genuine two-sided composite. **Leave Open** intentionally exports a shell.
+3. Save as STL and treat the result only as geometry. The export does not determine printer profile, supports, slicing, orientation or print settings; those belong to the separate printer workflow.
+
+Reference: [Export Model as an STL File](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Export%20Model%20as%20an%20STL%20file). Related step synopsis: `steps/V10__creating-a-dished-recess.md`, `steps/V10__creating-a-carved-recess.md`.
+
+
+### Wave-2 V12.5 cross-checks (not available in Aspire 10.514)
+
+- To examine an external Blender/Fusion model with undercuts, see `steps/V12.5__how-to-segment-3d-models-in-aspire.md`. Its V11+ segmenting workflow is absent from Dwi’s 10.514; segment in external CAD and import pieces instead.
+- For a V10.5-safe texture panel, pair `steps/V12.5__how-to-use-the-texture-area-tool.md` with the V10.0 **Create Texture Area** reference. Core tiling exists in 10.514, but V12 screenshots/labels may differ.
+- For component sculpting, `steps/V12.5__how-to-use-the-custom-brush-function.md` describes a V11+ custom brush. In 10.514, use ordinary sculpting or separately modeled components rather than assuming a custom-brush control exists.
+
+## Tool reference
+
+Coverage note: the supplied TOC says 25 Modeling pages, but the explicitly enumerated list has 24 titles; the full Modeling section in the TOC has 25 entries because it additionally lists “Importing a 3D Model into Rotary job.” This reference includes that rotary page so every actual Modeling-section entry is covered, plus the requested Celtic Weave Creator and 3D Design and Management pages. Descriptions below are condensed from the fetched official V10 help pages; see each linked source.
+
+### Add Draft to Model
+
+Modeling tab. Applies minimum draft to vertical/steep walls of the visible composite model; slider or typed draft angle; Apply creates a new baked component from visible components. Original remains visible (may be obscured). For mold/vacuum-forming masters. In a two-sided job, apply separately on each side.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Add%20Draft%20to%20Model
+
+### Baking Components
+
+Modeling tab / Component Tree. Consolidates selected components into one new component; dynamic fade, tilt or distortion becomes permanent and individual pieces are no longer separately editable. Aspire may prompt when required. Ctrl-click the Bake icon to keep originals and create a baked copy. Use only after preserving a safe editable version.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/baking-components
+
+### Clearing or Splitting Components
+
+Modeling tab. Clear Component Inside Selected Vectors removes model inside the last-selected region; Clear Component Outside Selected Vectors removes outside. Select model component(s) first, cropping vector last. Split Component divides one selected component using one open/closed vector; open-vector ends are extrapolated to model-area edges; outputs get -A/-B suffixes. Multiple components/groups may require baking.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/clearing-or-splitting-components
+
+### Component Properties
+
+Modeling tab or double-click a component/level in Component Tree. Combine: Add, Subtract, Merge (keeps higher overlap = Merge High), Low (keeps lower overlap = Merge Low), Multiply (height product at overlap). Shape Height scales Z percentage; Base Height lifts on a flat plane; Reset Heights clears dynamic height settings. Fade uses Set Anchor and two 2D points plus fade percentage; Tilt uses Set Anchor and two points plus angle. Bake makes dynamic changes permanent. Appearance: Same as Parent, Solid Color, Use Material, Color from Children (group/level); Highlight Selected Component toggles red selection tint. Multiple selections disable name editing; Level properties limited to name/combine/base height/appearance.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Component%20Properties
+
+### Component Tree
+
+Modeling tab. Composite model is combined bottom-to-top; order is significant. Combine modes shown per component: Add, Subtract, Merge High, Merge Low and Multiply (see 3D Design and Management / Component Properties). Groups expand/collapse; levels combine their contents before levels combine. Select via tree, 2D grayscale preview, or double-click in 3D; Ctrl/Shift select; double-click opens properties; right-click offers per-component commands. Drag or arrow controls reorder; Ctrl-drag copies. 3D transform handles permit move/scale/rotate; floating component-property handle adjusts combine mode, shape/base height, fade and tilt.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/component-tree
+
+### Create Component from Bitmap
+
+Modeling tab. With a bitmap selected, creates a component named after it. With no bitmap selected, opens a file dialog and converts an image directly; this bypasses an import conversion that can reduce shades and is preferred for direct conversion, especially 16-bit images. The result is auto-scaled and set to Add; adjust component height, combine mode, size and position.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-component-from-bitmap
+
+### Create Component from Visible Model
+
+Modeling tab. Creates one component from the current visible composite and places it on the active level. Useful as a safe working copy for operations such as baking/sculpting when source components span levels; preserves the original component structure for later editing.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-component-from-visible-model
+
+### Create Shape
+
+Modeling tab; needs one or more closed vectors. Shape Profile: Curved (dome), Angle (pyramid/bevel; maximum angle 89°), Flat. Base Height adds a flat base below the profile. Final Height: No Limit lets geometry/profile determine height; Limit to Height flattens at entered height; Scale to Exact Height scales profile to entered height. Base Height is added separately and not governed by Final Height. Tilt: enable, Set Anchor, click pivot then raised point; enter angle (default shown as 10°) and apply. Common controls: component name/combine mode, Reset, Apply/update preview, Start New Component (keep current and begin new), Close. If selecting another vector before Start New Component, current shape is discarded. Typed values can be applied with Space or Apply.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Shape
+
+### Create Texture Area
+
+Modeling tab. Requires one seed component; optional closed boundary vector(s), otherwise fills job. Spacing X/Y is percentage of tile width/height; positive opens gaps, negative overlaps. Translation X/Y shifts alternate rows/columns as percentages. Reflection has four tile buttons, each cycles none/horizontal/vertical/both. Apply creates patterned component and hides seed. Transform Object resizes/moves/rotates area; Edit Textured Area Component changes seed tile size/location via 2D handles. Resizing the area changes coverage, not tile size. Apply/Reset/Start New Component/Close follow common modeling behavior.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Texture%20Area
+
+### Create Vector Boundary From Selected Components
+
+Modeling tab. Makes one or more closed vectors around selected component silhouette; multiple boundaries are grouped. Typical use: boundary for 3D Roughing, 3D Finishing or Profile toolpaths; ungroup to edit individual vectors. Also works for components visible in Mirror Mode.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-vector-boundary-from-selected-components
+
+### Create Zero Plane
+
+Modeling tab. Creates a component the size of the job with zero height. Use as a neutral plane/reference when composing reliefs or dished forms; no additional options are described on this help page.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-zero-plane
+
+### Emboss Component
+
+Modeling tab; select a component first. Scale Height slider reduces/sets final relief height while preserving surface detail better than standard Shape Height scaling; Detail Smoothness reduces noise from detail scaling. Intended mainly for imported full-3D/high-relief data; results vary by model.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Emboss%20Component
+
+### Export Model as an STL File
+
+Modeling tab / export model. Limit Triangles By: Approximate tolerance (smaller tolerance = more detail/larger file) or Maximum number of triangles (higher count = more detail/larger file). Back face: Leave Open (shell); Close with inverted front (two-sided solid); Close with a flat plane (closed print-ready geometry); two-sided jobs can triangulate both sides into one closed mesh; rotary-only Close sides caps ends. Triangulate previews; reports triangle count and maximum error; shaded triangulation toggles display; Save Triangulation exports STL by default, or OBJ/POV. OBJ also creates MTL/JPG. Treat as geometry only for Dwi’s printer; no slicer/printer settings are represented.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Export%20Model%20as%20an%20STL%20file
+
+### Extrude and Weave
+
+Modeling tab. Full option inventory: select one/more open/closed Drive Rails → Use Selection; Reverse Rail, Make Start Point/Insert Start Point on closed rail, Clear Rails. Cross section mode: Use Vector Cross Sections (open vectors; attach one/multiple to rail; Add To All Rail Nodes; right-click Delete Cross Section/Remove All; Smooth toggle per section) or Use a Component. Vector options: Create sharp corners; Sweep between spans; smooth/unsmooth each section. Component options: Stretch to drive rail length or Fill with multiple copies; set Overlap; Flip alternate copies. Weave at crossings uses first rail direction for over/under; Reverse Rail changes order. Scale Shape changes strand heights using Z Under/Z Over percentages; Add Base preserves section/component thickness while adding beneath strands. Scale to Exact Height sets maximum. Common component name/combine mode, Reset, Apply, Start New Component and Close. Rail vectors can be edited in 2D (N node edit/T transform) and reselected.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Extrude%20and%20Weave
+
+### Import 3D Model into Single or Two Sided Job
+
+Import/orient form for flat single- or two-sided jobs. Initial Orientation: choose one of six top-facing directions; five Rotation about Z choices. Interactive Rotation: XYZ-View changes view only; XYZ/X/Y/Z modes rotate model. Model Size: Lock XYZ ratio preserves proportions; unlock permits independent X/Y/Z; Apply updates. Units mm/inches and Scale mm/inches converts values by 25.4. Zero Plane Position slider with Middle/Bottom buttons sets cutoff; undercuts discarded and walls extend down to plane. Discard data below zero plane removes negative data; leave unchecked for recessed/negative models. Create both sides creates top/bottom components in two-sided job. Center Model moves bounding-box center to XYZ zero. Apply Perspective along Z enables slider distortion. OK creates component(s); Cancel exits.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Orientate%203D%20Model%20Flat
+
+### Import a Component or 3D Model
+
+File → Import Component/3D Model. Opens CRV3D and third-party formats. CRV3D imports visible saved data as one component; 3DCLIP retains structure; V3M imports Vectric/Design & Make component; STL, 3D DXF mesh, 3DS, OBJ and SKP use the orientation/scaling import form. STL/mesh data must be oriented/scaled and converted to a base-relief component; Aspire does not retain full undercuts as a machinable relief.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/import-a-component-or-3d-model
+
+### Offset Model
+
+Modeling tab. Specifies positive or negative 3D offset of composite model; Preview shows result, OK accepts, Cancel exits. Clip Z values to Zero Plane keeps result positive by removing portions below zero. Repeated Preview clicks apply the offset repeatedly; Cancel clears all preview effects.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Offset%20Model
+
+### Replace Below
+
+Modeling tab. Trims/flattens selected component(s) below a height. Replace Value Below sets threshold; Replace Value With chooses Transparent (remove) or Plane (replace at height). Lower Component by Value drops model by threshold; zero removes below zero-plane. Height is local to selected component(s); double-click 3D view to set height. Single component is replaced; multiple components/level are baked to one before operation.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Replace%20Below
+
+### Scale Model Height
+
+Modeling tab. Globally scales composite model height to manage stock/depth without editing components individually. Scale Height slider sets percent; Set Exact Height enters working-unit dimension. In two-sided setup, Scale Both Sides controls whether both sides are scaled; Apply/OK keeps change, Cancel discards.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Scale%20Model%20Height
+
+### Sculpting
+
+Modeling tab; select one or more components (multiple/group may be baked); optionally select bitmap overlay. Tools: Smooth, Smudge, Deposit, Remove, Undo Brush (Shift erases region), Twiddle (Alt+left drag rotates view). Diameter, Strength and Smoothness control brush; Preserve Transparency masks to component edge (0 toggles); Show Grayscale Background shows other components. Mode Normal/Raise/Lower affects smoothing/smudging. Overlay image opacity/show toggle (O). Presets list/Add/Remove. Changes: Keep snapshots; Discard since last Keep; OK accepts; Cancel discards entire session. Ctrl+Z undoes last stroke.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Sculpting
+
+### Slice Model
+
+Modeling tab. Divides visible composite into Z-slice components for stock/tool/gantry thickness limits. Hide components not to slice. Slice Thickness sets per-slice thickness and reports count/top-slice thickness; Number of Slices sets count and derives thickness. Create Boundary Vectors adds boundaries for machining. Slice Model creates slices while retaining originals; delete, hide or move original components to avoid a visually overlaid stack.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Slice%20Model
+
+### Smooth Components
+
+Modeling tab; select components. Smoothing slider (default 50%) adjusts whole-component filter. Preserve Transparency confines smoothing within silhouette; unchecked blurs edge into background. Bake Current Smoothing commits current amount and resets slider for further smoothing. Multi-component selection/group may bake; back up originals. Tile 2D and 3D views to inspect in real time.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Smooth%20Components
+
+### Turn and Spin
+
+Modeling tab; requires open-vector cross section. Turn (Rotate) revolves profile around line from start to end point. Spin revolves profile around the left endpoint, so position vector to the right of desired axis. Scale to Exact Height limits maximum Z; common model name/combine mode, Reset, Apply, Start New Component and Close.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Turn%20and%20Spin
+
+### Two Rail Sweep
+
+Modeling tab. Full option inventory: select two open/closed Drive Rails → Use Selection; Reverse Rail, Swap Rail Order (changes section hang), Make Start Point/Insert Start Point on closed rails, Clear Rails. Add one/more open cross-section vectors; attach at rail positions; first section creates start/end sections; add/replace/reposition/remove sections; Add To All Rail Nodes when rails have matching nodes; right-click Remove All Cross Sections. Scale cross sections with width changes height with rail spacing. Sweep between spans (requires matching node/span structure) preserves span correspondence. Fill center of inner closed vector rails fills border interior. Per-section Smooth toggles transition smoothness. Scale to Exact Height sets maximum. Common name/combine mode, Reset, Apply, Start New Component, Close. Misaligned proportional node locations can twist/stretch borders; add sections at matching features/corners.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Two%20Rail%20Sweep
+
+### Importing a 3D Model into Rotary job
+
+Import/orient form for rotary job. Imported model type Full 3D model or Flat model changes available workflow. Initial Orientation chooses one of six top directions plus Z-axis rotation; interactive rotation can change view only (XYZ-View) or actual orientation (XYZ/X/Y/Z). Full 3D only: rotation-axis movement On/Off; bounding-cylinder length/diameter scale; model units; Lock ratio; Scale model to fit material; Reset to Original Size; Resize material block. Flat model: XYZ scale, units, Lock ratio, fit material, reset. OK creates component; Cancel exits. Initial orientation resets interactive rotation.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Orientate%203D%20Model%20Rotary
+
+### Celtic Weave Creator
+
+Preinstalled Gadget. Knot Grid size and Update Grid Size; interactive Weave Preview cycles each crossing Cut Vertical/Cut Horizontal/Cut Neither; Reset Grid Content; choose Cross Sections and Create Cross Section; Apply converts design to 2D vectors, editable/re-applicable; Close. To make 3D weave, select weave rails (not section), use Extrude and Weave → Use Selection, select section vector and attach to rails, Apply. Full weave options are in Extrude and Weave reference.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/celtic-weave-creator
+
+### 3D Design and Management
+
+User Guide. Explains 3D View/composite model; component/level organization; creation via modeling tools, imported models/clipart, bitmap textures and splitting; dynamic height/tilt/fade; combine modes Add, Subtract, Merge High, Merge Low, plus Multiply (specialized height multiplication). Add/subtract often work for contained forms; Merge High for partial overlaps; Merge Low for recess/intersection-like effect; Multiply for controlled height multiplication. Mirror modes: left-right/right-left/top-bottom/bottom-top and four quadrant modes. Multi Sided View displays both sides in two-sided jobs.
+
+Documentation: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/3d-design-and-management
+
+
+### V12.5 tutorial documentation cross-checks (Wave 2)
+
+The following current manual pages were fetched and used to write the V12.5 category step-file outlines. Their procedures clarify current UI only; V10.5 notes in each step refer to the supplied A5 version map.
+
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Add%20Draft%20to%20Model/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Create%20Shape/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Create%20Texture%20Area/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Extrude%20and%20Weave/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Offset%20Model/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Orientate%203D%20Model%20Flat/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Sculpting/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Slice%20Model/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Smooth%20Components/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Two%20Rail%20Sweep/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/baking-components/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/clearing-or-splitting-components/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/component-tree/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/create-component-from-bitmap/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/create-component-from-visible-model/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/create-cross-section-vector/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/create-vector-boundary-from-selected-components/index.html
+- https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/page/3d-design-and-management/index.html
+- V12.5 modeling summary: https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/page/3d-design-and-management/index.html (URL used as a reference candidate; the matching page was not separately fetched in this pass).
+
+## Tutorials in this area (50)
+
+- V12.5 · description · 02:49 · **How to Add a Draft to a Component in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-add-a-draft-to-a-component-in-aspire.md` · 10.5: same
+- V12.5 · transcript · 10:32 · **How to Bake a Component** → `steps/V12.5/04_modeling_3d/V12.5__how-to-bake-a-component.md` · 10.5: differs
+- V12.5 · description · 14:01 · **How to create a carved recess in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-create-a-carved-recess.md` · 10.5: differs
+- V12.5 · description · 03:21 · **How to Create a Component from a Visible Model** → `steps/V12.5/04_modeling_3d/V12.5__how-to-create-a-component-from-a-visible-model.md` · 10.5: same
+- V12.5 · description · 05:18 · **How to create a component texture in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-create-a-component-texture.md` · 10.5: same
+- V12.5 · description · 02:16 · **How to create a cross section vector** → `steps/V12.5/04_modeling_3d/V12.5__how-to-create-a-cross-section-vector.md` · 10.5: not in 10.5
+- V12.5 · description · 02:57 · **How to Create a Vector Boundary Around Your Components** → `steps/V12.5/04_modeling_3d/V12.5__how-to-create-a-vector-boundary-around-your-components.md` · 10.5: same
+- V12.5 · description · unknown · **How to create a zero plane** → `steps/V12.5/04_modeling_3d/V12.5__how-to-create-a-zero-plane.md` · 10.5: same
+- V12.5 · description · 03:33 · **How to Crop and Split components in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-crop-and-split-components-in-aspire.md` · 10.5: same
+- V12.5 · description · 23:14 · **How to make a 3D project with Design and Make models** → `steps/V12.5/04_modeling_3d/V12.5__make-a-3d-project-with-design-and-make.md` · 10.5: same
+- V12.5 · description · 16:50 · **How to make lithophanes in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-make-lithophanes.md` · 10.5: same
+- V12.5 · description · 09:19 · **How to model a flat plane in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-model-a-flat-plane.md` · 10.5: differs
+- V12.5 · description · 13:29 · **How to model a round shape in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-model-a-round-shape.md` · 10.5: differs
+- V12.5 · description · 16:58 · **How to model a shape with a custom profile** → `steps/V12.5/04_modeling_3d/V12.5__model-a-shape-with-a-custom-profile.md` · 10.5: not in 10.5
+- V12.5 · description · 13:16 · **How to model a smooth shape** → `steps/V12.5/04_modeling_3d/V12.5__how-to-model-a-smooth-shape.md` · 10.5: not in 10.5
+- V12.5 · description · 13:02 · **How to model an angled shape in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-model-an-angled-shape.md` · 10.5: differs
+- V12.5 · description · 24:52 · **How to model and sculpt a lioness in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__model-and-sculpt-a-lioness.md` · 10.5: same
+- V12.5 · description · 03:00 · **How to Offset Components** → `steps/V12.5/04_modeling_3d/V12.5__how-to-offset-components.md` · 10.5: same
+- V12.5 · description · 15:19 · **How to put a model in a dish recess** → `steps/V12.5/04_modeling_3d/V12.5__how-to-put-a-model-a-dish-recess.md` · 10.5: same
+- V12.5 · transcript · 17:51 · **How to Segment 3D Models in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-segment-3d-models-in-aspire.md` · 10.5: not in 10.5
+- V12.5 · transcript · 24:02 · **How to slice a model** → `steps/V12.5/04_modeling_3d/V12.5__how-to-slice-a-model.md` · 10.5: differs
+- V12.5 · description · 03:14 · **How to Smooth Components** → `steps/V12.5/04_modeling_3d/V12.5__how-to-smooth-components.md` · 10.5: same
+- V12.5 · description · 17:42 · **How to use level effects - Clipping and mirror mode** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-level-effects.md` · 10.5: same
+- V12.5 · description · 19:10 · **How to use the component tree** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-the-component-tree.md` · 10.5: differs
+- V12.5 · description · 18:24 · **How to use the custom brush function in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-the-custom-brush-function.md` · 10.5: not in 10.5
+- V12.5 · description · 18:22 · **How to use the extrude and weave tool in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-the-extrude-and-weave-tool.md` · 10.5: same
+- V12.5 · description · 16:45 · **How to use the texture area tool in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-the-texture-area-tool.md` · 10.5: same
+- V12.5 · description · 13:37 · **How to use the turn and spin tool in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-the-turn-and-spin-tool.md` · 10.5: same
+- V12.5 · description · 17:52 · **How to use the two rail sweep in Aspire** → `steps/V12.5/04_modeling_3d/V12.5__how-to-use-the-two-rail-sweep.md` · 10.5: same
+- V12.5 · description · 11:31 · **Introduction to 3D modeling** → `steps/V12.5/04_modeling_3d/V12.5__introduction-to-3d-modeling.md` · 10.5: same
+- V10.5 · transcript · **Create Shape Guide** → `steps/V10.5/04_modeling_3d/V10.5__create-shape-guide.md` · 10.5: same
+- V10.5 · description · **Level Clipping** → `steps/V10.5/04_modeling_3d/V10.5__level-clipping.md` · 10.5: same
+- V10 · transcript · **Coat of Arms** → `steps/V10/04_modeling_3d/V10__coat-of-arms.md` · 10.5: likely same
+- V10 · transcript · **Component Tree Guide** → `steps/V10/04_modeling_3d/V10__component-tree-guide.md` · 10.5: likely same
+- V10 · transcript · **Create Shape Guide** → `steps/V10/04_modeling_3d/V10__create-shape-guide.md` · 10.5: likely same
+- V10 · transcript · **Creating a Carved Recess** → `steps/V10/04_modeling_3d/V10__creating-a-carved-recess.md` · 10.5: likely same
+- V10 · description · **Creating a Dished Recess** → `steps/V10/04_modeling_3d/V10__creating-a-dished-recess.md` · 10.5: likely same
+- V10 · transcript · **Design & Make Project** → `steps/V10/04_modeling_3d/V10__design-make-project.md` · 10.5: likely same
+- V10 · transcript · **Extrude and Weave Guide** → `steps/V10/04_modeling_3d/V10__extrude-and-weave-guide.md` · 10.5: likely same
+- V10 · transcript · **Fleur De Lys** → `steps/V10/04_modeling_3d/V10__fleur-de-lys.md` · 10.5: likely same
+- V10 · transcript · **Golf Award** → `steps/V10/04_modeling_3d/V10__golf-award.md` · 10.5: likely same
+- V10 · description · **Introduction to Modeling** → `steps/V10/04_modeling_3d/V10__introduction-to-modeling.md` · 10.5: likely same
+- V10 · transcript · **Lily Leaf Molding** → `steps/V10/04_modeling_3d/V10__lily-leaf-molding__xFpJQjzQvgU.md` · 10.5: likely same
+- V10 · transcript · **Lioness** → `steps/V10/04_modeling_3d/V10__lioness.md` · 10.5: likely same
+- V10 · description · **Magic Beans Coffee Sign** → `steps/V10/04_modeling_3d/V10__magic-beans-coffee-sign.md` · 10.5: likely same
+- V10 · transcript · **Mantel Assembly** → `steps/V10/04_modeling_3d/V10__mantel-assembly.md` · 10.5: likely same
+- V10 · transcript · **Oak Leaf Branch** → `steps/V10/04_modeling_3d/V10__oak-leaf-branch.md` · 10.5: likely same
+- V10 · transcript · **Shell Sign** → `steps/V10/04_modeling_3d/V10__shell-sign.md` · 10.5: likely same
+- V10 · transcript · **Teddy Bear Head** → `steps/V10/04_modeling_3d/V10__teddy-bear-head.md` · 10.5: likely same
+- V10 · transcript · **Trout** → `steps/V10/04_modeling_3d/V10__trout.md` · 10.5: likely same

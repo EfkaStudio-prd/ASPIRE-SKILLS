@@ -1,0 +1,296 @@
+# Aspire reference: Editing, Layers and Nesting (build 2026-11-30)
+
+Companion file of the Aspire skill. Contents: playbook, full tool reference (V10.0 manual, cross-checked with V12.5), and every tutorial in this area with its step-file path inside Aspire_Tutorial_Steps.zip.
+
+## Playbook
+
+For Dwi Rafa's Aspire 10.514 workflow in millimetres on signage/fabrication jobs. Work on a copy of imported files until cleanup is verified. Tool/feed/depth values must come from Dwi's validated tool database and machine/material setup; no demo or assumed cutting parameters are given here.
+
+### 1. Preflight a LitCAD/Fusion/SketchUp DXF or SVG before toolpaths
+1. Import vectors, then isolate the imported artwork on a named layer. Hide/lock original/reference geometry before editing. See [Layer Management](tools_reference.md#layer-management).
+2. Use Vector Selection Mode carefully: left-to-right selects fully enclosed objects; right-to-left also includes objects touched by the selection marquee. Avoid accidentally selecting nearby contours. [Vector Selection Mode](tools_reference.md#vector-selection-mode)
+3. Run Vector Validator on the selection first; inspect reported overlaps/intersections and zero-length spans. If no selection is active, it checks all visible vectors on the current side/sheet and visible layers. [Vector Validator](tools_reference.md#vector-validator)
+4. For a crossing/overlap to remove, use Interactive Vector Trim; if the contours need systematic inside/outside clipping, use Trim Objects against a selected boundary. Group a multi-vector trim boundary first. [Interactive Vector Trim](tools_reference.md#interactive-vector-trim) · [Trim Objects](tools_reference.md#trim-objects)
+5. For small open endpoints, select the appropriate closure strategy: Join Open Vectors for endpoints within tolerance; straight-line join for direct closure; smooth join when a curved closure is intended; moving-endpoint join when moving each endpoint to their midpoint is acceptable. [Join Open Vectors](tools_reference.md#join-open-vectors)
+6. Re-run Validator and use Measure - Inspect for critical sizes, endpoint coordinates, and contour span counts. Save a cleaned copy before making toolpaths. [Measure - Inspect](tools_reference.md#measure---inspect)
+
+**Decision points / failure modes:** open contours stop closed-profile operations; duplicate or overlapping vectors can create repeated cuts; an auto-trim/auto-join may alter the intended outline. Do not delete reported items blindly—confirm the intended contour and revalidate after each cleanup pass.
+
+### 2. Weld and offset acrylic letters or 3D signage outlines
+1. Keep the original text/vectors on a locked reference layer; work on a duplicate on a clearly named fabrication layer. [Layer Management](tools_reference.md#layer-management)
+2. Where overlapping closed shapes should become one outside outline, select and **Weld Vectors**. Welding retains internal character regions for text. Inspect counters/holes and confirm no unintended bridges. [Weld Vectors](tools_reference.md#weld-vectors)
+3. Where only shared area is required, use **Overlap Vectors**; where an area should be removed, use **Subtract Vectors**. In both, selection order matters and the last-selected vector is the overlap/subtract operand. [Overlap Vectors](tools_reference.md#overlap-vectors) · [Subtract Vectors](tools_reference.md#subtract-vectors)
+4. Create an outward/inward outline using **Offset Vectors** and enter the design clearance/edge distance required for the job. For open vectors, confirm direction via the green start node before choosing left/right. Keep sharp corners only where desired. [Offset Vectors](tools_reference.md#offset-vectors)
+5. For inside slot corners that need cutter relief, use Create Fillets. Choose normal for a design radius, dog-bone for corner relief, or T-bone when a slot and tool are similar in width; the manual specifically cautions against dog-bones in that latter situation. [Create Fillets](tools_reference.md#create-fillets)
+6. Run Vector Validator, then Measure - Inspect and preview the outline before calculating toolpaths.
+
+**Failure modes:** offsets around tight corners can create self-intersections/collapses; welding can change the number/shape of contours; fillet removal may replace original curves with straight lines. Inspect geometry at full zoom and retain the untouched layer.
+
+### 3. Nest many letters or panels on a 1220 × 2440 mm sheet
+1. Set the job/material to the actual usable sheet dimensions and datum/origin for the machine setup. The requested stock size is 1220 × 2440 mm; confirm purchased stock and hold-down allowances rather than assuming nominal stock is exact.
+2. Select complete parts. Nest Parts treats overlapping/contained selected objects as a part; it supports open/closed vectors, text, or components, but does not nest components and other object types simultaneously. [Nest Parts](tools_reference.md#nest-parts)
+3. Set **Tool Dia.** to the actual profile cutter diameter, then set **Clearance** and **Border Gap** to the job's required part spacing and edge margin. The manual combines tool diameter and clearance for minimum part-to-part spacing and combines clearance with border gap at the boundary.
+4. Choose **Nest From** corner and **Nest Direction** based on grain, panel orientation, access, and the preferred cutting order. Enable rotation only when allowed; enable mirroring only if part handedness/cut direction does not matter. Use **Allow parts inside other parts** only where an internal waste area is valid.
+5. If nesting into an offcut or irregular shape, select that outline last and enable **Last vector is nest boundary**; check that the boundary stays within the job area. Adjust per-part **Number of Copies** as needed and choose the active sheet.
+6. Inspect every resulting sheet, edge distance, tabs/hold-down plan, and cutter clearance. Recheck the layout after any tool diameter, margin, spacing, or part-count change.
+
+**Failure modes:** mirroring a handed sign element; setting spacing smaller than real cutter/part needs; trusting nominal 1220 × 2440 dimensions without measuring stock; using an out-of-job boundary; mixing model components with vector parts.
+
+### 4. Organise a multi-operation signage job with layers and sheets
+1. Create purposeful layers for source/import, cleaned design, machining geometry, engraving, profiling, and references. Use descriptive names and distinct colors; lock layers that should not move. [Layer Management](tools_reference.md#layer-management)
+2. Move or copy objects to layers using the 2D-view context menu. Use layer visibility to declutter, double-click/select-all-on-layer to isolate a design group, and layer ordering when bitmap/component previews obscure vector work.
+3. For multiple nested sheets, use the active sheet selector and review each sheet before applying toolpaths. In Plate Production, the software creates layers named by sheet when multiple sheets are required. [Nest Parts](tools_reference.md#nest-parts) · [Plate Production](tools_reference.md#plate-production)
+4. Before saving, verify which layers are visible/active and which source layers are locked; avoid calculating from duplicate reference vectors.
+
+**Failure modes:** empty layers imported from third-party CAD; duplicate vectors on visible layers; forgetting which sheet/layer is active; unintentionally editing source geometry.
+
+### 5. Use Document Variables and calculation boxes for controlled parametric edits
+1. Define named Document Variables via Edit > Document Variables, or create one from a calculation box's right-click menu. Use names beginning with a letter and containing letters, digits, and underscores. [Document Variables](tools_reference.md#document-variables)
+2. Insert a variable as `{VariableName}` in a supported calculation edit box. Use the box's right-click menu to insert an existing variable and reduce typing errors.
+3. For job-derived dimensions, use documented expressions such as `W/2` for half the material width or `T` for material thickness; press `=` to evaluate. Conversion constants `I` and `M` are available when needed. [Calculation Edit Boxes](tools_reference.md#calculation-edit-boxes)
+4. Change one variable at a time; confirm the displayed dimension and inspect dependent geometry/toolpaths. Variables used by toolpath calculations cannot be deleted; avoid deleting while toolpath forms are open.
+
+**Failure modes:** inconsistent variable spelling; mixing imperial/metric notation; assuming a changed variable automatically validates the intended geometry or safe machining values. Treat variables as design parameters, not feeds/speeds prescriptions.
+
+### 6. Generate personalised nameplates with Plate Production
+1. Create the master plate at its true plate size on a job matching the sheet. Add text placeholders as `!!NAME!!` or other named tokens; calculate the master engraving and profile operations only after geometry is reviewed. [Plate Production](tools_reference.md#plate-production)
+2. Select all master-template vectors, open Plate Production, and verify plate size, sheet size, margins, and horizontal/vertical spacing. The tool computes how many plates fit.
+3. Import a customer spreadsheet/text export and choose the actual separator; enable **First row is column names** only when row 1 is a header.
+4. Assign each template variable to the correct column or to a formatted counter; recheck names and sample rows before **Calculate**.
+5. Decide whether to create toolpaths automatically. If enabled, review each sheet's generated toolpaths and naming; if disabled, inspect generated vectors before calculating operations.
+
+**Failure modes:** wrong CSV separator, shifted column assignment, accidental use of a header row as a name, insufficient margins/spacing, or unreviewed automatic toolpath replication. Test with a small sample data set before a large batch.
+
+### 7. Use the parent-reviewed V12.5 nesting tutorial as a cross-version reference
+The parent has already watched and documented **How to use the nesting tool**; do not recreate that tutorial. Refer to [`../watched/V12.5__how-to-use-the-nesting-tool.md`](../watched/V12.5__how-to-use-the-nesting-tool.md) for its six detailed demonstrated cases, including a 1220 × 2440 mm-equivalent sheet example, custom boundary layer, two-sided parts, material-specific sheet selection, and filler parts. V10.5 has basic nesting, but the version map identifies multiple-sheet support as V11 and filler nesting as V11.55; use one job per sheet for those functions in 10.514.
+
+### 8. Prototype a backlit relief panel with a grayscale source image
+1. Use **Create Component from Selected or Imported Bitmap** to derive a relief from a grayscale image, then confirm whether light/dark polarity matches the intended backlit effect. See [Lithophane Creation](steps/V10__lithophane-creation.md).
+2. Define a vector boundary for the finished area, keep a minimum web/back thickness validated for the actual chosen translucent material, and separate roughing/finishing paths.
+3. Compare coarse and fine tool/stepover previews, and use the preview's backlight simulation only as an estimate. Choose the final cutter and toolpath based on approved TPM 1325 tooling and material tests; do not use the tutorial's inch demo parameters.
+
+**Decision / failure modes:** If the material's light transmission is unknown, test a small coupon before a full panel; if relief polarity is reversed, change the component combine mode and preview again. Keep the finished panel's mounting frame, fastener locations and wiring clearance as separate vectors/layers and validate the fixture before production.
+
+### Evidence and version caveat
+No tutorial transcripts were obtained in this run. The video workflow steps are therefore not quoted or reconstructed here; the practical workflows above derive from the fetched V10.0 manual pages cited inline. A2's V12.5 training-video records and their version comparisons remain uncollected until Sanity category filtering is resolved.
+
+## Tool reference
+
+Scope: the 34 V10 manual pages assigned in A2. Dwi's installation is Aspire 10.514 in millimetres; the manual pages are V10.0. Where the page does not identify an exact ribbon location, the location is given only at the documented tool/tab level. No toolpath feeds, speeds, or depths are recommended here.
+
+### Editing, grouping, selection, and geometry
+
+#### Array Copy
+**Purpose / where:** Duplicates the selection into a row/column grid; available from the drawing/vector-editing tools. **Options:** Selected Objects Size is informational; Rows and Columns set the grid counts; Spacing can be edge-to-edge **Gap** or positional **Offset**; Symmetry applies mirror/rotation patterns; Row/Column displacement staggers alternate rows or columns; **Group Copies** groups the output. **Use:** repeat logos, holes, or matching letter inserts. **Gotcha:** gap and offset are different definitions—check resulting pitch in 2D before toolpaths. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Array%20Copy)
+
+#### Circular Copy
+**Purpose / where:** Repeats selected objects around a full or partial circle; drawing/editing tools. **Options:** selection size; rotation-centre XY; **Rotate Copies** controls whether each copy follows the circle's orientation; **Total Angle** divides angle across item count; **Step Angle** applies the entered angle per item. Positive step angle is clockwise; negative is counter-clockwise. **Use:** radial bolt patterns, badges, or decorative rings. **Gotcha:** verify rotation centre and whether objects should rotate with the array. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Circular%20Copy)
+
+#### Copy Along Vectors
+**Purpose / where:** Places repeated objects along one or more guide vectors; drawing/editing tools. First selected vector/group is the object to copy. Can instead create circles of a specified diameter. **Options:** distance between copies, **Force even spacing**, number of copies, **Align Objects to curve** (normal/perpendicular to path), **Create Copies on new layer**, **Reverse Direction**. **Use:** distribute fasteners or decorative elements along a sign contour. **Gotcha:** selection order matters; reverse direction if orientation appears inverted. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Copy%20Along%20Vectors)
+
+#### Create Fillets
+**Purpose / where:** Interactively adds or removes corner radii at joins between spans; Drawing tab. Set a radius and type, then click when the cursor shows the fillet check. **Normal** is a design radius; **Dog-Bone** adds a circular relief touching the corner; **T-Bone** lets the relief extend to a slot side and can be placed by clicking the desired side. A removable fillet is indicated by a cross cursor. **Use:** inside corners for fitted CNC parts, choosing dog-bone/T-bone to accommodate a round cutter. **Gotchas:** the manual warns dog-bone is unsuitable when slot width and tool are similar; T-bone is appropriate in that case. Removing a fillet reconstructs straight lines, not the original arc/Bezier geometry. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Fillets)
+
+#### Extend Vectors
+**Purpose / where:** Extends an open vector line to an intersection with another span or end extension; Drawing tab. Hover an open-vector end, click to set the preview extension, hover the target span/end, then click the shown intersection. Right-click resets for another line; **Close** exits. **Use:** repair imported open contours or bring panel edges to a true intersection. **Gotcha:** it alters the selected line to the chosen intersection; inspect the resulting endpoint. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Extend%20Vectors)
+
+#### Fit Curves To Vectors
+**Purpose / where:** Re-approximates selected vectors with arcs, Bezier curves, or straight lines; Drawing tab. **Tolerance** controls maximum deviation (smaller is closer but uses more data); **Keep Sharp Corners** preserves turns above the chosen maximum angle; **Replace selected vectors** deletes originals, otherwise fitted copies are added on the active layer. **Use:** reduce noisy imported geometry or improve smoothness for downstream modeling/toolpaths. **Gotcha:** inspect the fit against the source, especially near tight features; retain originals until checked. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Fit%20Curves%20to%20Vectors)
+
+#### Group Selected Objects
+**Purpose / where:** Treats several vectors as a single selectable/movable/scalable object; Drawing tab/right-click grouping command. Shortcut **G**. Clicking a group member selects the group. **Use:** preserve logical part groupings or apply one operation to several vectors. **Gotcha:** group membership affects selection and some operations; ungroup when individual geometry is needed. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/group-selected-objects)
+
+#### Grouping and Ungrouping
+**Purpose / where:** General behavior of grouping and reversal; drawing selection/right-click commands. Grouping lets objects be selected and manipulated as one; ungrouping is reversible. **Use:** group related imported contours before moving/organizing; ungroup to edit members. **Gotcha:** use the dedicated Ungroup Selection variants to decide whether objects return to original or group layer and whether nested groups are dissolved. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/grouping-and-ungrouping)
+
+#### Ungroup Selection
+**Purpose / where:** Separates a group; shortcut **U**. **U** ungroups to original layers and preserves subgroups; **Ctrl+U** ungroups to the group's layer and preserves subgroups; **Shift+U** deeply ungroups to original layers; **Ctrl+Shift+U** deeply ungroups to the group's layer. **Use:** recover member-level editing or keep copied members together on a working layer. **Gotcha:** choose the layer behavior intentionally; a right-click popup variant is also available. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/ungroup-selection)
+
+#### Interactive Selection Mode
+**Purpose / where:** Interactive move, rotate, and scale handles for selected vectors/components; select the mode from the Editing window or double-click a selected object. **Handles:** middle moves; white corners scale proportionally; white edges scale one axis; black corners rotate. Modifier keys change behavior: Alt supports one-axis move/non-proportional scale/15° rotate; Shift can scale around centre or proportionally from edges as described in the manual. **Use:** quick layout adjustment. **Gotcha:** use numeric controls/snapping when dimensional accuracy matters; Esc or clicking blank background deselects. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/interactive-selection-mode)
+
+#### Interactive Vector Trim
+**Purpose / where:** Clicks away a vector segment between its nearest intersections; Drawing tab > vector-editing tools. Cursor scissors open over a trimmable span. **Rejoin Trimmed Sections** attempts to reconnect remaining pieces when the form closes. **Use:** remove overlap segments in imported artwork. **Gotcha:** leave auto-rejoin on for simple cases; turn it off if many segments converge and rejoin manually. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Interactive%20Vector%20Trim)
+
+#### Join / Close Vector with a Smooth Curve
+**Purpose / where:** Joins the closest endpoints of two selected open vectors, or closes one open contour, using a smooth curve; Drawing tab > Edit Vectors. Two methods are described: a smoother join and a more symmetrical, shallower join. **Use:** close an open contour where a straight segment would make an unwanted corner. **Gotcha:** inspect the curve shape before machining. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/join-close-vector-with-a-smooth-curve)
+
+#### Join / Close Vector with a Straight Line
+**Purpose / where:** Joins the closest endpoints of two open vectors with a straight span, or closes a single vector between its endpoints; Drawing tab > Edit Vectors. **Use:** close simple outlines and polygonal contours. **Gotcha:** the line is a geometric closure, not a tolerance-based endpoint move; choose the moving-endpoint option if preserving a short gap's local geometry is preferable. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/join-close-vector-with-a-straight-line)
+
+#### Join Open Vectors
+**Purpose / where:** Batch join/close commands under Drawing tab > Edit Vectors. Open vectors within a user-definable tolerance are automatically identified and joined or closed. **Use:** close batches of imported contours before profile/pocket toolpath work. **Gotcha:** inspect tolerance and result; this is not the same operation as interactive endpoint movement. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Join%20Vectors)
+
+#### Join/Close by Moving End Points
+**Purpose / where:** Moves the closest endpoints of two selected open vectors to their midpoint, joining them; Drawing tab > Edit Vectors. **Use:** close a small endpoint gap while sharing the adjustment between both vectors. **Gotcha:** the endpoints move, so check critical dimensions after joining. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/join-close-by-moving-end-points)
+
+#### Measure - Inspect
+**Purpose / where:** Drawing tab measurement tool. **Measure Between 2 Points** reports straight distance, angle (horizontal 0°, vertical 90°), X/Y separations, first-point coordinates, and live cursor coordinates. **Span / Contour Properties** reports span type, length, endpoints, and whole-vector area, perimeter, and span count. **Model Cross Section** creates a vector section between two 2D points through the 3D model. **Use:** verify imported size/gaps and inspect contour segments. **Gotcha:** distinguish span measurements from whole-contour measurements. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Measure%20-%20Inspect)
+
+#### Nest Parts
+**Purpose / where:** Nesting tool for fitting vectors/text/components into the job area or a selected boundary. Supports open/closed vectors, text, and components, but not components mixed with other object types. **Settings:** tool diameter (minimum spacing), clearance, border gap; rotate/mirror/allow parts inside; two-sided nesting for double-sided jobs; start corner and nest direction; optional last-selected vector as non-rectangular boundary; per-part copy counts; active sheet. **Use:** optimize sign letters or sheet parts. **Gotchas:** mirror only when handedness/cut direction permits; inspect boundary and part spacing; nesting uses overlap/containment to define a part; two-sided mode is for double-sided jobs. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Nest%20Parts)
+
+#### Node Editing Mode
+**Purpose / where:** Drawing edit mode; shortcut **N** toggles between selection and node editing. Drag nodes/control points/spans; Shift and selection gestures allow multiple nodes. Ctrl-drag on an arc/Bezier moves the whole span; **Keep Bezier Tangency** preserves end direction during direct dragging. Right-click node/span menu can insert/delete nodes, cut a vector, or move its start point. **Use:** repair DXF/SVG contours and refine sign outlines. **Gotcha:** use Smart Snapping plus distance snapping/quick keys for accurate edits. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/node-editing-mode)
+
+#### Object Selection Tools
+**Purpose / where:** Drawing tab edit-vector tools and Align Objects commands. Describes three modes: Vector Selection (default), Node Editing, and Interactive Selection. **Use:** select vectors before editing, inspect/edit nodes, or transform with handles. **Gotcha:** confirm the active mode before trying to select a whole object or a node. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/object-selection-tools)
+
+#### Offset Vectors
+**Purpose / where:** Drawing tab > Edit Vectors. Offsets open or closed vectors in/out by a specified distance; for open vectors, choose Right or Left relative to vector direction (green start node helps show direction). **Create sharp offset corners** retains sharp corners. **Use:** acrylic-letter borders, insets, clearances, or profile compensation geometry. **Gotchas:** open-vector direction changes which side is left/right; inspect inside offsets around tight corners for collapsed/self-intersecting geometry. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Offset%20Vectors)
+
+#### Overlap Vectors
+**Purpose / where:** Boolean overlap operation on selected closed vectors, treating them as solid areas; Drawing tab > Edit Vectors. The page's example retains only the area of the earlier selected shapes covered by the last-selected vector (intersection). **Use:** isolate a shared overlap region. **Gotcha:** selection order is significant; last-selected geometry acts as the clipping/overlap shape. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/overlap-vectors)
+
+#### Plate Production
+**Purpose / where:** Plate Production command for generating multiple badges/nameplates from a master template and tabular data. Build a sheet-sized job, create template text variables using `!!name!!`, calculate template toolpaths, select the template vectors, then open Plate Production. **Controls:** material/plate size; independent or equal sheet margins; horizontal/vertical spacing; auto-calculated plate count; toolpath generation toggle; file import and separator (comma/tab/semicolon/space); first-row column headings; variable-to-column or counter formatting assignment; **Calculate**. Additional sheets become layers, and generated toolpaths are named by sheet/operation (e.g. S1 - name). **Use:** personalised/numbered nameplates. **Gotchas:** verify source table separators and variable assignments before generating a batch; multiple sheets/toolpaths are created automatically. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Plate%20Production)
+
+#### Subtract Vectors
+**Purpose / where:** Boolean subtraction on overlapping selected closed vectors, treating them as solid areas; Drawing tab > Edit Vectors. Areas of earlier-selected shapes that overlap the last-selected shape are removed. **Use:** cut logo voids, slots, and reliefs from a base outline. **Gotcha:** order matters—the final selection is the subtracting shape. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/subtract-vectors)
+
+#### Trim Objects
+**Purpose / where:** Trims vectors or components against a selected boundary; Drawing/editing tools. Select objects to trim, Shift-select the boundary, then choose **Clear inside boundary** or **Clear outside boundary**. Multiple boundary vectors must be grouped. **Use:** clip imported artwork to a panel or sign boundary. **Gotchas:** selection order matters; choose inside/outside deliberately, and group multi-vector boundaries first. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Trim%20Objects)
+
+#### Vector Boundary
+**Purpose / where:** Creates a boundary around selected vectors; Drawing tab. **Offset Boundary** offsets outward by a chosen distance. **Rubber Band Boundary** wraps a stretched boundary around the set. **Use:** make a sign perimeter, cleanup boundary, or nesting boundary. **Gotcha:** rubber-band and offset outlines are different geometries; preview which one fits the design intent. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Vector%20Boundary)
+
+#### Vector Selection Mode
+**Purpose / where:** Default Drawing selection mode; vectors display dotted magenta when selected. Shift-click selects/deselects individual vectors; left-to-right drag selects fully enclosed objects; right-to-left selects enclosed or touched objects; Ctrl+A selects all vectors. Deselect by blank-area click, Esc, or right-click on white background > Selection > Unselect All. **Use:** isolate imported geometry safely. **Gotcha:** drag direction changes whether touching objects are included. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/vector-selection-mode)
+
+#### Vector Validator
+**Purpose / where:** Drawing tab vector validation dialog. With a selection, validates it; with no selection, searches visible vectors on the current side/sheet and visible layers. Marks overlaps/intersections and zero-length spans; **Fix zero length Spans** removes zero-length spans. **V-Carving Mode** changes checks to match V-carving needs and ignores some text intersections; welding text is suggested if text intersections remain. **Use:** import preflight before profile/pocket/V-carve. **Gotchas:** distinguish selection-only from all-visible search; V-Carving Mode is not a general geometry cure. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Vector%20Validator)
+
+#### Weld Vectors
+**Purpose / where:** Boolean union of overlapping closed vectors; Drawing tab > Edit Vectors. Produces the outermost boundary; internal regions of text characters are preserved. **Use:** merge touching/overlapping acrylic letter layers or shape parts. **Gotcha:** welding changes geometry; validate the result and its internal holes before toolpath creation. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/weld-vectors)
+
+### Layers, clipart, and general interface tools
+
+#### Layer Management
+**Purpose / where:** Layers tab and Layer Control. Layers can hold vectors, bitmaps, and component grayscale. Visibility, lock, color, name, empty-layer indicator, context menu (activate/lock/insert/delete/merge), select-all-on-layer, and ordering are available. The Layers tab supports ordering and can remain visible/pinned/undocked. **New Layer** sets name/color/visible/active; **Insert Layer** makes a visible unlocked layer above the selected layer. Right-click objects to Move to Layer or Copy to Layer. **Use:** separate cut lines, engravings, reference geometry, and panels. **Gotchas:** lock reference artwork; empty layers commonly arrive in imported DXF/DWG; upper listed layers draw underneath lower ones in 2D for bitmaps/2D component previews. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Layer%20Management)
+
+#### Clipart Tab
+**Purpose / where:** Clipart tab offers a Library browser and Local Files browser for V3M and 2D vector artwork. Add/remove folders in the library; Local Files shows CRV/V3M file thumbnails. Double-click imports to job centre; drag/drop places at cursor; right-click **Import to Level** can target/create a model level and combine mode. Windows Explorer drag/drop of V3M into 2D/3D view is supported. **Use:** bring in approved model or vector assets. **Gotchas:** removing a library folder only removes its browser entry, not disk content; confirm level/combine mode when importing model clipart. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Clipart%20Tab)
+
+#### Document Variables
+**Purpose / where:** Edit menu > Document Variables; variables can also be created from a supported Calculation Edit Box right-click menu. Names start with a letter and contain letters, digits, underscores. Use as `{VariableName}` in calculation edit boxes. Variables can be imported/exported; import replaces same-name values. Delete only if not used in toolpath calculations and no toolpath forms are open. **Use:** shared parametric dimensions for repeat job variants. **Gotchas:** match spelling/case consistently and check dependent toolpaths after a value change. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/document-variables)
+
+#### Calculation Edit Boxes
+**Purpose / where:** Numeric edit boxes throughout the interface accept expressions; press `=` to evaluate. Supported symbols include W/X material width, H/Y height, T/Z thickness, P for π, I imperial conversion, M metric conversion, and `'` feet. Examples in the manual include `w/2=`, `25.4*i=`, and `2*M=`. **Use:** quick parametric dimensions in Dwi's mm workflow. **Gotchas:** letters are case-insensitive; verify document units and whether a typed expression is a conversion or a stored job dimension before committing. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/calculation-edit-boxes)
+
+#### User Guides: Frequently Asked Questions
+**Purpose / where:** Help manual FAQ entry. The fetched page returned only its title, without the FAQ body; therefore this reference makes no claims about individual FAQ answers. **Use:** consult the Help > manual FAQ page for troubleshooting, then verify version-specific guidance. **Gotcha:** page content was not available in the fetched text, so no detailed instructions are inferred. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/faq)
+
+#### User Guides: Crash Handling
+**Purpose / where:** Aspire crash-report workflow. On a crash the software tries to save unsaved work beside the original project to avoid overwriting it. A report dialog accepts a description and optional contact details; reporting requires internet. If report sending fails or internet is unavailable, the zipped report is in the Application Program Data folder, accessible through File > Open application data folder..., and can be sent to support@vectric.com. **Use:** preserve recovery copy and document repro steps. **Gotchas:** verify the recovered copy before resuming; the manual says contact information is used only for crash follow-up. [Manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/crash-handling)
+
+
+### V12.5 manual addenda for this assignment
+
+These version-specific pages were fetched to support the V12.5 tutorial scope; the existing tool entries above describe the V10 baseline.
+
+- **Offset Vectors (V12.5):** same basic inward/outward and left/right offset behavior as the V10 manual. The V12.5 page explicitly says it works in both 2D and 3D views and exposes direct edit handles/white property controls in 3D. [V12.5 manual](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Offset%20Vectors)
+- **Create Fillets (V12.5):** normal, dog-bone and T-bone intent matches V10; V12.5 adds 3D-view fillet preview and direct radius entry while hovering; dragging the preview changes radius, with a limit caution for impossible geometry. The fetched page also documents a Plasma/Drag Knife cursor type. [V12.5 manual](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Create%20Fillets)
+- **Nest Parts (V12.5):** documents removing original parts, Filler Part, vector-layer-based nesting boundaries (including multiple vectors/holes), and customizable Nesting Sheets. This is broader than the V10.0 page's single-vector last-selected boundary description. Version dates are cross-checked against `(research workspace file)`: multiple-sheet support is V11 and filler nesting is V11.55, so absent from 10.514; arrival/version of the V12.5 nest-boundary-layer and two-sided behaviors remains unknown here. [V12.5 manual](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Nest%20Parts)
+- The V12.5 manual main-window page confirms the manual is the reference for Aspire functions and shows tabs/categories including Edit Objects Vectors and Offset and Layout. [V12.5 main window](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/page/main-window/)
+
+#### V12.5 editing-object reference pages consulted for the parent-watched tutorials
+
+These pages are additional version-specific references (the complete A2 manual-page set above remains the assigned V10.0 pages). V12.5's common editing-handle description appears on these forms, but Dwi's 10.514 interface does not include the later V12.5 3D-view editing conveniences unless independently confirmed.
+
+- **Interactive Vector Trim (V12.5):** retains nearest-intersection trimming and optional rejoin; adds hold-left-click drag-across-vectors for multiple trims, warns that groups must be ungrouped before trimming, and supports 3D View with deletion spans highlighted red. These 3D/drag conveniences differ from the V10.5 baseline. [V12.5 manual](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Interactive%20Vector%20Trim)
+- **Node Editing Mode (V12.5):** retains N toggle, node/span edits, Ctrl-drag arcs/Bezier spans and context menus; adds horizontal/vertical Mirror Mode, 3D-view editing handles, exact relative node values, line lengths, Bezier handles and arc radius controls. This is beyond the V10.5 baseline. [V12.5 manual](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/node-editing-mode)
+- **Vector Boundary (V12.5):** retains offset boundary and rubber-band boundary behavior; explicitly usable in 2D/3D with direct view handles. [V12.5 manual](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Vector%20Boundary)
+- **Weld Vectors (V12.5):** union behavior and preservation of text counters match the V10 manual; V12.5 makes vector editing tools usable in both 2D and 3D views. [V12.5 manual](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/weld-vectors)
+- **Layer Management (V12.5):** adds click-and-drag reordering and a **Layer Filter** that can show all layers or only layers with vectors on the active sheet/current layer. The A5 version map dates Layer Filtering and Drag and Drop Layer Management to V12.5, so these are not in 10.514. [V12.5 manual](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Layer%20Management)
+- **Vector Selection Mode (V12.5):** selection semantics remain shift-click, left-to-right fully enclosed, right-to-left enclosed-or-touched, and Ctrl+A; use it as the 10.514 selection reference. [V12.5 manual](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/vector-selection-mode)
+
+#### Slice Model (V10.0 manual, used by the V10 slicing tutorial)
+The assignment did not include this manual page in its 34-page list, but it was fetched to verify the slicing tutorial. **Slice Model** divides the Composite Model into Z-slice Components for material/thickness/gantry/tool-reach constraints. Hide components that should not be included. Choose either a fixed **Slice Thickness** (top slice may be partial) or a fixed **Number of Slices** (equal slices); **Create Boundary Vectors** places each boundary on the same 2D layer as its corresponding slice preview. The operation retains the original components as well as new slice components, so hide/delete/move the original before further work. [V10.0 manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Slice%20Model)
+
+Scope: B1’s 19 assigned V12.5 tutorial records. Pages below were consulted to ground English UI labels, feature behavior and version notes. V10 pages are the V10.0 manual unless noted. Tutorial-specific screens/values were not transcribed; see each step file for its evidence boundary.
+
+| Tutorial | V12.5 manual page(s) | V10.0/V10.5 comparison |
+|---|---|---|
+| How to group and ungroup vectors | [Grouping and Ungrouping (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/grouping-and-ungrouping/index.html) | [Grouping and Ungrouping (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/grouping-and-ungrouping/index.html), [Group Selected Objects (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/group-selected-objects/index.html), [Ungroup Selection (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/ungroup-selection/index.html) |
+| How to nest cabinets for production | [Nest Parts (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Nest%20Parts/index.html), [Vector Selector (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/vector-selector/index.html), [Toolpath Templates (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/toolpath-templates/index.html), [Job Templates (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/job-templates/index.html) | [Nest Parts (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Nest%20Parts/index.html), [Vector Selector (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/vector-selector/index.html), [Toolpath Templates (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/toolpath-templates/index.html) |
+| How to use the measure tool | [Measure - Inspect (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Measure%20-%20Inspect/index.html) | [Measure - Inspect (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Measure%20-%20Inspect/index.html) |
+| How to use the interface | [Interface Overview (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/interface-overview/index.html) | [Interface Overview (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/interface-overview/index.html) |
+| How to use job templates | [Job Templates (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/job-templates/index.html) | [Job Templates (V10.5)](https://docs.vectric.com/docs/V10.5/Aspire/ENU/Help/form/job-templates/index.html), [Toolpath Templates (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/toolpath-templates/index.html) |
+| How to use sheets | [Sheets Tab / Sheet Management (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Sheet%20Management/index.html), [Toolpath Tree (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/toolpath-list/index.html) | [V11 release notes (sheets introduced in V11)](https://docs.vectric.com/docs/V11.0/Aspire/ENU/Help/page/whats-new/index.html) |
+| How to edit bitmaps | [Edit Picture (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Edit%20Picture/index.html) | [Edit Picture (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Edit%20Picture/index.html) |
+| How to make a toolpath setup sheet | [Create Job Sheet (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/create-job-sheet/index.html) | [Create Job Sheet (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-job-sheet/index.html) |
+| How to use the array copy tool | [Array Copy (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Array%20Copy/index.html) | [Array Copy (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Array%20Copy/index.html) |
+| How to extend vectors | [Extend Vectors (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Extend%20Vectors/index.html) | [Extend Vectors (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Extend%20Vectors/index.html) |
+| How to select vectors | [Interactive Selection Mode (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/interactive-selection-mode/index.html) | [Object Selection Tools (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/object-selection-tools/index.html), [Vector Selection Mode (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/vector-selection-mode/index.html) |
+| How to merge toolpaths | [Merged Toolpath (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Create%20Merged%20Toolpath/index.html) | [Merged Toolpath (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Merged%20Toolpath/index.html) |
+| How to transform vectors | [Interactive Selection Mode (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/interactive-selection-mode/index.html), [Move Selection (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Move%20Selection/index.html) | [Interactive Selection Mode (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/interactive-selection-mode/index.html), [Move Selection (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Move%20Selection/index.html), [Rotate (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Rotate/index.html) |
+| How to use the vector validator | [Vector Validator (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Vector%20Validator/index.html) | [Vector Validator (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Vector%20Validator/index.html) |
+| How to create a circular array | [Circular Copy (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Circular%20Copy/index.html) | [Circular Copy (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Circular%20Copy/index.html) |
+| How to use guides and snap grid | [Snapping Options Dialog (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/snapping-options-dialog/index.html) | [Snapping Options Dialog (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/snapping-options-dialog/index.html) |
+| How to use the array copy toolpath | [Array Copy Toolpath (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Create%20Array%20Copy%20Toolpath/index.html), [Vector Selector (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/vector-selector/index.html) | [Array Copy Toolpath (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Array%20Copy%20Toolpath/index.html) |
+| How to fit curves to vectors | [Fit Curves To Vectors (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Fit%20Curves%20to%20Vectors/index.html) | [Fit Curves To Vectors (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Fit%20Curves%20to%20Vectors/index.html) |
+| How to copy vectors along vectors | [Copy Along Vectors (V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Copy%20Along%20Vectors/index.html) | [Copy Along Vectors (V10.0)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Copy%20Along%20Vectors/index.html) |
+
+### Related parent reference
+The cabinet-production tutorial is specifically informed by the already watched `V12.5__how-to-use-the-nesting-tool.md`; this shard references that file rather than restating the complete nest tutorial.
+
+### Version-sensitive interpretation
+- V11 release notes explicitly place multi-sheet management in V11; sheets are therefore `not_in_v10_5`.
+- Job Templates have an official V10.5 manual page, so the workflow is available in Dwi’s version; it is distinct from Toolpath Templates.
+- Nest Parts, Vector Selector, and Toolpath Templates have V10.0 manual pages. The cabinet production / DXF Batch Processor combination remains unverified for Aspire 10.514.
+
+### Additional workflow references
+- [V12.5 Toolpaths menu (template commands)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/toolpaths-menu/index.html)
+- [V12.5 Save All Visible Toolpaths as Template](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/save-all-visible-toolpaths-as-a-template/index.html)
+- [V12.5 Load Toolpath Template](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/load-toolpath-template/index.html)
+- [V12.5 Job Setup Sheet Editor](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/job-setup-sheet-editor/index.html) and [V10.0 Job Setup Sheet Editor](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/job-setup-sheet-editor/index.html)
+- [V12.5 Toolpath Tree](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/toolpath-list/index.html)
+
+## Tutorials in this area (45)
+
+- V12.5 · description · 4:15 · **How to align objects** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-align-objects.md` · 10.5: same
+- V12.5 · description · 4:56 · **How to copy vectors along vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-copy-vectors-along-vectors.md` · 10.5: same
+- V12.5 · description · 3:42 · **How to create a circular array** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-create-a-circular-array.md` · 10.5: same
+- V12.5 · watched · 7:52 · **How to create fillets** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-create-fillets.md` · 10.5: differs
+- V12.5 · watched · 2:38 · **How to create vector boundaries around vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__create-vector-boundaries-around-vectors.md` · 10.5: same
+- V12.5 · description · 5:15 · **How to distort objects** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-distort-objects.md` · 10.5: same
+- V12.5 · description · 3:19 · **How to edit bitmaps** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-edit-bitmaps.md` · 10.5: same
+- V12.5 · description · 2:35 · **How to extend vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-extend-vectors.md` · 10.5: same
+- V12.5 · description · 5:26 · **How to fit curves to vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-fit-curves-to-vectors.md` · 10.5: same
+- V12.5 · description · 3:56 · **How to group and ungroup vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__group-and-ungroup-vectors.md` · 10.5: same
+- V12.5 · watched · 5:04 · **How to join vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-join-vectors.md` · 10.5: same
+- V12.5 · description · 16:44 · **How to make a toolpath setup sheet** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-make-a-toolpath-setup-sheet.md` · 10.5: same
+- V12.5 · description · 7:36 · **How to merge toolpaths** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-merge-toolpaths.md` · 10.5: same
+- V12.5 · description · 4:15 · **How to mirror objects** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-mirror-objects.md` · 10.5: same
+- V12.5 · description · 4:33 · **How to move objects** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-move-objects.md` · 10.5: differs
+- V12.5 · description · 29:51 · **How to nest cabinets for production** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-nest-cabinets-for-production.md` · 10.5: unknown
+- V12.5 · watched · 11:14 · **How to node edit vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-node-edit-vectors.md` · 10.5: differs
+- V12.5 · watched · 4:35 · **How to offset vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-offset-vectors.md` · 10.5: differs
+- V12.5 · description · 3:53 · **How to rotate objects** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-rotate-objects.md` · 10.5: differs
+- V12.5 · description · 1:53 · **How to select vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-select-vectors.md` · 10.5: same
+- V12.5 · description · 4:51 · **How to set the size of objects** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-set-the-size-of-objects.md` · 10.5: same
+- V12.5 · description · 5:00 · **How to transform vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-transform-vectors.md` · 10.5: same
+- V12.5 · watched · 7:04 · **How to trim vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-trim-vectors.md` · 10.5: differs
+- V12.5 · description · 16:12 · **How to use job templates** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-job-templates.md` · 10.5: same
+- V12.5 · description · 4:48 · **How to use the array copy tool** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-array-copy-tool.md` · 10.5: same
+- V12.5 · description · 13:49 · **How to use the array copy toolpath** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-array-copy-toolpath.md` · 10.5: same
+- V12.5 · description · 4:04 · **How to use the measure tool** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-measure-tool.md` · 10.5: same
+- V12.5 · watched · 22:10 · **How to use the nesting tool** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-nesting-tool.md` · 10.5: differs
+- V12.5 · watched · 21:27 · **How to use the plate production tool** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-plate-production-tool.md` · 10.5: differs
+- V12.5 · description · 4:52 · **How to use the snapping options** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-snapping-options.md` · 10.5: differs
+- V12.5 · description · 9:08 · **How to use the vector validator** → `steps/V12.5/02_editing_layout_nesting/V12.5__how-to-use-the-vector-validator.md` · 10.5: same
+- V12.5 · watched · 2:55 · **How to weld, subtract and overlap vectors** → `steps/V12.5/02_editing_layout_nesting/V12.5__weld-subtract-and-overlap-vectors.md` · 10.5: same
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Working with Job Templates** → `steps/V10.5/02_editing_layout_nesting/V10.5__working-with-job-templates.md` · 10.5: same
+- V10 · transcript · **Aspire Clipart Guide** → `steps/V10/02_editing_layout_nesting/V10__aspire-clipart-guide.md` · 10.5: likely same
+- V10 · transcript · **Import PVC Files** → `steps/V10/02_editing_layout_nesting/V10__import-pvc-files.md` · 10.5: likely same
+- V10 · description · **Importing and Exporting 3D Data** → `steps/V10/02_editing_layout_nesting/V10__importing-and-exporting-3d-data.md` · 10.5: likely same
+- V10 · transcript · **Interface Guide** → `steps/V10/02_editing_layout_nesting/V10__interface-guide.md` · 10.5: likely same
+- V10 · transcript · **Layer Guide** → `steps/V10/02_editing_layout_nesting/V10__layer-guide.md` · 10.5: likely same
+- V10 · transcript · **Lithophane Creation** → `steps/V10/02_editing_layout_nesting/V10__lithophane-creation.md` · 10.5: likely same
+- V10 · description · **Nested Cabinet Files** → `steps/V10/02_editing_layout_nesting/V10__nested-cabinet-files.md` · 10.5: likely same
+- V10 · description · **Nesting Guide** → `steps/V10/02_editing_layout_nesting/V10__nesting-guide.md` · 10.5: likely same
+- V10 · description · **Plate Production Guide** → `steps/V10/02_editing_layout_nesting/V10__plate-production-guide.md` · 10.5: same
+- V10 · transcript · **Slicing a 3D Model** → `steps/V10/02_editing_layout_nesting/V10__slicing-a-3d-model.md` · 10.5: likely same
+- V10 · transcript · **Tool Database Guide** → `steps/V10/02_editing_layout_nesting/V10__tool-database-guide.md` · 10.5: likely same
+- V10 · transcript · **Vcarve Clipart Guide** → `steps/V10/02_editing_layout_nesting/V10__vcarve-clipart-guide.md` · 10.5: likely same

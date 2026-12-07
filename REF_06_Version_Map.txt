@@ -1,0 +1,251 @@
+# Aspire version map: V10.0 to V12.5 (build 2026-11-30)
+
+**Dwi's installed baseline:** Aspire 10.514, metric. This is a V10.5 build, so V10.5 documentation features are treated as present; features documented in V11 or later are absent unless backported evidence is found (none was found in the sources reviewed). “No” means not part of the V10.5 feature set, not that every workaround is impossible.
+
+### Sources and retrieval
+
+- V10.5 What's New: [Vectric Aspire V10.5 documentation](https://docs.vectric.com/docs/V10.5/Aspire/ENU/Help/page/whats-new/index.html)
+- V11 What's New: [Vectric Aspire V11.0 documentation](https://docs.vectric.com/docs/V11.0/Aspire/ENU/Help/page/whats-new/index.html); official playlist [Vectric V11 Tutorials | What's New](https://www.youtube.com/playlist?list=PLLdEiXEsoReqmK6wZJXchRLqPOU7PbP8E)
+- V11.5 What's New: [Vectric Aspire V11.5 documentation](https://docs.vectric.com/docs/V11.5/Aspire/ENU/Help/page/whats-new/index.html); official playlist [Vectric V11.5 Tutorials | What's New](https://www.youtube.com/playlist?list=PLLdEiXEsoReo-jV58ugRYSPo4Elm0buU6). This page includes items specifically tagged V11.55.
+- V12 What's New: [Vectric Aspire V12.0 documentation](https://docs.vectric.com/docs/V12.0/Aspire/ENU/Help/page/whats-new/index.html). A V12 “What's New” playlist ID was searched for but not identified; no ID is asserted.
+- V12.5 What's New: [Vectric Aspire V12.5 documentation](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/page/whats-new/index.html); official playlist [Vectric V12.5 Tutorials | What's New](https://www.youtube.com/playlist?list=PLLdEiXEsoRerrteddeyqaHFNba1o7Gb6X).
+- Release/patch availability: [Vectric Program Updates](https://www.vectric.com/support/program-updates/). It lists release patches for 10.5, 11.5 and 12.5; the page does not list a V11 or V12 patch row. Vectric notes that patch links require the matching major upgrade in V&Co.
+- Advanced Machining Module: [V12.5 manual](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/advanced-machining-module/) and [Vectric product page](https://www.vectric.com/products/advanced-machining-module/).
+
+**Important data gap:** the brief requested all 34 V12.5 Sanity `whatsNewFeature` documents (`*[_type=="whatsNewFeature"]`). The Sanity API requests from this environment returned HTTP 400, so the Sanity IDs/slugs and all 34 canonical records were not accessible. The V12.5 What's New manual page exposes 30 named feature headings, listed below; four remaining Sanity documents could not be matched to titles and are left explicitly unresolved rather than guessed. Thus this file is not a complete 34-document Sanity extraction.
+
+### V10.5 feature additions/changes (present in Dwi's 10.514)
+
+The V10.5 help documents the following capabilities. Dwi should use these directly; no “instead” workaround is needed for this release. Source for each row: [V10.5 What's New](https://docs.vectric.com/docs/V10.5/Aspire/ENU/Help/page/whats-new/index.html).
+
+| Feature | Arrived | In Aspire 10.514? | 10.5 user path |
+|---|---|---|---|
+| Drag Snipping | V10.5 | yes | Included; use directly. |
+| Polyline Bezier Tool | V10.5 | yes | Included; use directly. |
+| Rectangle Corner Radius Tool | V10.5 | yes | Included; use directly. |
+| Improved Sharp Corner Offsetting | V10.5 | yes | Included; use directly. |
+| Save Last Vector is Nest Boundary Setting | V10.5 | yes | Included; use directly. |
+| Bitmap Tracing: select colors directly from 2D view | V10.5 | yes | Included; use directly. |
+| Improved Level Clipping Workflow | V10.5 | yes | Included; use directly. |
+| Copy Models to Other Side | V10.5 | yes | Included; use directly. |
+| Shape Creation: New Profiles (concave and smooth S profile) | V10.5 | yes | Included; use directly. |
+| Shape Creation: Blend Mode (Blend to Inner Vectors) | V10.5 | yes | Included; use directly. |
+| Thread Milling Toolpath | V10.5 | yes | Included; use directly. |
+| Chamfer Toolpath | V10.5 | yes | Included; use directly. |
+| Multi-Tool Pocketing | V10.5 | yes | Included; use directly. |
+| Toolpath Tab Auto Placement (avoid corners/curves) | V10.5 | yes | Included; use directly. |
+| Toolpath Batch Saving (visible paths to multiple files) | V10.5 | yes | Included; use directly. |
+| Fewer Retracts and Plunges When Profiling | V10.5 | yes | Included; use directly. |
+| Optimized Link-Up Moves for Open Contours | V10.5 | yes | Included; use directly. |
+| Ctrl+Drag Tool Database copy | V10.5 | yes | Included; use directly. |
+| Moulding Clearance 2D Preview | V10.5 | yes | Included; use directly. |
+| Merged Toolpath with Toolpath Templates | V10.5 | yes | Included; use directly. |
+| Toolpath Group Improvements | V10.5 | yes | Included; use directly. |
+| Re-Calculate All Visible | V10.5 | yes | Included; use directly. |
+| Job Templates | V10.5 | yes | Included; use directly. |
+
+### V11.0 features (not present in 10.514)
+
+Source for each row: [V11 What's New](https://docs.vectric.com/docs/V11.0/Aspire/ENU/Help/page/whats-new/index.html) and the official [V11 What's New playlist](https://www.youtube.com/playlist?list=PLLdEiXEsoReqmK6wZJXchRLqPOU7PbP8E).
+
+| Feature | Arrived | In 10.514? | What a 10.5 user does instead |
+|---|---|---|---|
+| Multiple Sheet Support | V11.0 | no | Keep separate jobs/files for material types/sizes; duplicate/organize manually. |
+| Spell Checker | V11.0 | no | Proofread text manually before toolpathing. |
+| Swap Sides in 2-Sided Jobs | V11.0 | no | Reassign/transform geometry manually, then verify both sides and datum. |
+| Online Post-Processor & Machine Management | V11.0 | no | Manage machine/post selection and tool data manually; validate installed post with supplier. |
+| Delete Multiple Layers | V11.0 | no | Select and delete layers individually. |
+| Resize Vectors Individually | V11.0 | no | Resize each vector separately rather than applying per-object sizing in one operation. |
+| Text Kerning - Whole Line | V11.0 | no | Adjust individual letter spacing manually. |
+| Component Brush Sculpting | V11.0 | no | Use available sculpting/modeling tools and manually build texture/detail. |
+| 3D Import Segmenting | V11.0 | no | Use external mesh slicing or split geometry in CAD, import slices separately. |
+| Variable Thickness Relief Slicing | V11.0 | no | Create equal/manual slices in external CAD and verify fit individually. |
+| Highlight Undercuts Imported 3D Model | V11.0 | no | Inspect model from multiple views or in external mesh software. |
+| Re-Import 3D Models | V11.0 | no | Re-import and re-orient/scale manually; update component/toolpaths carefully. |
+| Create Shape - Custom Profile | V11.0 | no | Use available standard profiles or build the shape with rails/components. |
+| Create Shape - Sweep | V11.0 | no | Use Two Rail Sweep and vectors/components manually. |
+| Rest Machining for Finish Toolpaths | V11.0 | no | Create separate successive finish passes/boundaries with smaller cutters; preview each. |
+| 3D Roughing - Avoid Machined Areas | V11.0 | no | Use standard roughing strategy and manually arrange passes/boundaries; inspect redundant cuts. |
+| Chamfer Toolpath - Overcut & Cut Direction | V11.0 | no | Manually set profile offset/cutter geometry and choose direction where available; test on scrap. |
+| Moulding Toolpath Templates | V11.0 | no | Create and recalculate moulding paths manually; reuse only template-supported settings. |
+| 3D Roughing - Raster Angle | V11.0 | no | Choose X or Y raster direction (V10.5 roughing options); change job orientation if appropriate. |
+| Ramping on VCarve End Mills | V11.0 | no | Use conservative ramp-capable operations/toolpaths where available or staged clearance; verify the toolpath. |
+
+### V11.5 / V11.55 features (not present in 10.514)
+
+Source for each row: [V11.5 What's New](https://docs.vectric.com/docs/V11.5/Aspire/ENU/Help/page/whats-new/index.html) and official [V11.5 What's New playlist](https://www.youtube.com/playlist?list=PLLdEiXEsoReo-jV58ugRYSPo4Elm0buU6). Items marked V11.55 in the documentation arrived in the V11.55 minor update; the release page lists V11.5 (2023-10-05).
+
+| Feature | Arrived | In 10.514? | What a 10.5 user does instead |
+|---|---|---|---|
+| Define Circular Leads By Angle | V11.55 | no | Set lead distance manually and preview/test the entry. |
+| Overscan for Laser Toolpathing | V11.55 | no | Adjust laser geometry/operation manually; add margin outside artwork and test burn. |
+| New Laser Geometry Selector & Toolpath Templates | V11.55 | no | Select laser vectors manually and reuse settings by hand. |
+| Twiddle while Simulating | V11.5 | no | Stop/finish preview, adjust camera, then re-run preview. |
+| Toolpath Calculation Speed Improvements | V11.5 | no | Use existing calculation workflow; reduce complexity or calculate paths individually if needed. |
+| Filler Nesting | V11.55 | no | Estimate quantity, nest manually, then fill remaining space with copies. |
+| Freehand Drawing Tool | V11.5 | no | Draw Bezier/polyline vectors or trace bitmap manually. |
+| Select Duplicates | V11.5 | no | Use visual/vector selection and delete duplicates manually. |
+| Pre-populated File Templates | V11.55 | no | Create/save a job template manually with required stock setup. |
+| Remote Tool Database | V11.55 | no | Export/share tool database by a controlled manual process; reconcile updates manually. |
+| Tool Database Improvements (clickable notes links) | V11.55 | no | Store supplier URL as plain text in notes and open it manually. |
+| Custom variables in tool geometry/tool naming | V11.5 | no | Encode manufacturer/coating/tool details manually in tool names/notes. |
+| 3D View Visual Improvements | V11.5 | no | Use the prior 3D view and lower resolution if performance is limited. |
+| Opening of Vectric and third-party model/vector files | V11.5 | no | Open Aspire first, then use supported File > Import commands. |
+| Support reading SVG files that contain images | V11.5 | no | Extract/import embedded bitmap separately and import vectors separately. |
+| Machine & Toolpath Menu without a project | V11.5 | no | Open/create a temporary job to access machine/toolpath controls. |
+| Sculpting over the full model and two-sided | V11.5 | no | Use prior component overlay workflow and inspect results by switching views. |
+| Create Shape Preserving Sharp Internal Corners | V11.5 | no | Use vector editing/alternative profile, then repair corners manually. |
+| Live manipulation of components in 3D view | V11.5 | no | Use component properties and numerical move/scale/rotate controls. |
+| Replace Below Plane Dragging | V11.5 | no | Set plane position via prior dialog controls/numeric entry. |
+| STL Import Speed Improvement | V11.5 | no | Import normally; reduce mesh complexity externally if performance requires it. |
+| Level Deletion when it contains components | V11.5 | no | Move/delete components first, then remove the empty level. |
+
+### V12.0 features (not present in 10.514)
+
+Source for each row: [V12 What's New](https://docs.vectric.com/docs/V12.0/Aspire/ENU/Help/page/whats-new/index.html). Searches did not identify an official V12 “What's New” playlist ID, so only the documentation page is linked for this release.
+
+| Feature | Arrived | In 10.514? | What a 10.5 user does instead |
+|---|---|---|---|
+| Improved UI | V12.0 | no | Continue using the V10.5 panels/tabs and view controls. |
+| New Theme | V12.0 | no | Use V10.5 theme/interface; no direct functional workaround. |
+| Components Dropdown | V12.0 | no | Manage levels and visibility in the Component Tree. |
+| Orthographic View Mode | V12.0 | no | Use standard 3D perspective/2D view controls. |
+| View Control | V12.0 | no | Use mouse/keyboard and existing view toolbar. |
+| View Toolbar | V12.0 | no | Toggle visibility through existing tabs/toolpath list/layer controls. |
+| Sheet Dropdown | V12.0 | no | Switch sheets through the available sheet interface; if absent, manage separate jobs. |
+| Unified Import | V12.0 | no | Use the specific File > Import command for each file type. |
+| Sketch Carving | V12.0 | no | Use V-Carve/PhotoVCarve workflows where appropriate; not equivalent to automatic sketch carving. |
+| VCarve Inlay Toolpath | V12.0 | no | Build plug/pocket with traditional V-carve geometry and toolpaths; manually mirror/adjust. |
+| Keep-Out Zones | V12.0 | no | Keep clamps outside path manually; use safe Z, boundary vectors, and preview. |
+| Four New 3D Shape Tools | V12.0 | no | Use the V10.5 Create Shape tool and component properties. |
+| Create Angled Shape | V12.0 | no | Use older Create Shape/tilt and component editing controls. |
+| Create Rounded Shape | V12.0 | no | Use older Create Shape profile and vectors. |
+| Create Smooth Shape | V12.0 | no | Use standard profiles and manual sculpting. |
+| Create Flat Plane | V12.0 | no | Use zero-plane/component tools and numeric tilt/fade controls. |
+| 3D Cross-Section Tool | V12.0 | no | Draw/import section vectors manually or extract cross-section in external CAD. |
+| Drawing in the 3D View | V12.0 | no | Switch to 2D view for drawing operations. |
+| Vectors in the 3D View | V12.0 | no | Inspect vectors in 2D view alongside the 3D preview. |
+
+### V12.5 features (30 named entries from the documentation page; Sanity source says 34)
+
+Source for each named row: [V12.5 What's New](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/page/whats-new/index.html) and official [V12.5 What's New playlist](https://www.youtube.com/playlist?list=PLLdEiXEsoRerrteddeyqaHFNba1o7Gb6X).
+
+| Feature | Arrived | In 10.514? | What a 10.5 user does instead |
+|---|---|---|---|
+| 3D Sketch Carving Preview | V12.5 | no | Preview using available toolpath preview methods; sketch carving itself is V12+ only. |
+| Preview Surface Colour | V12.5 | no | Use existing material preview colour; manually visualize laminated surfaces. |
+| Optimized Pocketing for Fewer Retracts | V12.5 | no | Use standard pocket strategy; optimize links/retracts manually and verify. |
+| Acceleration-Aware Time Estimation | V12.5 | no | Use existing time estimates as rough guidance and calibrate with machine-run history. |
+| Transfer toolpaths between sheets | V12.5 | no | Recreate/copy toolpaths manually on target sheet and verify geometry. |
+| Laser Sketch Engraving | V12.5 | no | Use Laser Module workflows available for the installed version; no equivalent sketch-engraving workflow established. |
+| Visual Toolpath Status | V12.5 | no | Recalculate/inspect toolpath list manually. |
+| Sheet Specific Toolpaths | V12.5 | no | Manage toolpaths by sheet manually and verify active sheet before saving. |
+| Tool inclusive naming | V12.5 | no | Name toolpaths manually with cutter ID/name. |
+| Peck Drilling Visualization | V12.5 | no | Review drilling parameters and standard preview; verify peck behavior in controller/toolpath. |
+| Vector editing in the 3D View | V12.5 | no | Switch to 2D for node/span editing; return to 3D to inspect. |
+| Text creation in the 3D View | V12.5 | no | Create text in 2D view, then position/preview in 3D. |
+| Fillet tool in 3D view | V12.5 | no | Switch to 2D or use existing vector fillet tool and inspect model. |
+| Trim tool in 3D view | V12.5 | no | Trim vectors in 2D, then preview in 3D. |
+| Edit Dimension objects | V12.5 | no | Recreate/edit dimensions in the prior dimension dialog and verify labels. |
+| Smart part selection | V12.5 | no | Manually select/group vectors inside boundaries. |
+| Duplicate Sheet with all contents | V12.5 | no | Copy contents and toolpaths manually to a new sheet/job. |
+| Quick Node Editing with Shapes | V12.5 | no | Switch tools/modes manually to edit nodes. |
+| Flexible Nesting Options | V12.5 | no | Use existing nesting workflow and manage sheet destination manually. |
+| Polyline Enhancements | V12.5 | no | Use existing polyline form/coordinate entry; enter nodes manually. |
+| Enhanced Plate Production | V12.5 | no | Create plate jobs/sheets manually and manage output separately. |
+| WebP Support | V12.5 | no | Convert WebP to a supported bitmap format before import. |
+| Color preserving Bitmap Fading | V12.5 | no | Use prior bitmap fading controls; accept prior appearance or edit externally. |
+| Snap Grid and Guide lines in 3D view | V12.5 | no | Use 2D snap/grid or manual alignment, then inspect in 3D. |
+| Re-sizeable Interface Elements | V12.5 | no | Use fixed interface layout and scroll/dropdown navigation. |
+| Rotary Import Orientation | V12.5 | no | Set model orientation using the V10.5 import controls and inspect from multiple views. |
+| Duplicate Layers | V12.5 | no | Copy layer objects manually to a new layer. |
+| Drag and Drop Layer Management | V12.5 | no | Reorder/manage layers via existing controls. |
+| Layer Filtering | V12.5 | no | Hide/show layers manually. |
+| Quick Component Baking | V12.5 | no | Use existing component tree baking commands; open the relevant modeling tool/menu. |
+
+#### Four V12.5 Sanity records unresolved
+
+The documentation page above names 30 items, while the assignment's Sanity population is 34 `whatsNewFeature` documents. Because the API query returned HTTP 400, the other four feature titles, slugs and exact document IDs are **unknown**. They are not represented by invented feature names. Version is likely V12.5 from the requested query, but each item's exact relationship/title and 10.514 fallback remain unverified.
+
+| Sanity record | Version | 10.514 status | Fallback |
+|---|---|---|---|
+| Unresolved whatsNewFeature document (1 of 4) | V12.5 requested population | unknown title; V12.5-only status cannot be verified per item | Retrieve record title/slug, then determine substitute. |
+| Unresolved whatsNewFeature document (2 of 4) | V12.5 requested population | unknown title; V12.5-only status cannot be verified per item | Retrieve record title/slug, then determine substitute. |
+| Unresolved whatsNewFeature document (3 of 4) | V12.5 requested population | unknown title; V12.5-only status cannot be verified per item | Retrieve record title/slug, then determine substitute. |
+| Unresolved whatsNewFeature document (4 of 4) | V12.5 requested population | unknown title; V12.5-only status cannot be verified per item | Retrieve record title/slug, then determine substitute. |
+
+### Advanced Machining Module (add-on; V12.508+ requirement)
+
+Vectric's V12.5 manual describes the Advanced Machining Module as a paid add-on, not a default Aspire function. Vectric's FAQ says it requires V12.508 or later; the module cannot be used by Aspire 10.514.
+
+| Feature | Arrived | In 10.514? | What a 10.5 user does instead | Source |
+|---|---|---|---|---|
+| Cabinet Import & Automated Nesting (supported cabinetry exports/custom mapping) | V12.508+ AMM | no | Import DXF/vector parts manually, then nest and create toolpaths using templates/selection; inspect each imported part. | [AMM manual](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/advanced-machining-module/), [product page](https://www.vectric.com/products/advanced-machining-module/) |
+| Cutter Compensation on profile toolpaths | V12.508+ AMM | no | Adjust tool diameter/toolpath offset and recalculate; test fit on scrap. | Same sources |
+| Drill Bank Toolpath/support | V12.508+ AMM | no | Create conventional drilling toolpaths for tools supported by the current post; manage tool changes manually. | Same sources |
+
+### Most relevant gaps for Dwi's 10.514
+
+These are practical picks from the documented post-10.5 changes, not a ranking of every feature. Some V12.5 interface conveniences are useful but do not improve cut geometry. 
+
+1. **3D Rest Machining for finish toolpaths (V11)** — saves time/material by assigning remaining material to smaller cutters; 10.5 alternative: sequential finish toolpaths/boundaries and preview.
+2. **3D Roughing: Avoid Machined Areas (V11)** — may reduce redundant cuts; 10.5 alternative: standard Z-level/raster, manually split regions.
+3. **3D Roughing Raster Angle (V11)** — gives better control of roughing direction; 10.5 alternative: X/Y only, rotate/design orientation where safe.
+4. **3D Import Segmenting (V11)** — useful for oversized/complex reliefs; alternative: slice in Blender/Fusion/FreeCAD and import separately.
+5. **Variable Thickness Relief Slicing (V11)** — improves assembly thickness control; alternative: external CAD slicing and manual checks.
+6. **Multiple Sheet Support (V11)** — useful when nesting mixed material/thickness jobs; alternative: separate CRV files and manual sheet organization.
+7. **V12 Keep-Out Zones** — useful for clamp/fixture safety; alternative: keep-out vectors, safe Z, conservative boundaries and preview (manual still required).
+8. **V12 Sketch Carving / VCarve Inlay Toolpath** — useful for decorative work; alternative: existing V-carve/photo/standard inlay workflows, with manual offset/mirroring.
+9. **V12.5 optimized pocketing / acceleration-aware estimates** — production-time benefit; alternative: standard pocketing and empirical machine-time records.
+10. **Advanced Machining Module (V12.508+) cabinet import, cutter comp and drill bank** — may matter for production cabinetry; likely lower priority for Dwi's stated signage workload and router unless cabinet exports/drill bank are adopted.
+
+### Release context
+
+The Program Updates page lists V10.5 (2021-08-26), V11.5 (2023-10-05), and V12.5 (2026-09-22) patch rows, with access dependent on upgrading to each major version in V&Co. It does not establish that 10.514 receives any V11+ feature; release documentation places those feature introductions in later versions.
+
+## V12.5 What's New addendum
+
+Source: the 34 Aspire entries in Vectric’s official V12.5 “What’s New” export (`(research workspace file)`). As required for this addendum, every listed addition is marked **not_in_v10_5**. Workarounds are V10.0-manual-based legacy paths where supportable; “no equivalent established” means this source set does not verify one, not that no workaround could exist.
+
+| Feature | Category | What it does (Vectric description) | 10.514 status | V10.5 workaround / fallback |
+|---|---|---|---|---|
+| Quick Component Baking | assembly | Access component baking functions more quickly through the context menu, streamlining your workflow when finalizing designs. | not_in_v10_5 | V10.0 manual documents Baking Components; use the legacy documented baking workflow rather than the V12.5 context-menu shortcut. |
+| 3D Extend Vectors | drawing | The Extend Vectors tool is now seamlessly integrated into the 3D View, enhancing your workflow with a more fluid and intuitive experience | not_in_v10_5 | Use the existing 2D Extend Vectors tool in the 2D view (V10.0 manual: Extend Vectors). |
+| 3D Fillet Tool | drawing | Create rounded edges directly in the 3D view, eliminating the need to switch between views when adding fillets to your design. | not_in_v10_5 | Create/edit fillets in the 2D view using the existing Create Fillets tool; switch views as needed. |
+| 3D Line Length Editing | drawing | Adjust line lengths directly in the 3D view by simply selecting and typing in your desired measurement, speeding up precise adjustments. | not_in_v10_5 | No direct 10.5 3D-view length-entry equivalent established; edit/measure geometry in the 2D workflow and verify dimensions. |
+| 3D Node Editing | drawing | You can now access all familiar node editing features from the 2D view directly in the 3D view, including node and span manipulation and mirror functionality—no need to switch views. | not_in_v10_5 | Switch to 2D View and use the existing Node Editing tools. |
+| 3D Text Support | drawing | Create and edit text elements directly in the 3D view with basic text tool functionality, expanding your design capabilities. | not_in_v10_5 | Create or edit text in 2D View using the V10.0 text tools, then inspect it in 3D. |
+| 3D Trim Tool | drawing | Perform trim operations directly in 3D without switching views, maintaining your creative momentum while making precise cuts. | not_in_v10_5 | Use Interactive Vector Trim / Trim Objects in 2D View. |
+| Editable Dimensions | drawing | Dynamically edit all dimension types by dragging control points to adjust properties like anchor points, offsets, caption size, text, and position. Resizing a dimension with its part automatically updates values, ensuring accuracy as your design evolves. | not_in_v10_5 | No V10.5 dynamic-dimension editing equivalent established; recreate or re-check dimensions after geometry changes. |
+| Enhanced Plate Production | drawing | Organize your plate production more effectively by creating each plate on its own sheet for better management and output. | not_in_v10_5 | Use the existing Plate Production workflow with layers rather than the V12.5 new-sheets option. |
+| Flexible Nesting Options | drawing | Maintain better project organization by nesting parts directly on your chosen sheet instead of creating new ones automatically. | not_in_v10_5 | Use the existing Nest Parts workflow; if active-sheet targeting is unavailable in 10.5, nest in a dedicated job/sheet copy. |
+| Polyline Enhancements | drawing | With the polyline tool, use the up/down arrow keys to cycle through modes—length, length + angle, absolute XY, and relative XY—allowing precise node placement directly in the 3D view without form options. | not_in_v10_5 | Use the ordinary 2D polyline drawing/editing workflow; no equivalent 3D keyboard-mode cycle established. |
+| Quick Node Editing with Shapes | drawing | Switch between shape tools and node editing seamlessly, maintaining your creative flow while making precise adjustments. | not_in_v10_5 | Switch manually between shape creation and the existing Node Editing mode. |
+| Smart Part Selection | drawing | Save time with intelligent part detection that allows you to select complete parts without requiring manual grouping first. | not_in_v10_5 | Select/group the part vectors manually before editing or toolpathing. |
+| 3D Grid View | general | Maintain consistent measurements and alignments in 3D with the same helpful grid system you rely on in 2D view. | not_in_v10_5 | Use the 2D grid and switch to 2D View for grid-referenced work. |
+| 3D Guide Lines | general | Keep your alignments consistent across 2D and 3D with customizable guide lines that help ensure precise positioning. | not_in_v10_5 | Use 2D guides in 10.5; no 3D guide-line display equivalent established. |
+| Color-Preserving Bitmap Fading | general | View faded bitmaps with their original color integrity maintained, giving you better visual reference while working on your design. | not_in_v10_5 | No 10.5 equivalent established in the supplied source set. |
+| Drag-and-Drop Layer Management | general | Organize your project more intuitively by simply dragging layers into your preferred order. | not_in_v10_5 | Reorder/manage layers through the existing Layer Management controls rather than drag-and-drop. |
+| Duplicate Layers | general | A new duplicate option in the right-click menu lets you easily copy layers and their objects, streamlining design experimentation while preserving the original layer and its content. | not_in_v10_5 | Create a new layer and copy/paste or move the desired objects manually; preserve the original layer. |
+| Layer Filtering | general | Clean up your workspace by hiding empty layers, making it easier to focus on the layers that contain actual content. | not_in_v10_5 | Hide/show layers manually; no automatic empty-layer filter established. |
+| Resizable Interface Elements | general | Customize your interface to better match your workflow by resizing dropdown menus to show more items at once. | not_in_v10_5 | No functional workaround established beyond existing scroll/selection behavior. |
+| Rotary Import Orientation | general | Position rotary models more intuitively with the included orientation gizmo, simplifying the setup process for rotary machining. | not_in_v10_5 | Use V10.0 Importing a 3D Model into Rotary Job controls: Initial Orientation, Rotation about Z, and Interactive Rotation. |
+| Sheet Duplication | general | Create identical copies of sheets—complete with vectors, models, and toolpaths—with a simple menu command, saving time when working with variations. | not_in_v10_5 | No Aspire 10.5 sheet-duplication equivalent established in the supplied source set. |
+| WebP Support | general | The increasingly popular .webp image format, known for its smaller file sizes while preserving high quality, is now supported for bitmap import in this release. | not_in_v10_5 | Convert the bitmap to a format supported by the V10.5 importer before importing; conversion tool is outside Aspire. |
+| 3D Sketch Carving Preview | toolpaths | See exactly how your sketch carving will look before machining, helping you make adjustments with confidence. | not_in_v10_5 | No 10.5 Sketch Carving preview equivalent established. |
+| Acceleration-Aware Time Estimation | toolpaths | Get more precise machining time estimates that factor in your machine's actual acceleration characteristics, helping you plan production more accurately. | not_in_v10_5 | Use V10.5 toolpath time estimates as estimates only; compare with actual machine cycle data because acceleration-aware estimation is unavailable. |
+| Laser Sketch Engraving | toolpaths | Extend your creative possibilities by applying sketch carving techniques with laser tools for detailed surface treatments. | not_in_v10_5 | No 10.5 laser sketch-engraving equivalent established in the supplied source set. |
+| Line Length Limiting | toolpaths | Control output code formatting by limiting maximum line length in post-processors, helping ensure compatibility with various machine controllers. | not_in_v10_5 | No 10.5 line-length control established; verify the selected postprocessor/controller output limits. |
+| Optimized Pocketing for fewer retracts | toolpaths | Experience smoother, faster pocketing operations with reduced tool retracts, minimizing machine wear and cutting time. | not_in_v10_5 | Use the available V10.5 pocket strategies and inspect/review the resulting path; no matching reduced-retract optimization established. |
+| Peck Drilling Visualization | toolpaths | See exactly how peck drilling operations will execute in simulation, giving you better insight into this specialized drilling technique. | not_in_v10_5 | Use the standard Drilling Toolpath and Preview Toolpaths in 10.5; the V12.5 peck visualization itself is unavailable. |
+| Sheet-Specific Toolpaths | toolpaths | Keep your project more organized with toolpath groups that stay connected to their associated sheets, reducing confusion and errors. | not_in_v10_5 | No sheet-specific toolpath management equivalent established in the supplied V10.5 sources; organize jobs/sides manually. |
+| Surface Color Simulation | toolpaths | Visualize cutting through colored, painted, or laminated surfaces in simulation for a more realistic preview of how your finished piece will look. | not_in_v10_5 | Use existing material/3D preview controls; no equivalent for simulating colored/laminated surface cutting established. |
+| Tool-Inclusive Naming | toolpaths | Identify toolpaths more easily with automatic inclusion of tool names in multi-tool operations, reducing confusion when managing complex projects. | not_in_v10_5 | Name toolpaths manually to include tool information. |
+| Toolpath Sheet Transfer | toolpaths | Easily relocate toolpaths between sheets or sides with a simple right-click, giving you more flexibility in managing complex projects. | not_in_v10_5 | Copy/recreate toolpaths and reassign them to the appropriate side/sheet using the older workflow; verify all geometry and origin references. |
+| Visual Toolpath Status | toolpaths | Quickly identify which toolpaths need calculation with clear visual indicators in the toolpath tree, helping you avoid overlooking necessary processing steps. | not_in_v10_5 | Use Recalculate All Toolpaths or recalculate individual paths manually; review the toolpath list. |
+
+### Two-sided manual-page investigation
+
+- V12.5: `https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/two-sided-machining/index.html` returned HTTP 404. The useful working V12.5 page is [Job Setup - Double Sided](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Double/index.html), which covers double-sided job type, stock size, Z zero, datum, flip direction and resolution, and links the intro video.
+- V10.0: [Two-Sided Machining guide](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/two-sided-machining/index.html) loaded as a title-only documentation shell in this check, without guide text; it did not reproduce the earlier HTTP 500 in this attempt. The usable V10.0 manual page is [Job Setup - Double Sided](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Double/index.html). The supplied V10 TOC lists the guide URL.
+- Discovery attempts: three web searches were used (V12.5 two-sided guide; AMM version/paid add-on; V10 two-sided guide). The Vectric docs result confirms AMM is a paid add-on; Vectric FAQ says it requires Aspire V12.508 or later: [Advanced Machining Module](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/advanced-machining-module/index.html), [Vectric FAQ](https://www.vectric.com/support/faqs/).

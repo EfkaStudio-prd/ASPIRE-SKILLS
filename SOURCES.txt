@@ -1,0 +1,13 @@
+Aspire skill: sources and provenance (build 2026-11-30)
+
+Content summarised from Vectric Ltd's public material, for Dwi's own training and shop use:
+- Vectric Aspire tutorials: https://www.vectric.com/support/tutorials/aspire/ (V12.5 library, 142 Aspire videos)
+- Vectric YouTube channel @vectric: V10 and V10.5 tutorial playlists
+- Vectric Aspire V10.0 manual: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/
+- Vectric What's New pages (V10.5, V11, V11.5, V12, V12.5) and support FAQ
+- Vectric gadget library: https://gadgets.vectric.com/
+- GitHub repositories listed in the Gadgets, Posts and GitHub sub-skill (verified 2026-11-30)
+
+Videos, project files and manual text remain (c) Vectric Ltd. This skill stores step notes, summaries and links, not the videos
+themselves. Third-party repositories keep their own licences (see the GitHub table); nothing was installed or redistributed.
+Demo feeds, speeds and depths are tutorial examples, not recommendations for any machine.

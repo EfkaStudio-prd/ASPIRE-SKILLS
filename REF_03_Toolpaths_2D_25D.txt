@@ -1,0 +1,316 @@
+# Aspire reference: 2D and 2.5D Toolpaths (build 2026-11-30)
+
+Companion file of the Aspire skill. Contents: playbook, full tool reference (V10.0 manual, cross-checked with V12.5), and every tutorial in this area with its step-file path inside Aspire_Tutorial_Steps.zip.
+
+## Playbook
+
+This is a cautious workflow framework, not a cutting recipe. Confirm cutter-specific parameters with the cutter maker and the ISMATECH/TPM 1325 controller owner. The videos' example feeds/depths are demos, not machine recommendations.
+
+### 1. Acrylic letters: outside profile, tabs and clean edges
+1. Confirm job units are mm; measure stock thickness and set Z-zero to match machine setup in **Material Setup - Flat**. Verify clamps are outside the toolpath and that the acrylic is supported.
+2. Make closed, clean letter outlines. Create a **Profile Toolpath**, select the correct cutter/tool record and measured cut-through depth. Choose **Outside** for external letter contours and **Inside** for internal apertures; Aspire sorts nested inner contours before outer ones (Profile manual).
+3. Add appropriately placed tabs so the part stays attached. Decide 2D vs 3D tabs based on the cutter/workholding and whether a ramped bridge is acceptable. Review each tab location against a visible/finished edge.
+4. If the cutter can safely enter on a ramp, choose smooth/zig-zag/spiral ramp and use a suitable lead-in to avoid a stationary plunge witness mark. If quality needs a skin, configure a small **Allowance Offset** and **Do Separate Last Pass** so rough passes leave a thin layer and the final pass cuts to size. Ensure the last pass is not overloaded and toolpath calculates.
+5. Use **Order** and Toolpath List arrows to do internal cuts before outer release; inspect **Preview All Toolpaths**, tabs and perimeter. Run a material coupon and confirm edge/fit before production.
+6. Save correct postprocessor output and independently inspect code, Z-zero, units, tool call and cut order before transfer to machine. References: [Profile](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiProfileMachineForm), [Preview](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Preview%20Toolpaths), [Save Toolpaths](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Save%20Toolpaths). The Vectophone step file illustrates tabs/output but transcript contains one suspect engraving depth; don't reuse that value: `steps/V10__vectophone.md`.
+
+### 2. ACP/ACM V-groove fold line: preserve a measured skin
+1. Measure actual panel thickness and identify fold direction, edge margin, liner/core construction and desired remaining skin with a test sample. Do not infer remaining-skin value from panel nominal thickness.
+2. Draw/verify the fold-line vectors and select a cutter that physically matches the groove geometry: a V-bit for a simple V groove, or an accurately defined **Form Tool** for a custom fold profile. The tool database form tool needs the right-hand half profile drawn at exact scale.
+3. Use a **Profile Toolpath** On the fold vector or appropriate profile operation with measured stock surface as Z-zero. Set cut depth to measured material thickness minus the planned skin, subtracting any start depth as needed. The router's geometry, angle, panel layers and machine alignment control fold results; test a short offcut first.
+4. Use conservative, verified passes/feeds supplied for the actual cutter and ACP, and preview the cross-section/depth. Confirm that no unintended full-depth cut crosses the skin, no toolpath offset moves the groove off its line, and the job datum is consistent.
+5. Save and inspect output; validate a sample fold by hand before committing full-size sheets. References: [Profile Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiProfileMachineForm), [Tool Database](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Tool%20Database), [V10 Raised Panel video metadata](https://www.youtube.com/watch?v=f24IYbv5GY8) (form cutter example, transcript not fetched).
+
+### 3. V-carved signs/nameplates with flat depth
+1. Use closed/open vectors appropriate to letters and check overlaps, small gaps, and tiny islands. Establish a dedicated layer for each operation if you plan to automate template selection.
+2. For a flat-bottom recess or a maximum-depth constraint, select **Flat Depth** in **V-Carve Toolpath** and enter a depth supported by measured stock/design. For shallow legible text, preview the chosen bit angle/diameter; tool geometry governs line width and depth.
+3. If broad regions need clearing, enable **Use Clearance Tools** and order the roughing/clearance tools in the actual intended machine sequence; Aspire leaves material for the V tool. Consider vector validation first to find overlaps and unclosed vectors.
+4. Inspect simulation for truncated/over-deep letters, tight regions missed by the selected cutter and residual flats. For a cavity/bottom-of-pocket operation, set Start Depth to pocket depth. References: [V-Carve Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/VCarve%20Toolpath%20Creator), [V10 VCarve guide metadata](https://www.youtube.com/watch?v=C-yyODQpYyc) (transcript blocked).
+
+### 4. Pocket recesses and inlays
+1. Set a measured start depth (zero from top unless machining a pocket floor) and intended cut depth. Use an offset or raster strategy that suits geometry and finishing requirements; verify raster angle/direction.
+2. If a large tool can clear the bulk, use **Use Larger Area Clearance Tool**, retaining the smaller selected tool for the cleanup boundary. Set a small pocket allowance/profile pass if the edge needs finishing. Inspect narrow islands before output.
+3. For male/female inlays, use the **same finish tool** on both components. Aspire's inlay compensation rounds corners to account for tool radius; a larger female pocket-clearance tool can be used, but finish cutter must match male tool. Decide straight, stepped, pocket or hole operation according to insert geometry and assembly direction. Leave fit allowance intentionally, and test a small sample.
+4. Preview both halves and check tool changes, start/cut depths and clearances. References: [Pocket](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiPocketMachineForm), [Inlay](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Inlay%20Toolpath), [V10 Auto Inlay video metadata](https://www.youtube.com/watch?v=E_MVi-2ZR80) (transcript blocked).
+
+### 5. Drilling a pattern of mounting holes
+1. Draw/select the hole-center circles (or use **Vector Selector** to select circles by diameter/tolerance and visible layer).
+2. Open **Drilling Toolpaths**; set start depth and cut depth relative to it, and use a database drill/tool record matching the physical tool. Consider peck drilling only where material/depth/tool warrant it.
+3. Choose full retract above start for better chip clearance or retract above prior pass for shorter cycle if chip evacuation is adequate. Dwell requires postprocessor support. Preview location/depth and verify the hole centers against drawing dimensions.
+4. Save with correct postprocessor; check drilling cycle output, units, Z-zero, dwell, and selected drilling vectors. Reference: [Drilling Toolpaths](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Drilling%20Toolpath).
+
+### 6. Build Dwi's metric tool database
+1. Confirm project and post units in mm; keep database geometry separate from feed/speed data, which is per machine and material. Create machine entry named for the TPM 1325/controller only after confirming exact make/model/controller fields with the supplier.
+2. Add material entries separately for acrylic, ACP/ACM, MDF, melamine plywood, HDPE; duplicate data only as a placeholder, not as trusted cutting conditions. For each physical cutter record, enter exact geometry/type, diameter, flute count, notes and tool number; add pass depth, stepover, RPM, feed and plunge only from verified cutter/machine/material testing.
+3. Start with maker/manufacturer guidance and supervised coupon tests; compute chip load only as a consistency check, not a target by itself. Keep conservative, validated records versioned/backed up. Do not treat Vectric demo settings as recommendations.
+4. Create meaningful names using tool type/diameter/material/machine variables, e.g. `{Tool Type} {Diameter} {Material Name}`; distinguish any different physical tool numbers. References: [Tool Database](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Tool%20Database), [Machine management](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/tool-database-machine-management), [Material management](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/tool-database-material-management), [Name formats](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/tool-database-name-format).
+
+### 7. Repeat work with templates and automatic vector selection
+1. Use stable visible layers such as `Pocket`, `VCarve`, `Drill`, and `Profile`; ensure vectors are classified consistently.
+2. In each toolpath form use **Selector...** to filter by open/closed geometry, circle diameter/tolerance and visible layer. Choose **Associate with toolpath** to preserve automatic selection in a template.
+3. Save a selected path or all visible paths as template, naming material, cutter family and operation clearly. For future projects, load template, resolve missing layers intentionally, place vectors on matching layers, then **Recalculate All Toolpaths**.
+4. Inspect selections and tool parameters before using template; automatic selector may match unintended geometry if layers or diameters differ. Template settings are not proof that the correct cutter or material is active. References: [Vector Selector](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/vector-selector), [Templates](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/toolpath-templates), [Save all visible](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/save-all-visible-toolpaths-as-a-template), [Load Template](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/load-toolpath-template), [Recalculate](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/recalculate-all-toolpaths).
+
+### 8. Save toolpaths safely for the machine
+1. Preview every path and review the list order, visibility and tool identities. Use individual files for manual tool changes. A combined file is appropriate only when the confirmed machine/post supports it (e.g. ATC support with correct tool-number mapping).
+2. Choose the machine's verified postprocessor from the list; confirm output units match mm, origin/Z-zero and controller conventions. Do not edit the production postprocessor casually. The manual's postprocessor examples describe syntax only, not the correct configuration for this machine.
+3. Save to an unambiguous job folder/filename. Inspect output in a text viewer and approved controller/simulator: coordinates, file units, tool number/change, spindle commands, safe/retract moves, drilling dwell/cycles, cut sequence, file extension and destination. Ensure no unexpected toolpath or duplicate cut exists.
+4. Compare actual job setup sheet to stock dimensions, origin, safe Z/home and tools. Only then transfer the file following the shop's normal machine-safe procedure. References: [Save Toolpaths](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Save%20Toolpaths), [Job Sheet](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-job-sheet), [Post Processor Editing](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/post-processor-editing), [V10.5 saving tutorial](https://www.youtube.com/watch?v=o59Ahs7PFkk) (transcript retrieval blocked).
+
+### Version gate for newer V12.5 toolpath lessons
+Aspire 10.514 is V10.5. It has the traditional Profile/Pocket/Drilling/V-Carve/Fluting/Moulding/PhotoVCarve/Texture/Prism/Auto Inlay workflows, plus V10.5 Thread Milling and Chamfer. Do not apply these V12+ steps as if they were available in 10.514: Sketch Carving (V12), automatic paired VCarve Inlay (V12), Keep-Out Zones (V12), Laser Sketch Engraving (V12.5), online tool database (later than 10.5), or machine-package/post online search controls. The older compensated Auto Inlay is the closest 10.514 workflow for a paired insert/cavity but is not the same automatic VCarve Inlay operation. For laser tutorials, the Laser Module is a paid add-on and the router/laser retrofit/controller compatibility remains unverified for Dwi's TPM 1325. V12.5 Laser overscan is machine/speed dependent and not available as a V10.514 control.
+
+## Tool reference
+
+Scope: V10 manual pages assigned in A3; summarized from the linked official pages. Machine/material settings are not cutting recommendations. Use millimetres consistently, verify stock and tooling, and verify the TPM 1325's actual controller/postprocessor with its supplier.
+
+### 2D and 2.5D toolpaths
+
+#### 2D Profile Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiProfileMachineForm
+Creates a path outside, inside or on closed vectors; open vectors support left/right/on. Nesting is recognized and inner contours precede outer ones. **Start Depth** is relative to job surface, **Cut Depth** relative to start. **Pass Depth** uses tool database value but may adjust stepdown ±15% to reduce passes; **Edit Passes** lets you define passes. Pass-depth utilities set tool-based or uniform passes and discard custom passes. **Set Last Pass Thickness** expresses final pass by remaining stock thickness. **Direction** selects climb/conventional; **Allowance Offset** shifts the cut (positive undercuts/larger, negative overcuts/smaller per manual). **Do Separate Last Pass** leaves an allowance on earlier passes so the final pass cuts to size; reverse direction can reduce witness marks. Keep allowance thin; a large amount can fail to calculate or leave the last pass taking too much stock. **Use Start Point** uses vector start nodes but may increase travel time. **Tabs** use Length and Thickness; **Create 3D Tabs** makes ramped triangular bridges, while 2D tabs lift vertically. Additional tabs: **Ramps** (smooth, zig-zag, spiral; distance/angle; ramp on lead-in), **Leads** (straight or circular in/out; angle/radius/length; overcut), **Order** (vector selection, left-to-right, bottom-to-top, grid), **Start At** (keep, optimize, closest on bounding box), and corners options. **Project toolpath onto 3D Model** only appears when a model is present. Toolpath form also uses vector selection/automatic selectors and a name.
+
+#### Pocketing Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiPocketMachineForm
+Set **Start Depth** and relative **Cut Depth**; choose/edit tool from Tool Database. Pass-depth behavior follows tool data with up to ±15% adjustment unless controlled with **Edit Passes**; manual pass editing includes adding, editing, deleting/clearing passes and **Set Last Pass Thickness**. **Use Larger Area Clearance Tool** uses a large bulk-clear tool followed by the initially selected smaller finishing tool. **Clear Pocket** chooses **Offset** (climb/conventional) or **Raster** (final pass direction; raster angle 0° X-parallel to 90° Y-parallel). **Profile Pass** and **Pocket Allowance** leave stock for the boundary cleanup; ramp plunge moves replace vertical plunges over a distance. **Use Vector Selection Order** preserves selection sequence rather than optimizing. Optional 3D-model projection, safe Z/home from Material Setup, Vector Selector and Name are also available. Wide stepover may add corner “tail” moves.
+
+#### Drilling Toolpaths
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Drilling%20Toolpath
+Drills centers of selected closed vectors. Set **Start Depth**, relative **Cut Depth**, and select/edit the tool. **Use Peck Drilling** retracts between pass-depth increments to clear chips. **Retract above cutting start** fully withdraws above the entry plane (better chip clearing, longer cycle); **Retract above the height of the previous pass** uses a shorter retract (may leave chips). **Dwell at the bottom of each drill pass** adds dwell seconds and requires postprocessor dwell support. Safe Z/home and optional 3D projection use common settings. Vector selector and toolpath name apply.
+
+#### V-Carve Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/VCarve%20Toolpath%20Creator
+Set **Start Depth** and optionally **Flat Depth** to bound carving depth / create flat-bottom engraving. Select V-carve/engraving cutter; ball nose is also supported. **Use Clearance Tools** adds end mill, ball nose or engraving tools for open regions; ordered tools remove what fits, leaving allowance for V tool. Choose first-clearance strategy Offset or Raster, raster angle, per-tool climb/conventional direction, and **Ramp Plunge Moves**. **Corner Sharpen** is available for a second/later engraving tool. **Use Vector Start Points** aligns starts to boundary-vector nodes; **Use Vector Selection Order** retains vector ordering. Optional 3D projection, Safe Z/Home, selector and toolpath name.
+
+#### Fluting Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Fluting%20Toolpath
+Varies depth along selected vectors. Set **Start Depth** and **Flute Depth**, choose/edit tool, and orient vector start nodes (green squares) because ramp direction depends on start. **Flute Type**: ramp over complete length; ramp at start; ramp at start and end. **Ramp Length** accepts a distance, **Ramp %** uses a percentage of available vector length. **Ramp Type**: linear or smooth. Toolpath uses selected start points, common Safe Z/Home and optional projection/selector/name.
+
+#### Inlay Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Inlay%20Toolpath
+Compensates tool radius so male inserts and female cavities mate. Use the **same finish tool** for both pieces; the cavity's larger clearance tool may differ, but its finishing tool must match the male tool. Male **Straight** is a profile-style outside cut with inlay rounding; **Stepped** adds **Step Depth** and **Step Width** for push-through pieces. Female **Pocket** applies pocket options and rounds internal corners; **Hole** uses a profile-style cavity and disallows irrelevant outside/on and corner options. Allowances may be left on one/both sides; commonly the cavity allowance preserves letter geometry. Preview fit; do not assume a zero-clearance fit across material/tool variation.
+
+#### Moulding Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiExtrudedToolpathForm
+Select one or more drive rails, then last-selected open cross-section. Rail direction/start and profile direction/start determine sweep side and attachment; right-click **Reverse Rail** or **Reverse Profile** as needed. Position the sweep Z via slider/edit boxes; profile height must fit material thickness. Select a finish tool (often ball-nose/tapered ball-nose). **Vary Stepover** adapts spacing to profile curvature. **Use Larger Area Clearance Tool** creates separate [Clear] then finish paths; **Machine Flat Regions** lets the large tool clear flats, overriding allowance there; **Skip Flat Regions** keeps finish tool out of flats already cleared. **Ramp Plunge Moves** applies to clearance. **Machining Allowance** leaves stock for finishing. **Create Sharp Corners** attempts mitred corners. **Boundary Offset** extends ends; automatic offset is available. Safe Z/home, projection, selector and name also apply.
+
+#### Photo V-Carve Toolpath (V10 manual feature)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/PhotoVCarveStrategy
+Select bitmap, optionally crop/edit brightness, contrast and feather border. Set **Start Depth**, **Max Carving Depth**, **Stepover Retract**; select/edit V or engraving tool. Strategy: **Raster** (one line set), **Hatch** (two perpendicular sets, generally about twice as long), or **Selected Vectors**. **Line Spacing** is a percentage of tool width at max depth; 100% yields knife-edge ridges at deepest regions, more spacing reduces line count and widens flats. **Line Angle** sets raster/hatch orientation. Safe Z/home and optional 3D projection/name. This is a separate PhotoVCarve toolpath in the V10 manual; don't conflate with newer Laser Module bitmap engraving.
+
+#### Prism Carving Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Prism%20Carving%20Toolpath
+Uses an angled cutter to create raised beveled letters/shapes. Set **Start Depth**, **Prism Depth**, select tool and **Cut Direction** (climb/conventional). **Set Depth for Full Prism** calculates minimum depth from selected vector width and selected tool angle; select both first. Too-shallow prism depth truncates the peak. Can pair with profile/pocket operations. Safe Z/home, projection, selector and name apply.
+
+#### Quick Engraving Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Quick%20Engrave
+Set depth for conventional engraving/end mills, or **Pressure** for spring-loaded diamond-drag. **Stepover** is set in the form, not inherited from Tool Database. **Outline** traces line geometry; **Fill** offers Offset, 45° Hatch or Cross Hatch. **Use Nose Cone** supports uneven work; actual entered depth is shown in 3D preview, and nose cone is spring-loaded with cutter protrusion set for desired engraving. **Number of Passes** repeats the path. Immediate output can select postprocessor, add side to name, or direct-output if supported. Validate machine, tool, nose cone and post.
+
+#### Texture Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Texture%20Toolpath
+Specialized 3D texture algorithm. Default makes random scallops in selected vectors' clipping areas; **Use selected vectors as pattern** instead follows vectors, leaving max/min depth controls. **Ramp at start and end** switches selected contours between flute-style ramps and regular profiles. **Max. Cut Depth**, **Min. Depth** (percentage of max), **Max. Cut Length**, **Min Length** (percentage of max), **Max. Overlap %**, **Variation** (percentage of max overlap), **Stepover**, **Angle**, and **Boundary Vector Offset** control pattern, depth, overlap, spacing and margin. In recesses, boundary offset up to tool radius helps avoid wall damage. Safe Z/home, projection, selector/name.
+
+#### Laser Cut And Fill
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Laser%20Cut%20-%20Fill
+Requires Laser Module. **Select Tool** loads a saved laser setting; editing current values does not change stored database. Set **Power**, **Move Speed**, **No. Passes**. Strategy: **Cut Outside / Right**, **Cut Inside / Left**, **Cut On**, or **Hatch Fill**. Outside/inside offsets for kerf to maintain part/hole dimensions; **Allowance** further adjusts only inside/outside cuts. Hatch controls **Stepover**, **Hatch Angle**, **Cross Hatch**. Common Safe Z/home, projection, vector selector/name. Immediate Output includes postprocessor, side-name option and supported direct output. Calibrate laser settings for actual laser/material; don't treat simulation or example settings as machine recommendations.
+
+#### Laser Picture
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Laser%20Picture
+Requires Laser Module and selected bitmap. **Select Tool**, **Power**, **Move Speed**, **No. Passes**. Image strategy: **Raster**, **Hatch** (two perpendicular sets; typically about twice duration), or **Selected** vectors. **Dither Image** switches from grayscale power modulation to black-dot-density tonal rendering; use only where material does not render grayscale well. **Line Spacing** sets raster density (maximum density limited by beam kerf; sparse end up to 30x kerf); **Line Angle** sets direction. Common Safe Z/home, projection, selector/name, and Immediate Output settings apply.
+
+### Material, tool database and organization
+
+#### Material Setup (overview)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Material%20Setup
+Toolpaths tab summary; use **Set...** to open the specific material form for single/double-sided or rotary jobs. Review before toolpathing; set machining clearances and confirm the summary matches the job.
+
+#### Material Setup - Flat
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/material-setup-flat
+**Thickness** sets stock thickness. **Show detailed summary on toolpath tab** toggles summary layout. **Side Z-Zero** is material surface or machine bed; CNC setup must match. For two-sided jobs, applies to current side; Job Setup configures both. **Model Position in Material** sets above/below gap; double-click slider lines for top/center/bottom. **Gap Above Model**, **Gap Below Model**, **Model Thickness** (read-only report), **Scale Model Height** (Set opens overall Z-scale form; visually recheck), **Modeling Plane Z** (informational). **Rapid Z Gaps above Material**: **Clearance (Z1)** is safe travel height; **Plunge (Z2)** optionally allows rapid approach closer before feed plunge (some engraving machines can't use it). **Home / Start Position** is absolute departure/return position.
+
+#### Tool Database
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Tool%20Database
+Access via toolpath **Select...**, Toolpaths tab/menu. Tool geometry is separate from cutting data (machine/material-specific). Tools tree: **New Tool**, **Copy Tool** (geometry only; then create/copy cutting data), **Delete Tool** (also deletes all associated machine/material data), **New Tool Group**, drag/order, **Export Tools**, **Import Tools** (Import/Merge/Overwrite behavior; non-overwrite creates material/machine data). Tool types include V-Bit, Engraving, Tapered Ball Nose, Ball Nose, End Mill, Radiused End Mill, Form Cutters, Diamond Drag. Geometry: name, notes, diameter, flute count and type-specific dimensions. Cutting data includes **Pass Depth**, **Stepover**, V-bit **Final Pass Stepover** and **Clearance Pass Stepover**, spindle speed, feed/plunge rates (units per sec/min), calculated chip load, laser maximum burn rate (simulation only), and tool number (per machine). **Material**/**Machine** selectors switch parameter set. Changes persist only with **OK**, not Cancel. Form cutters: draw right-hand half at exact scale as line/arc/Bezier vector, select it, create Form Tool, set geometry and cutting data, Apply/OK. Online database login/upload/download exists but external account operation is out of scope.
+
+#### Tool Database - Machine Management
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/tool-database-machine-management
+Machine list selects active set. **Add Machine**, **Duplicate Machine** (optionally copy all tool cutting data), **Delete Machine** (destructive to all its tool data), unique **Name**; other identifying fields optional. **Apply/OK** save; Cancel discards.
+
+#### Tool Database - Material Management
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/tool-database-material-management
+Material list selects active set. **Add Material**, **Duplicate Material** (optionally copy all tool data), **Delete Material** (destructive to all its tool data), unique **Name**. **Apply/OK** save; Cancel discards.
+
+#### Tool Database - Name Format
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/tool-database-name-format
+**Format** accepts variables such as `{Tool Type}`, `{Diameter}`, `{Material Name}` and modifiers. String modifiers `U`/`L` uppercase/lowercase; float modifier patterns control padding/decimal places; `F` formats inch values as fractions. Variables cover geometry (tool type, units, diameter, angles, radii, flat diameter, flute count, max power), cutting parameters (length units, pass depth, stepover variants, passes, kerf, line width), feeds/speeds (rate units, move/plunge speed, spindle/direction, power, burn rate, tool number), material and machine identity. If a value is unavailable, placeholder can remain in name. **Set as Default** applies to future tools; Restore resets. **Update existing tools** can rename matching names only or all tools of that type. Right-click format field inserts variables.
+
+#### Toolpath List
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/toolpath-list
+Located below Toolpath Operations (F12 toggles tab visibility). Shows calculated paths, visibility checkbox and tool icon. Double-click name to edit; right-click for menu. **Up/Down** changes preview and output/cut sequence. Resize divider. Two-sided jobs show current side only; switch sides to see other paths.
+
+#### Array Copy Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Array%20Copy%20Toolpath
+Select source paths by visibility checkbox. Array is placed right/up from source: place source at intended lower-left. Set **Rows (Y)**, **Columns (X)** and **Offset** or **Gap** spacing (X/Y values mean start-point offset or bounding-box gap). **Minimize tool changes** groups same-geometry paths across instances when sources use different tools. Source toolpaths appear as child items; source visibility controls whether those instances are saved. Sequence/order matters for output.
+
+#### Merged Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Merged%20Toolpath
+Merges visible paths (normally same tool) for more efficient order. Select by visibility. Ordering checkboxes let Aspire calculate alternatives and select quickest. **Merge By Part** groups related geometry (e.g. each part's pocket then profile) while trying to honor list and contour order. Set merged path name. Feeds/speeds may differ; output changes per segment, so verify postprocessor handles them.
+
+#### Estimating Machining Times
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Toolpaths%20Summary
+Estimates each calculated path and total visible path time from feed rates, **Rapid Rate** and **Scale Factor**. Display is hours:minutes:seconds. Scale factor compensates for controller acceleration/deceleration; calibrate from estimated vs actual shop times by path type. Controller estimates may be more accurate.
+
+#### Toolpath Templates
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/toolpath-templates
+Stores complete strategy settings for repeat work. Operations include loading, saving one selected path, or saving all visible paths.
+
+#### Save Toolpath Template
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/save-toolpath-template
+**Toolpaths > Templates > Save Selected Toolpath as Template** (or icon) stores all settings for selected path.
+
+#### Save All Visible Toolpaths as a Template
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/save-all-visible-toolpaths-as-a-template
+**Toolpaths > Templates > Save All Visible Toolpaths as Template** saves visible path settings. Automatic vector-selector filters are saved. For multi-sheet jobs, choose apply to all; output paths gain `S<n>-` prefix. Missing layers prompt to create, omit/delete related paths, or load as-is. Missing-layer paths can load empty/invisible; select/recalculate as needed.
+
+#### Load Toolpath Template
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/load-toolpath-template
+**Toolpaths > Templates > Load Template...** creates empty paths; edit/double-click, choose vectors, calculate. Missing layers prompt: create them, delete paths associated with them, or load as-is. Templates can establish standard layer conventions.
+
+#### Vector Selector
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/vector-selector
+Open via **Edit > Vector Selector** or a toolpath **Selector...** button. Filters select open/closed vectors, circles (diameter+tolerance), and visible layers; live count and selection update. **All visible layers** removes layer filter. From toolpath form, **Associate with toolpath** persists Automatic selection; **Set toolpath Cut Depth from imported vectors** is available only there. Automatic filters are preserved in templates and rerun on recalc; manual selection cancels automatic mode. Missing-layer template behavior applies.
+
+#### Edit, Duplicate, Delete, Recalculate
+Edit URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/edit-toolpath — select then **Edit** or double-click; vector selection is remembered, change settings and **Calculate**.
+Duplicate URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/duplicate-toolpath — creates copy and appends index (e.g. `(1)`); externally generated 3D paths duplicate their grayscale thumbnail.
+Delete URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/delete-toolpath — Delete button or right-click **Delete This**, **Delete All Invisible**, **Delete All Visible**, **Delete All**; Undo/Ctrl+Z can restore.
+Recalculate URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/recalculate-all-toolpaths — forces all paths to recompute after artwork or material changes.
+
+#### Preview Toolpaths
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Preview%20Toolpaths
+Choose material texture or solid color; custom textures via library or Application Data Folder. Machined-area color: material, global fill, or individual **Toolpath Color**. **Lithophane** shades thin regions brighter; slider adjusts. **Animate preview**, **Draw tool**, per-toolpath preview controls (**Run**, **Single Step**, **Run to Retract**, pause/stop), **Preview All Sides**, **Preview All Toolpaths**, and save 3D-window image (BMP/PNG/JPG/GIF). Use simulation to identify islands, incorrect offsets, missed areas and sequencing, not as a substitute for machine/post validation.
+
+#### Save Toolpaths
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Save%20Toolpaths
+Select required paths; choose correct machine **Postprocessor**; **Save Toolpath(s)** and name/location. Manual tool changes commonly use one output per cutter; same geometry/number may share one file if selected. ATC can output visible paths to one file only if postprocessor supports ATC and each cutter has correct unique tool number. Reorder with Toolpath List arrows; visibility controls membership. Error checks flag non-ATC post or duplicate tool number. Verify extension, units, tool calls, Z-zero and file before machine.
+
+#### Create Job Sheet
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-job-sheet
+**Toolpaths > Create Job Sheet** saves self-contained HTML. Creates sheets for sheets with paths; two-sided requires each side (adds `_Top`/`_Bottom`). Hold Ctrl while selecting to auto-open. Includes job layout, material setup/home/clearance/flip direction, path/tool/time summary, feed/plunge/spindle values.
+
+### Laser Module and postprocessor
+
+#### Laser Module
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/laser-module
+V10 help labels module paid add-on and notes limited beta status/testing compatibility at publication (OptLaser/J-Tech retrofits on Shapeoko/X-Carve with GRBL); it adds laser Cut/Fill, Picture and simulation. Simulation marks surface rather than removing material. Calibrate **Maximum Burn Rate** by sample cut; greater rate darkens simulated result. Hardware/controller compatibility is not established for Dwi's router.
+
+#### Post Processor Editing
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/post-processor-editing
+Postprocessor translates XYZ tool moves into controller-specific format. Guide covers text-config sections: comments, global file statements (`POST_NAME`, `FILE_EXTENSION`, `UNITS`, direct output, rapid plunge, rotary wrap, spindle range, substitution, inverse-time), tape splitting, line endings, block numbering, output variables for feed/spindle/tool/coordinates/arcs/home/tool/material/time/dwell, variable formatting (always/changed, prefix, precision, multiplier), and format flags. Do not edit the production post based on a generic example; get controller requirements from machine supplier, keep a copy and validate output in approved simulator/controller.
+
+### Preinstalled gadgets
+
+#### Create Rounding Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-rounding-toolpath
+For rotary jobs; choose round/square blank dimensions and **Radial**, **Raster**, or square-only **Optimized Raster**. Set allowance, use database tool data (not editable in gadget), name. Choose machine Z-origin deliberately; manual recommends **Center of Cylinder** for wrapped output to avoid blank diameter/centering variation.
+
+#### Drag Knife Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/drag-knife-toolpath
+Selected vectors feed a centerline path with swivel moves. **Blade Offset** from manufacturer; **Tolerance angle** suppresses swivel for smaller direction changes; **Cut Depth**, **Swivel Depth** (less than cut depth), **Passes**, **Use Vector Start Points** (blade assumed initially +X), **Feed/Plunge Rates**. Warning: spindle must be off when machining.
+
+#### Keyhole Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/keyhole-toolpath
+Select circular entry vectors before gadget. Set slot direction/depth/length. Optional **Create Preview Vectors for outline on surface** uses entry-hole diameter, slot diameter and target layer. Choose database tool for feed/plunge and name; use an end-mill record to supply rates because keyhole cutter isn't natively supported.
+
+#### Job Setup Sheet Editor
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/job-setup-sheet-editor
+Gadget customizes generated sheet. **Browse...** logo (JPG/PNG/GIF; landscape recommended, scaled about 165x52 px); edit **Title**; choose header/footer color by picker or hex. Toggle five sections (Job Layout, Job Notes, Material Setup, Toolpaths Summary, Individual Toolpath Summaries). **Restore to default sheet** backs up previous custom/default layout on first run for later restoration.
+
+### V12.5 manual cross-checks and tutorial-related version notes (Wave 2)
+
+These current-version pages were fetched to support the V12.5 category lessons. They complement—not replace—the V10 manual option reference above. **Aspire 10.514 is V10.5**, so V12-only functions below must not be represented as available in that installation.
+
+| V12.5 page | Verified points relevant to this scope |
+|---|---|
+| [2D Profile Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiProfileMachineForm) | Same core outside/inside/on, passes, last pass, tabs, ramps, leads and vector order. V12 page clarifies 2D tab thickness is measured from bottom of cut depth and adds sharp internal/external corner options. |
+| [Pocketing Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiPocketMachineForm) | Multi-tool sequence; profile-pass placement; offset/raster, pass depth, allowance and ramping. Pocket allowance positive leaves a wall, negative enlarges pocket. |
+| [Drilling Toolpaths](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Drilling%20Toolpath) | Pecking, retract above start vs previous pass, dwell requires postprocessor support, selection order and optional projection. |
+| [V-Carve Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/VCarve%20Toolpath%20Creator) | Flat depth, clearance tools, corner sharpen, start points, order and projection. |
+| [Photo V-Carve Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/PhotoVCarveStrategy) | Image crop/edit, max depth, stepover retract, raster/hatch/selected vectors, line spacing/angle and 3D projection. |
+| [Fluting Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Fluting%20Toolpath) | Vector start points control ramp direction; whole-length/start/start-and-end ramps; linear/smooth types. |
+| [Moulding Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiExtrudedToolpathForm) | Rail/profile selection, cross-section orientation, clearance tool, machine/skip flats, allowance, boundary offset and separate automatic rail/profile selectors. |
+| [Inlay Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Create%20Inlay%20Toolpath) | Conventional auto-radius-compensated straight/stepped insert and pocket/hole inlay; use the same finish tool, allow for fit/finish and test. |
+| [VCarve Inlay Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/VCarve%20Inlay%20Toolpath) | Separate V12 toolpath generates plug and pocket, mirrors geometry and can place the plug on another sheet. Pocket depth, glue gap and surface clearance are separate; plug/pocket paths are no longer linked after first calculation. Must use the same V-bit. |
+| [Material Setup - Flat](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/material-setup-flat) | Adds **Active Sheet** to V10 flat setup; thickness, Z-zero, model position, rapid-Z gaps, and home/start remain fundamental setup checks. |
+| [Preview Toolpaths](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Preview%20Toolpaths) | Adds active-sheet label and surface color to material/global/toolpath colors; animation, visible/all path preview and image export remain simulation controls. |
+| [Tool Database](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Tool%20Database) | Adds drill type, linked URLs in tool notes and remote tool database URL workflow; keeps geometry and machine/material cutting data separate. Remote/online data workflow is not in 10.514 per the version map. |
+| [Machine Configuration Management](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/tool-database-machine-management) | Machine records associate postprocessors; can install offline packages/search online; acceleration fields are used only for time estimates, not G-code output. Online config controls are later-version features than Dwi's 10.514. |
+| [Estimating Machining Times](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Toolpaths%20Summary) | Time estimates use Rapid Rate, Scale Factor and Machine Acceleration; axis/rotary acceleration should come from supplier and affects estimates only. Parent already processed/watched the V12.5 estimate tutorial. |
+| [Save Toolpaths](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Save%20Toolpaths) | Machine selection filters associated postprocessors; selected/visible-one-file/visible-multiple-files and grouping are available; ATC requires a compatible post and distinct valid tool numbers. |
+| [Laser Picture](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Laser%20Picture) | Paid Laser Module; bitmap raster/hatch/selected vector, power/speed/pass settings, dither, line spacing/angle, overscan (machine-specific tests), and optional projection. |
+| [Laser Cut And Fill](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Laser%20Cut%20-%20Fill) | Paid Laser Module; cut depth/pass depth, repeats, overscan, inside/outside/on/hatch strategies, fill-together/regionally and outline controls. Overscan needs calibration at a given speed. |
+| [Laser Module](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/laser-module) | Paid add-on creates Laser Cut/Fill, Laser Picture and simulation. Simulation marks surface rather than removes material. The manual does not establish compatibility with Dwi's router/controller. |
+
+#### V12.5 manual pages not located
+
+The following attempted V12.5 form URLs returned 404 and are **not** cited as fetched manuals: Thread Milling Toolpath, Chamfer Toolpath, Sketch Carving Toolpath, Keep-Out Zones and Toolpath Tiling Manager. Their V12.5 video-reference notes therefore rely on Sanity long descriptions/bookmarks and, where relevant, existing V10/V10.5 official material; the step files state this gap and avoid unspecified controls/values. The Laser Sketch Engraving form page was not located either; its steps are deliberately limited to metadata.
+
+## Tutorials in this area (57)
+
+- V12.5 · watched · 5:24 · **How to create a Form Tool in the Tool Database** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-create-a-form-tool-in-the-tool-database.md` · 10.5: unknown
+- V12.5 · description · 27:40 · **How to create a Hybrid CNC and Laser Project with Vectric's Laser Module** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-create-a-hybrid-cnc-and-laser-project-with-vectric-s-laser-module.md` · 10.5: same
+- V12.5 · watched · 5:11 · **How to Edit, Duplicate, Delete and Recalculate Toolpaths** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-edit-duplicate-delete-and-recalculate-toolpaths.md` · 10.5: same
+- V12.5 · watched · 10:15 · **How to Estimate Toolpath Times** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-estimate-toolpath-times.md` · 10.5: differs
+- V12.5 · description · 06:43 · **How to manage keep-out zones** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-manage-keep-out-zones.md` · 10.5: not in 10.5
+- V12.5 · description · 18:02 · **How to Preview Toolpaths** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-preview-toolpaths.md` · 10.5: same
+- V12.5 · description · 09:06 · **How to Project a Laser Toolpath onto a 3D Model in Vectric's Laser Module** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-project-a-laser-toolpath-onto-a-3d-model-in-vectric-s-laser-module.md` · 10.5: same
+- V12.5 · description · 14:14 · **How to save toolpaths** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-save-toolpaths.md` · 10.5: differs
+- V12.5 · description · 15:16 · **How to set-up your machine configuration** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__set-up-your-machine-configuration.md` · 10.5: differs
+- V12.5 · description · 09:49 · **How to set-up your material** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-set-up-your-material.md` · 10.5: same
+- V12.5 · description · 15:06 · **How to Tile your Toolpaths (2D)** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-tile-your-toolpaths-2d.md` · 10.5: same
+- V12.5 · description · 10:34 · **How to Tile your Toolpaths (3D)** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-tile-your-toolpaths-3d.md` · 10.5: same
+- V12.5 · description · 14:43 · **How to use the auto inlay toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-auto-inlay-toolpath.md` · 10.5: same
+- V12.5 · description · 21:44 · **How to use the chamfer toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-chamfer-toolpath.md` · 10.5: same
+- V12.5 · description · 07:09 · **How to use the drilling toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-drilling-toolpath.md` · 10.5: same
+- V12.5 · description · 18:09 · **How to use the fluting toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-fluting-toolpath.md` · 10.5: same
+- V12.5 · description · 16:06 · **How to use the Laser Cut and Fill Toolpath in Vectric's Laser Module** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-laser-cut-and-fill-toolpath-in-vectric-s-laser-module.md` · 10.5: differs
+- V12.5 · description · 10:36 · **How to use the Laser Picture Toolpath in Vectric's Laser Module** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-laser-picture-toolpath-in-vectric-s-laser-module.md` · 10.5: differs
+- V12.5 · description · 11:49 · **How to use the laser sketch engraving toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-laser-sketch-engraving-toolpath.md` · 10.5: not in 10.5
+- V12.5 · description · 07:26 · **How to use the laser sketch engraving toolpath in Cut2D** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-laser-sketch-engraving-toolpath-in-cut2d.md` · 10.5: not in 10.5
+- V12.5 · description · 19:02 · **How to use the moulding toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-moulding-toolpath.md` · 10.5: differs
+- V12.5 · description · 20:15 · **How to use the PhotoVCarve toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-photovcarve-toolpath.md` · 10.5: same
+- V12.5 · description · 17:38 · **How to use the pocket toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-pocket-toolpath.md` · 10.5: same
+- V12.5 · watched · 2:11 · **How to use the prism toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-prism-toolpath.md` · 10.5: same
+- V12.5 · description · 18:14 · **How to use the profile toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-profile-toolpath.md` · 10.5: same
+- V12.5 · description · 15:00 · **How to use the quick engraving toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__quick-engraving-toolpath.md` · 10.5: same
+- V12.5 · description · 21:07 · **How to use the sketch carving toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-sketch-carving-toolpath.md` · 10.5: not in 10.5
+- V12.5 · description · 14:27 · **How to use the texture toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-texture-toolpath.md` · 10.5: same
+- V12.5 · description · 20:56 · **How to use the threadmilling toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__threadmilling-toolpath.md` · 10.5: same
+- V12.5 · description · 16:18 · **How to use the tool database** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-tool-database.md` · 10.5: same
+- V12.5 · description · 14:48 · **How to use the VCarve inlay toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-vcarve-inlay-toolpath.md` · 10.5: not in 10.5
+- V12.5 · description · 26:37 · **How to use the VCarve toolpath** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-the-vcarve-toolpath.md` · 10.5: same
+- V12.5 · description · 08:19 · **How to use your Online Tool Database** → `steps/V12.5/03_toolpaths_2d_25d/V12.5__how-to-use-your-online-tool-database.md` · 10.5: not in 10.5
+- V10.5 · description · **Vectric V10.5 Tutorials | Chamfer Toolpath Guide 2.5D Toolpaths** → `steps/V10.5/03_toolpaths_2d_25d/V10.5__chamfer-toolpath-guide.md` · 10.5: same
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Pocket Toolpath Guide 2D Toolpaths** → `steps/V10.5/03_toolpaths_2d_25d/V10.5__pocket-toolpath-guide-2d-toolpaths.md` · 10.5: differs
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Thread Milling Toolpath Guide 2D Toolpaths** → `steps/V10.5/03_toolpaths_2d_25d/V10.5__thread-milling-toolpath-guide.md` · 10.5: same
+- V10.5 · description · **Vectric V10.5 Tutorials | Toolpath Groups Guide** → `steps/V10.5/03_toolpaths_2d_25d/V10.5__toolpath-groups-guide.md` · 10.5: same
+- V10.5 · transcript · **Vectric V10.5 Tutorials | Toolpath Saving Guide 2D Toolpaths** → `steps/V10.5/03_toolpaths_2d_25d/V10.5__toolpath-saving-guide-2d-toolpaths.md` · 10.5: same
+- V10 · transcript · **Five Star Coffee Sign** → `steps/V10/03_toolpaths_2d_25d/V10__five-star-coffee-sign-2-5d.md` · 10.5: likely same
+- V10 · transcript · **Fluting Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__fluting-toolpath-guide.md` · 10.5: likely same
+- V10 · transcript · **Gothic Quatrefoil** → `steps/V10/03_toolpaths_2d_25d/V10__gothic-quatrefoil-2-5d.md` · 10.5: likely same
+- V10 · description · **Moulding Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__moulding-toolpath-guide.md` · 10.5: likely same
+- V10 · transcript · **PhotoVCarve Strategy** → `steps/V10/03_toolpaths_2d_25d/V10__photovcarve-strategies.md` · 10.5: likely same
+- V10 · description · **Rocket Nameplate** → `steps/V10/03_toolpaths_2d_25d/V10__rocket-nameplate-2-5d.md` · 10.5: likely same
+- V10 · transcript · **VCarve Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__vcarve-toolpath-guide.md` · 10.5: likely same
+- V10 · description · **Vector Textures** → `steps/V10/03_toolpaths_2d_25d/V10__vector-textures-2-5d-toolpaths.md` · 10.5: likely same
+- V10 · description · **3 Legged Table** → `steps/V10/03_toolpaths_2d_25d/V10__3-legged-table___0yS5-HDiUo.md` · 10.5: likely same
+- V10 · description · **Array Copy & Merging Toolpaths Guide** → `steps/V10/03_toolpaths_2d_25d/V10__array-copy-merging.md` · 10.5: likely same
+- V10 · transcript · **Auto Inlay Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__auto-inlay-toolpath-guide.md` · 10.5: same
+- V10 · description · **Childs Name Plaque** → `steps/V10/03_toolpaths_2d_25d/V10__childs-name-plaque-2d.md` · 10.5: likely same
+- V10 · transcript · **Pocket Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__pocket-toolpath-guide.md` · 10.5: differs
+- V10 · transcript · **Profile Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__profile-toolpath-guide.md` · 10.5: likely same
+- V10 · description · **Quick Engraving Toolpath Guide** → `steps/V10/03_toolpaths_2d_25d/V10__quick-engraving-toolpath-guide.md` · 10.5: same
+- V10 · transcript · **Raised Panel Door** → `steps/V10/03_toolpaths_2d_25d/V10__raised-panel-door.md` · 10.5: likely same
+- V10 · transcript · **Toolpath Tiling** → `steps/V10/03_toolpaths_2d_25d/V10__toolpath-tiling.md` · 10.5: likely same
+- V10 · transcript · **Vectophone** → `steps/V10/03_toolpaths_2d_25d/V10__vectophone.md` · 10.5: same
+- V10 · transcript · **Vector Textures** → `steps/V10/03_toolpaths_2d_25d/V10__vector-textures-2d-toolpaths.md` · 10.5: likely same

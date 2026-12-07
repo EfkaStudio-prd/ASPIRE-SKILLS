@@ -1,0 +1,164 @@
+# Aspire gadgets, post-processors and GitHub (build 2026-11-30)
+
+## Research reference
+
+### V10 gadget library
+
+Vectric's [V10 Gadgets Library](https://gadgets.vectric.com/V10/library) was fetched. The page was text-extracted with some link labels omitted, so a few entries below use the listing page as their page URL rather than an unverified detail link. **Compatibility** is only what the V10 library/page evidence supports; it does not imply every gadget runs in Aspire 10.514 without testing.
+
+| Name as shown / listing description | What it does | V10 compatibility evidence | Page URL |
+|---|---|---|---|
+| Modeling tools (category heading; child labels not exposed by the fetched listing text) | Modeling add-ons listed for Aspire; individual names/descriptions were not recoverable from the listing extraction. | Library section states these are for Aspire; individual compatibility unverified. | https://gadgets.vectric.com/V10/library |
+| Job / File Management (category) | Load/save and file-management gadgets; the library page says the category is for loading or saving files. | Listed in V10 library. | https://gadgets.vectric.com/V10/library |
+| Circle Resize | Resizes selected circles that match a specified diameter. | Listed in V10 library. | https://gadgets.vectric.com/V10/library |
+| Fluted-panel vector gadget (name omitted in extraction) | Creates vectors for a fluted panel. | Listed in V10 library; exact gadget name/app compatibility not exposed. | https://gadgets.vectric.com/V10/library |
+| Gear Maker | Creates/edit gear vectors from tooth count, diametral pitch, pressure angle and bore; also exposes anchor point and line resolution. | Detail page is specifically the V10 library. | https://gadgets.vectric.com/v10/gear_maker |
+| Spiral Creator | Creates editable spiral vectors, with spiral type, width and rotations. | Detail page is specifically the V10 library. | https://gadgets.vectric.com/v10/spiral |
+| Square Around | Creates a rectangular vector around selected vectors. | Listed in V10 library. | https://gadgets.vectric.com/V10/library |
+| Valance | Creates valance vectors (cabinet-work oriented). | Listed in V10 library. | https://gadgets.vectric.com/V10/library |
+| Radius All Corners | Applies a radius to selected internal/external corners. | Listed in V10 library. | https://gadgets.vectric.com/V10/library |
+| Regular Grid Importer | Converts a point cloud into a 3D component. | Listed in V10 library; exact Aspire compatibility not explicit in extracted item text. | https://gadgets.vectric.com/V10/library |
+| ShopBot digitizing-probe toolpath importer (name omitted in extraction) | Imports toolpaths made by a ShopBot digitizing probe. | Listed in V10 library; likely machine-specific, verify before use. | https://gadgets.vectric.com/V10/library |
+| Dovetailed Box (toolpath gadget; exact heading omitted in extraction) | Creates the vectors/toolpaths for a dovetailed box. | Listed in V10 library. | https://gadgets.vectric.com/V10/library |
+| Chamfer | Generates a chamfered/beveled edge toolpath from open or closed vectors using an end mill or ball nose, with start depth, cut depth, angle, tool and toolpath name options. | Detail page is specifically the V10 library. | https://gadgets.vectric.com/v10/chamfer/ |
+| Dado Toolpath Creator | Creates dado toolpaths from preselected rectangular vectors. | Listed in V10 library. | https://gadgets.vectric.com/V10/library |
+| Dogbone | Detects internal corners and creates profile vectors/toolpath geometry for dogbone reliefs; user reviews/removes markers before creating output. | Detail page is specifically the V10 library. | https://gadgets.vectric.com/v10/dogbone/ |
+| Dovetail | Creates top-down dovetail joints with a regular end mill rather than a special cutter. | Listed in V10 library. | https://gadgets.vectric.com/V10/library |
+| Half Toner | Generates halftone effects from a photo. | Listed in V10 library. | https://gadgets.vectric.com/V10/library |
+| Texture Toolbox | Adds texture-related toolpath options. | Listed in V10 library. | https://gadgets.vectric.com/V10/library |
+| Turned Profile | Converts a 2D cross-section vector into a 3D turned/wrapped toolpath; the detail page says it can also help Aspire model/toolpath rotary parts. | Detail page is specifically the V10 library; note some content describes VCarve functionality. | https://gadgets.vectric.com/v10/turned_profile/ |
+| Job Backup Suite | Creates timestamped backups, chooses a backup folder, and offers Save Copy As variants. | Detail page is specifically the V10 library; compatible with Aspire/VCarve according to page. | https://gadgets.vectric.com/v10/job_backup/ |
+
+The listing extraction does not expose the entire V10 gadget catalog/member links. Do not treat the table as a verified exhaustive inventory; the official library page is the index and is the reliable starting point.
+
+### Vectric gadget development
+
+Official entry point: [Vectric Gadgets Developer Info](https://gadgets.vectric.com/developerinfo). Vectric says gadgets are Lua add-ins running inside a Vectric product and can access host objects to create/manipulate geometry and toolpaths; the website offers the Vectric Gadget SDK/interface documentation. The actual SDK/download link was not exposed in the fetched text, so no separate SDK URL is asserted.
+
+A minimal gadget pattern, illustrating the host entry point (from the public [Vectric-Aspire-3D example repository](https://github.com/Vectric-Aspire-3D/Vectric-Aspire), not a guarantee of the full official SDK contract):
+
+```lua
+function main(script_path)
+  local job = VectricJob()
+  if not job.Exists then return false end
+  MessageBox(job.InMM and "millimetres" or "inches")
+  return true
+end
+```
+
+The V10-specific public gadget repository [pricklyguy/vcarve-gadgets](https://github.com/pricklyguy/vcarve-gadgets) describes a common layout: one gadget subfolder with the entry `.lua` file and an optional sibling `.htm` dialog, plus optional helper modules/assets. It says to place the entire gadget folder in the Vectric Gadgets folder (use File → Open Application Data Folder to locate it) and restart. Its README is for VCarve Pro V10.516, not proof of Aspire 10.514 compatibility. Do not run unreviewed gadgets: scripts can modify geometry and create/calculate toolpaths.
+
+### GitHub projects that may help Aspire efficiency
+
+These are research leads, not Vectric endorsements. Repository pages were fetched; “last activity” is stated only when visible. **No repository was installed or executed.**
+
+| Repository | What it does | License / last activity visible | Relevance to Aspire 10.514 | Risk / caveat |
+|---|---|---|---|---|
+| [PaulRowntree/Vectric-Gadgets](https://github.com/PaulRowntree/Vectric-Gadgets) | Collection of standalone Vectric gadgets to extend VCarve/Aspire. | README permits free use/modification and requests attribution; no OSI license or last-push date visible. | Potential Lua gadget examples; version compatibility must be tested. | Review scripts before placing in the Gadgets folder; unsupported license terms should be checked before redistribution. |
+| [PaulRowntree/Vectric-Gadget-FlutePlus](https://github.com/PaulRowntree/Vectric-Gadget-FlutePlus) | Applies 3D vectors along 2D rails for complex forms; PDF manual included. | License and last activity not visible in fetched page; created 2018-12-21. | Vectric VCarve/Aspire stated; Aspire 10.514 not explicitly confirmed. | Old repo; test on a copy; verify API compatibility. |
+| [ShopBotTools/Equation-Plotter](https://github.com/ShopBotTools/Equation-Plotter) | Lua gadget that plots equations into vectors. | MIT License; created 2023-03-20; last push not visible. | Relevant for parameterized decorative vectors; VCarve/Aspire named. | A gadget can change the job; inspect source and test on a disposable CRV file. |
+| [pricklyguy/vcarve-gadgets](https://github.com/pricklyguy/vcarve-gadgets) | V10.516 Lua gadgets: rotate objects, replace circles from templates, count duplicates, nudge objects to guides, marker offsets and gadget undo. | No license displayed in fetched README; created 2026-09-12. | Version close to Dwi's 10.514, but authored for VCarve Pro; compatibility with Aspire 10.514 unverified. | Read code and test copies first; its own README documents gadget-specific undo limitations. |
+| [CompewterTutor/AiSpire](https://github.com/CompewterTutor/AiSpire) | Prototype Lua gadget + Python MCP server; can execute arbitrary Lua, automate vectors/toolpaths, and expose machine functions to an LLM. | License “to be determined”; created 2025-04-10; README says active development. | Aspire/V-Carve targeting stated; 10.514 compatibility not established. | **High risk for unattended use**: arbitrary code execution, external socket/MCP bridge, and toolpath generation. Not recommended for production without security/code review and isolated test job. |
+| [zhivko95/LabelMaker](https://github.com/zhivko95/LabelMaker) | Aspire part-label plugin with Lua/HTML/Python and DYMO label output. | No license displayed; created 2020-08-17; last push not visible. | README says tested only on Aspire 9.0; possible later use is untested. | Python printing dependency, DYMO 450 only, rectangles only; do not assume V10.514 support. |
+| [OpenBuilds/OpenBuilds-Vectric-Postprocessor](https://github.com/OpenBuilds/OpenBuilds-Vectric-Postprocessor) | Vectric post for OpenBuilds machines using Grbl 1.1; includes mm/inch posts and records of changes. | No license shown in fetched root page; created 2020-06-11, 11 stars/17 forks, 1 open issue; current last commit date not exposed. | Directly a Vectric `.pp`, but only for Grbl 1.1/OpenBuilds controllers, not confirmed TPM 1325. | Do not use unless the controller is actually Grbl-compatible and the post output is verified. |
+| [kray74/artcam-ncstudio-postp](https://github.com/kray74/artcam-ncstudio-postp) | ArtCAM postprocessor for NCStudio; README says metric and arcs. | MIT License; created 2020-10-11; last push not visible. | Controller-family research lead only; it is for ArtCAM, not verified as a Vectric `.pp`. | Do not load directly into Aspire or run output without adapting/validating against the control. |
+| [verkstaden5/verkstaden5-vectric-database](https://github.com/verkstaden5/verkstaden5-vectric-database) | Vectric `.vtdb` tool database with 113 cutters and per-material chipload, RPM, feed, plunge, depth and stepover values. | No license shown; created 2026-05-07; last push not visible. | Explicit Aspire/VCarve/Cut2D database; separate “hobby” and “industrial” sets. | Vendor labels data as starting values, not machine profiles; do not copy feeds/speeds to TPM 1325 without tool/material/workholding validation. |
+| [Quincunx33/Northline](https://github.com/Quincunx33/Northline) | Local 3-axis G-code inspector with 3D preview, playback, diagnostics and time estimates. README explicitly flags work offsets, canned cycles, extra axes and other unsupported commands. | License not exposed in fetched repository text; created 2026-10-30, 2 stars; no last-push date visible. | Could inspect ordinary 3-axis output; controller dialect coverage is partial and Vectric PP-specific behavior is not established. | README warns it is not safety-certified and lacks machine/fixture/tool-holder collision model; not a substitute for controller simulation/dry-run. |
+| [jeyeager65/cnc-gcode-tools](https://github.com/jeyeager65/cnc-gcode-tools) | MIT-licensed local/browser G-code viewer with 2D/3D paths, stock simulation and warnings; FluidNC/GRBL-focused. | MIT License; created 2025-11-30; last push not visible. | Useful only if output dialect is sufficiently compatible; machine is not confirmed FluidNC/GRBL. | Do not use live-job-following or “Run on machine” features unless the controller is confirmed; viewer warnings are not safety validation. |
+| [wenzel-lab/dxf-fix](https://github.com/wenzel-lab/dxf-fix) | Python DXF cleanup: flatten curves, snap endpoints, remove duplicates, reconstruct closed polylines and emit diagnostics. | BSD-3-Clause; created 2025-04-07; last push not visible. | Possible preflight for Blender/Fusion/other imported DXF; Aspire already has vector validation/editing. | It flattens curves and can change contour geometry; verify scale, closure and tolerance in Aspire before toolpathing. |
+| [skulitom/Nestbolt](https://github.com/skulitom/Nestbolt) | MIT 2D sheet nesting for DXF/SVG with multiple sheets, stock sizes, spacing and a validator. | MIT; created 2026-10-11; 19 stars/3 forks, 1 open issue; last push not visible. | Useful external nesting lead for sign/part layouts; Aspire import/export workflow needed and no direct `.crv` integration established. | New project; validate every DXF/result independently in Aspire and do not trust optimization without checking stock, margins, tool radius and quantities. |
+| [SafetyDav3/cnc-post-processors](https://github.com/safetydav3/cnc-post-processors) | Small repository with HAAS-SR-200 Vectric `.pp`, Fusion `.cps` and `.mch` examples. | License not visible; fetched page showed repository file list but no last activity date. | Vectric file syntax reference, but HAAS-specific and unrelated to the TPM controller unless confirmed. | Do not select for Dwi's router based on file extension alone. |
+
+### Post-processors: practical notes and candidates
+
+Vectric's [V10 Post Processor Editing manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/post-processor-editing/) says the post is a plain-text configuration that translates toolpath XYZ moves into a controller’s required output dialect. A post contains global declarations (e.g., `POST_NAME`, `FILE_EXTENSION`, `UNITS`), formatted variables/coordinates, and output blocks for headers, rapid/feed moves, arcs, tool changes and footers. Two posts that both emit “G-code” may still differ in units, arc-center mode, spindle/tool-change commands, line endings, safe-Z behavior and supported axes.
+
+For Aspire 10.514, use **File → Open Application Data Folder** (the V10 manual describes this route to the application data `PostP` folder). Vectric’s third-party-post support article says V10 had **Toolpath → Install Post Processor**; custom posts may be manually kept in `My_PostP` inside the application-data area. Folder names and direct paths depend on installed version; navigate from the application rather than hard-coding a V12 path. Built-in posts are in the product/application data `PostP` directory. Do not overwrite a stock post; use a separate custom copy and distinct `POST_NAME`.
+
+| Controller family (not confirmed on Dwi's TPM 1325) | Candidate to investigate | Evidence / limits |
+|---|---|---|
+| NCStudio / Weihong | A Vectric `NC Studio` metric post (often labelled `NC Studio ATC Arcs (mm)` or similar) is a reasonable candidate to compare against the exact controller version. | Search surfaced an NCStudio ArtCAM metric/arcs repo and forum references to Vectric NCStudio posts, but did not validate a specific file against Dwi's hardware. “Weihong” is not proof of compatible G-code dialect; test exact NcStudio version and supplied sample jobs. |
+| RichAuto DSP A11 | Investigate the locally installed `Rich Auto A11 Dsp (mm) (*.plt)` post if present; do not assume its `.plt` output is G-code. | A public GitHub issue references that post name and explicitly leaves whether it emits G-code or HPGL unknown; anecdotal DSP command reports conflict. Require a known-good file from the machine supplier/operator and inspect the output format. |
+| Mach3 | `Mach2_3_ATC_Arcs_mm.pp` / inch variant are Vectric manual example names for Mach2/3-style posts; only a candidate if the controller is actually Mach3-compatible. | Vectric manual uses `Mach2_3_ATC_Arcs_inch.pp` as an example; comments/tool-name substitutions may matter because Mach3 does not accept nested parentheses. Not a TPM 1325 match unless confirmed. |
+
+**Dwi's controller is unconfirmed.** ISMATECH TPM 1325/router/spindle model does not identify the motion controller. Before selecting any post, identify its controller and version, coordinate/axis orientation, metric behavior, arc mode, tool-change method, spindle commands and accepted file type. Then output a harmless air-cut test and verify code in the controller's own supported preview/simulation; check safe Z, homing, zero position and tool change manually. Do not edit or use a post based only on a brand name, “NCStudio/Weihong” or a .pp filename.
+
+#### Sources
+
+- Vectric V10 post manual: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/post-processor-editing/
+- Vectric third-party post installation support: https://vectric.zendesk.com/hc/en-us/articles/32871620604061-3rd-Party-Post-Processors
+- V10 manual general workflow / application data folder context: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/page/user-guide/
+- NCStudio community post project (ArtCAM, not Vectric): https://github.com/kray74/artcam-ncstudio-postp
+- Vectric post-file collection: https://github.com/safetydav3/cnc-post-processors
+- RichAuto post-name and uncertainty report: https://github.com/seanperkins/kerf/issues/112
+
+## GitHub repositories verified on 30 Nov 2026
+
+These were checked through GitHub's repository API on 30 November 2026. "Last push" is the last code push, not the last star or metadata change. Nothing here was installed or run.
+
+Verdicts:
+
+| Verdict | Meaning |
+|---|---|
+| Reference | read-only example |
+| Evaluate | test on a copy of the job, or offline |
+| Skip | not relevant to Dwi |
+| Avoid | do not use |
+
+| Group | Repository | What it is | License | Stars | Last push | Fit for Dwi | Verdict |
+|---|---|---|---|---|---|---|---|
+| Post | [neilferreri/V-Carve-PPs](https://github.com/neilferreri/V-Carve-PPs) | Vectric post-processor examples | Unlicense | 30 | 2023-03-08 | Syntax examples for editing a copied post | Reference |
+| Post | [00heights/c250-pp-vectric](https://github.com/00heights/c250-pp-vectric) | Vectric post for an industrial Holz-Her Conquest 250 router | MIT | 1 | 2018-02-07 | Shows the structure of an ATC and industrial post | Reference |
+| Post | [X3msnake/Ouplan-CNC-Vectric-Aspire-Post-Processor](https://github.com/X3msnake/Ouplan-CNC-Vectric-Aspire-Post-Processor) | Aspire posts for Ouplan CNC | Apache-2.0 | 1 | 2017-05-22 | Example only | Reference |
+| Post | [SafetyDav3/cnc-post-processors](https://github.com/SafetyDav3/cnc-post-processors) | `.pp`, `.cps` and `.mch` examples (HAAS) | none shown | 3 | 2024-03-30 | Syntax only | Reference |
+| Post | [kray74/artcam-ncstudio-postp](https://github.com/kray74/artcam-ncstudio-postp) | ArtCAM post for NcStudio controllers (metric, arcs) | MIT | 0 | 2020-10-15 | Shows the NcStudio G-code dialect if the TPM uses NcStudio; not a Vectric post | Reference |
+| Post | [grblHAL/PostProcessors](https://github.com/grblHAL/PostProcessors) | Posts for grblHAL and Grbl | none shown | 20 | 2026-11-01 | Only if the controller is Grbl-based | Skip unless Grbl |
+| Post | [OpenBuilds/OpenBuilds-Vectric-Postprocessor](https://github.com/OpenBuilds/OpenBuilds-Vectric-Postprocessor) | Vectric post for OpenBuilds machines on Grbl 1.1 | none shown | 11 | 2023-07-11 | Grbl only | Skip unless Grbl |
+| Post | [Domush/Marlin-and-mvCNC-gCode-Post-Processor-for-Vectric-vCarve-Aspire](https://github.com/Domush/Marlin-and-mvCNC-gCode-Post-Processor-for-Vectric-vCarve-Aspire) | Marlin post for Vectric 9–11 | LGPL-3.0 | 9 | 2022-03-12 | Marlin only | Skip |
+| Gadget | [ShopBotTools/Equation-Plotter](https://github.com/ShopBotTools/Equation-Plotter) | Lua gadget that plots equations as vectors | MIT | 0 | 2023-03-20 | Parametric decorative vectors | Evaluate |
+| Gadget | [gremlin529/Vectric-Box-Gadget](https://github.com/gremlin529/Vectric-Box-Gadget) | Fork of Vectric's Box Creator gadget | none shown | 4 | 2026-11-30 | Boxes and finger joints; active | Evaluate |
+| Gadget | [Vince-Corbin/gadget](https://github.com/Vince-Corbin/gadget) | Dovetail gadget in Lua | none shown | 0 | 2025-12-15 | Joinery | Evaluate |
+| Gadget | [i-strannik-i/ShipoMaster-Aspire](https://github.com/i-strannik-i/ShipoMaster-Aspire) | Aspire 12.5 gadget: finger-jointed, round and oval boxes; flexible slots; locks; LED-strip calculator (Russian UI) | none shown | 0 | updated 2026-11-28 | Written for 12.5; 10.5 compatibility unknown | Evaluate |
+| Gadget | [PaulRowntree/Vectric-Gadgets](https://github.com/PaulRowntree/Vectric-Gadgets) and [Vectric-Gadget-FlutePlus](https://github.com/PaulRowntree/Vectric-Gadget-FlutePlus) | Community gadgets from 2018 | none shown | 0 | 2018-12-21 | Old gadget API | Skip |
+| Gadget | [zhivko95/LabelMaker](https://github.com/zhivko95/LabelMaker) | Part-label plugin (Aspire 9, DYMO printers) | none shown | 1 | 2020-08-17 | Tested on Aspire 9 only | Skip |
+| Gadget dev | [dennisward/VectricIntellisense](https://github.com/dennisward/VectricIntellisense) | TypeScript tooling; the name suggests editor autocomplete for the gadget Lua API (read the README) | none shown | 1 | 2026-01-25 | Writing gadgets | Evaluate |
+| Gadget dev | [DrDMo/vectric-gadget-creator](https://github.com/DrDMo/vectric-gadget-creator) | AI-agent skill that scaffolds Vectric gadgets | none shown | 1 | 2026-04-05 | Writing gadgets with an agent | Evaluate |
+| Gadget | pricklyguy/vcarve-gadgets | Listed by the research shard (V10.516 VCarve gadgets) | n/a | n/a | not found by the GitHub API on 30 Nov 2026 | Unverified | Skip |
+| Tool data | [verkstaden5/verkstaden5-vectric-database](https://github.com/verkstaden5/verkstaden5-vectric-database) | Vendor tool database (`.vtdb`) with feeds and speeds | none shown | 0 | 2026-11-17 | Shows the file format; the values are the vendor's starting values | Reference |
+| AI bridge | [CompewterTutor/AiSpire](https://github.com/CompewterTutor/AiSpire) | MCP server and Lua plugin for Aspire/VCarve; can run arbitrary Lua | none (TBD) | 7 | 2025-04-11 | Experimental; code execution inside Aspire | Avoid on production jobs |
+| AI bridge | [NicoMancinelli/AspireMCP](https://github.com/NicoMancinelli/AspireMCP) | Unofficial MCP server (offline asset tools and a Lua gadget bridge); work in progress | none shown | 0 | created 2026-10-15 | Experimental | Watch only |
+| File format | [mb-make/libvectorcarve](https://github.com/mb-make/libvectorcarve) | Third-party library for the CRV file format | none shown | 4 | 2018-08-18 | Stale | Skip |
+| File format | [designforcnc/CRV-Files-D4CNC-AtFAB](https://github.com/designforcnc/CRV-Files-D4CNC-AtFAB) | Sample CRV files from the Design for CNC book | none shown | 4 | 2016-10-17 | Practice files | Reference |
+| Prep | [wenzel-lab/dxf-fix](https://github.com/wenzel-lab/dxf-fix) | Python DXF cleanup: flatten, snap, close | BSD-3-Clause | 6 | 2025-04-07 | Preflight for messy DXF; note that it flattens curves | Evaluate |
+| Prep | [skulitom/Nestbolt](https://github.com/skulitom/Nestbolt) | 2D nesting for DXF/SVG: part-in-part, several sheets; browser, command line or MCP | MIT | 30 | 2026-11-30 | Nesting outside Aspire, before import | Evaluate |
+| Prep | [SnazzyGaz/photo-to-cnc-svg](https://github.com/SnazzyGaz/photo-to-cnc-svg) | AI-agent skill: photo to bold black-and-white art to V-carve SVG | MIT | 2 | 2026-11-06 | Logo preparation idea | Evaluate |
+| Check | [jeyeager65/cnc-gcode-tools](https://github.com/jeyeager65/cnc-gcode-tools) | Browser G-code viewer with stock simulation (FluidNC/GRBL focus) | MIT | 11 | 2026-11-11 | Viewing only; the controller dialect may differ | Evaluate |
+| Check | [Quincunx33/Northline](https://github.com/Quincunx33/Northline) | Local 3-axis G-code inspector | none shown | 2 | 2026-10-31 | Viewing only; not a safety check | Evaluate |
+| Learn | [mhatalski/awesome-cnc](https://github.com/mhatalski/awesome-cnc) | Curated list of CNC resources | CC0-1.0 | 74 | 2023-10-18 | Learning | Reference |
+| Learn | [built1n/rastercarve](https://github.com/built1n/rastercarve) | Raster image engraving to G-code | GPL-2.0 | 80 | 2024-02-27 | Makes its own G-code outside Aspire's posts | Skip |
+| Avoid | Repos offering Vectric "free/offline installers" or "direct downloads" (for example Summitratassel/Aspire-Install-Notes, ForestCuckooJournal/Cut2D-2026, DoctorEnergize/vectric-vcarve-offline-installer) | Unofficial installers | n/a | n/a | n/a | Licence and malware risk. Get updates only from Vectric's customer portal | Avoid |
+
+## Vectric gadget library (22 entries)
+
+- **Regular Grid Importer**: This gadget is used to convert a point cloud into a 3D component
+- **Shopbot Probe Importer**: This gadget can import toolpaths that the ShopBot Digitizing Probe creates when you scan an item.
+- **Valance**: This gadget will create vectors for a Valance, useful for cabinet makers.
+- **Tangents**: This gadget will create vectors for the tangents between two circles.
+- **Texture Toolbox**: The Texture Toolbox adds even more toolpath options to help you create some truly unique textures
+- **Gadget SDK**: Provide Gadget SDK samples and documentation
+- **Circle Resize**: This gadget will resize all circles in the selection which match the specified diameter.
+- **Dovetail**: This gadget can be used to create toolpaths for creating dovetail joints without specialist tools.
+- **Gear Maker**: This gadget will create vectors for gears. You can specify teeth, diametral pitch, angle and bore.
+- **Box Creator**: This gadget will create the vectors and toolpaths for a dovetailed box.
+- **Chamfer**: This gadget can be used to create the chamfered or bevelled edge effect without the need for special tools
+- **Fluter Gadget**: This gadget will create vectors for a Fluted panel.
+- **Square Around**: This gadget will create a rectangular vector around the currently selected vectors within a job
+- **Turned Profile**: The Turned Profile Gadget creates a 3D turned profile toolpath from a simple 2D cross section vector.
+- **Half Toner**: This gadget can be used to create some stunning halftone effects from your home photo collection.
+- **Dogbone**: This gadget will detect and create potential places for Dogbone fillets, Useful for concealed joints
+- **Apply Template To All Sheets Gadget**: This gadget will apply a user selected toolpath template to all the sheets in the current job.
+- **Replace Below**: This gadget is used to replace below a specified depth of a component.
+- **Job Backup Gadget Suite**: This gadget provides different methods of backing up your work
+- **Dado Toolpath Creator**: This gadget creates dado (housing joint) toolpaths from pre-selected rectangular vectors
+- **Spiral Creator**: This gadget will create a spiral vector for gears. You can specify from a number of different spiral types.
+- **Radius All Corners**: This Gadget will allow you to apply a radius to internal and external corners on your selected vectors.

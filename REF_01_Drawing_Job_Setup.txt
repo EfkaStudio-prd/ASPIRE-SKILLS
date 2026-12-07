@@ -1,0 +1,499 @@
+# Aspire reference: Drawing and Job Setup (build 2026-11-30)
+
+Companion file of the Aspire skill. Contents: playbook, full tool reference (V10.0 manual, cross-checked with V12.5), and every tutorial in this area with its step-file path inside Aspire_Tutorial_Steps.zip.
+
+## Playbook
+
+Scope is vector drawing and object transforms. V10.5 drawing introduction and selected V10 manual pages were read; other procedures are marked as follow-up where evidence is missing. Never transfer tutorial feeds, speeds, cutter sizes or depths directly to the TPM 1325.
+
+### 1. Set up a metric single-sided sign blank
+1. Start **File > New**, choose a **Single Sided** job and enter measured stock width (X), height (Y), thickness (Z) in mm; select mm. The single-sided manual defines Z-zero as material surface or machine bed and XY datum as corner/center corresponding to machine X0/Y0.
+2. Choose the machine-verified datum and Z-zero convention. Do not copy the Open Sign video’s center-to-lower-left datum switch without checking the ISMATECH/controller work origin.
+3. The Open Sign V10 example is 15 × 10 × 0.5 in (381 × 254 × 12.7 mm converted); it is a historical example, not a job recommendation.
+4. Confirm stock/job sizes and orientation before drawing/import. **Sources:** [Open Sign step](steps/V10__open-sign.md), [Single Sided Job Setup](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Single).
+
+### 2. Prepare imported DXF/EPS/AI/PDF outlines
+1. Use **File > Import Vectors**. V10 manual confirms 2D DXF, EPS, AI and PDF and says source size/scale is retained. SVG support is not verified in the pages read; do not assume it.
+2. If the vectors are offscreen, use **Zoom Active View to Drawing Limits** (shown in Open Sign transcript). Inspect scale and position against known dimensions.
+3. Use **Set Size** with an explicit anchor and **Link XY** to preserve proportions. Check loops/open vectors and unsupported geometry before toolpathing; the import troubleshooting tutorial is cataloged but not transcript-processed.
+4. Confirm fit to measured stock; do not scale to material by eye when a critical fit is required. **Sources:** [Import Vectors manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/import-vectors), [Set Size manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Set%20Size).
+
+### 3. Lay out nameplate/sign text
+1. Set job units to mm first; **Create Text** uses the units of the job. Click in the 2D view to set anchor, enter text, then tune font/style.
+2. If a defined boundary is selected, **Auto Layout Text** sizes text into the vector bounds; choose left/center/right alignment and a margin preset. For curved text select a single line plus a curve and use **Text On A Curve**; check direction/start node and offset.
+3. Use **Set Size** and **Alignment Tools** for measured dimensions/positioning, verify against the stock, and retain an editable text copy before **Convert Text to Curves** (conversion loses text editability).
+4. Convert only when vector editing is needed; the manual says text can often be machined without conversion. **Sources:** [Create Text](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Text), [Auto Layout Text](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Auto%20Layout%20Text), [Text On A Curve](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Text%20On%20A%20Curve), [Convert text to Curves](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Convert%20Text%20To%20Curves).
+
+### 4. Trace a client logo bitmap
+1. **Import Bitmap** supports BMP/JPG/TIF/GIF/PNG per V10 manual. Select the image and open **Fit Vectors to Bitmap**.
+2. Trace only the needed rectangle where possible. For black/white art adjust threshold; for color art reduce/merge colors. Tune Corner Fit and Noise Filter, use **Preview**, then **Apply** only after the outline looks suitable.
+3. Inspect traced vectors for specks, duplicate boundaries and poor nodes before relying on them for fabrication. V10 RSS describes rotate/crop/trace/node editing for the Image to Vector Logo tutorial, but its transcript was not processed in this run.
+4. Follow-on exact node-cleanup steps are not included until the manual pages/tutorial are processed. **Sources:** [Import Bitmap manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/import-bitmap), [Trace Bitmap manual](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Trace%20Bitmap).
+
+### 5. Size and align multiple components precisely
+1. Select the object(s); in **Set Size**, choose the anchor point, enter the target dimension in mm and keep **Link XY** on unless distortion is intentional.
+2. For alignment to material, use **Center in Material** (F9), X-only or Y-only as appropriate. For selection alignment, select the movable objects first and Shift-select the reference last.
+3. Use **F4 Snap Options** for job center/corners, grid, guide, geometry and smart snapping; adjust radius if dense vectors cause unwanted snap targets.
+4. Recheck the resulting bounding dimensions and spacing in mm. **Sources:** [Set Size](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Set%20Size), [Alignment Tools](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Alignment%20Tools), [Snapping Options](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/snapping-options-dialog), [V10.5 drawing introduction](steps/V10.5__introduction-to-drawing.md).
+
+### Wave 2 V12.5 tutorial crosswalk
+
+V12.5 Sanity descriptions/bookmarks and matching manuals have now been used for 31 steps in `steps/V125__*.md`. Practical links: [simple sign](steps/V125__how-to-create-a-simple-sign.md), [3D sign](steps/V125__how-to-model-a-3d-sign.md), [bitmap-traced sign with clearance](steps/V125__how-to-add-a-clearance-tool-to-your-v-carving.md), [DXF import/profile](steps/V125__import-vectors-and-create-profile-toolpaths.md), [V-carved sign](steps/V125__how-to-create-a-v-carved-sign.md), and [relief model](steps/V125__how-to-create-a-relief-model.md).
+
+**Version checks for 10.514:** direct 3D-view vector transforms and V12 Create Smooth Shape/Sketch Carving are not available in the 10.5 baseline; use 2D transform forms and the supported 10.5 modeling/toolpath strategies. Sheet creation in the DXF lesson relies on post-V10.5 multiple-sheet support, so isolate parts in separate 10.514 jobs instead. The freehand lesson’s manual URL returned 404; use Draw Curve/Polyline as a non-identical workaround. Laser lessons require optional hardware/module settings specific to the user’s laser; no power/speed is inferred for the TPM router.
+
+## Tool reference
+
+Source index: `source/docs_v10_toc.md` (all page URLs below). All 63 requested V10 manual pages have been fetched and summarized below. Each section contains its source URL, purpose/location, options/effects and Dwi-oriented use/gotchas.
+
+### 2D View Controls (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/2d-view-controls
+
+**Purpose / where / options:** 2D view, context controls. Pan by left-drag or middle-drag; with two-button mouse Ctrl+right-drag. Zoom with middle wheel or Shift+right-drag. Zoom Box drag top-left to bottom-right; left click zooms in, Shift-click zooms out. Zoom Extents shows material limits.
+
+**Dwi use / gotchas:** Use pan/zoom to inspect imported outlines without changing geometry. Zoom Extents frames the material, not necessarily all off-job imported geometry.
+### 3D View Controls (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/3d-view-controls
+
+**Purpose / where / options:** 3D view, context controls. Twiddle with left-drag or rotate middle wheel. Pan with Ctrl+right-drag or simultaneous right/left drag. Fit command frames the part. Isometric, Plan (down Z), Side (along X/Y) switch camera; Shift shows opposite side for plan/side. Rotary rotate-around-model controls are available only in Rotary/ Wrapped View.
+
+**Dwi use / gotchas:** Use view choices to inspect reliefs and toolpath preview. These are display controls; not geometry transforms.
+### Calculation Edit Boxes (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/calculation-edit-boxes
+
+**Purpose / where / options:** Any numeric calculation edit box. Enter arithmetic and press `=` to evaluate. Supported variables: W/X=material width; H/Y=height; T/Z=thickness; P=π; I=imperial conversion; M=metric conversion; apostrophe=feet. Examples include `w/2=`, `25.4*i=`, `2*M=`.
+
+**Dwi use / gotchas:** For repeatable expressions and unit conversions. Variables are not case-sensitive; understand whether the current job unit is mm or inches.
+### Document Variables (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/document-variables
+
+**Purpose / where / options:** Edit menu > Document Variables, or right-click a calculation edit box > Insert New Document Variable. Names start with a letter and then use letters, digits or underscores. Use variables in calculation fields inside braces `{name}`. Export/import text variables; importing overwrites same-named values. Delete only when unused by toolpath calculations and no toolpath form is open.
+
+**Dwi use / gotchas:** Useful for reusable design dimensions/toolpath expressions. Import may replace existing values; deletion is blocked while referenced/open forms exist.
+### File Types (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/file-types
+
+**Purpose / where / options:** File open/import. CRV3D opens Aspire design/model and toolpaths; CRV opens 2D design and toolpaths. DXF/DWG preserve source position/size and prompt for job setup; EPS/AI open job setup and place lower-left at X0,Y0; PDF extracts text/vector and puts multipage pages on layers; SKP imports as 2D data.
+
+**Dwi use / gotchas:** Check unit scale, source origin and material setup after importing external CAD. CRV/CRV3D are native files; separate 2D formats need job parameter review.
+### Job Setup - Double Sided (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Double
+
+**Purpose / where / options:** File > New or job size/position. Sets job type, width/height/thickness, inches/mm, Z-zero, XY datum (corner/center, optional offset), flip direction (horizontal/vertical), design scaling, modeling resolution and appearance. “Zero off same side” keeps physical Z reference consistent when stock flips. Scaling preserves drawing proportions/relative position when changing job size; off preserves dimensions. Resolution trades model quality for compute time.
+
+**Dwi use / gotchas:** For parts machined on both faces. The programmed flip direction must match the physical flip on CNC; confirm datum and Z-zero before output. Resolution applies across workspace, so avoid unnecessarily oversized job boundaries.
+### Job Setup - Rotary (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Rotary
+
+**Purpose / where / options:** File > New or job size/position. Defines rotary material length, diameter and units; Z-zero at axis or material surface (manual recommends cylinder-axis zero for accuracy); XY datum/offset; orientation along X or Y (one coordinate is axial travel and the other circumferential angle); optional Flip Design when changing orientation; design scaling, modeling resolution and appearance.
+
+**Dwi use / gotchas:** For rotary/indexer jobs, verify axis mapping and zero with the controller. If changing orientation, decide whether to flip design. Large empty jobs reduce effective modeling resolution.
+### Job Setup - Single Sided (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Single
+
+**Purpose/options:** Single-sided for designs machined from one side. Job size sets X width, Y height, Z thickness and units (in/mm). Z-zero selects material surface or machine bed. XY datum can be any corner or center and should correspond to machine X0/Y0; optional offset. Design Scaling controls whether existing drawings resize when job size changes. Modeling Resolution affects 3D model quality/calculation speed; Appearance changes stock display.
+
+**Dwi use / gotchas:** For flat sign and panel jobs. Use actual stock dimensions/units and a machine-verified datum; job datum is not a substitute for controller setup.
+### Job Setup Form (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiSheetForm
+
+**Purpose / where / options:** File > New or edit job size/position. Job Setup creates or edits Single Sided, Double Sided or Rotary jobs; detailed fields and effects are described on the corresponding Single/Double/Rotary entries.
+
+**Dwi use / gotchas:** Choose the appropriate job type before design. Use the specific type page for all options; datum/material values must match the machine.
+### License Dialog (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/license-dialog
+
+**Purpose / where / options:** Help > Enter License Code. Online method logs into V&Co, authorizes access, selects available product/module licenses, Next/Finish applies; restart may be required. Manual method enters licensed user and product or module code; Add Module handles optional modules.
+
+**Dwi use / gotchas:** Administrative/license operation, not part of routine design. Never share codes; module/product changes may require restart.
+### Migration Dialog (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiMigrationDialog
+
+**Purpose / where / options:** Help > Migrate From Older Version. Transfers selected settings/data from earlier install, including Tool Database, My_PostP post-processors, most Options settings and custom material textures.
+
+**Dwi use / gotchas:** Review copied machine-specific posts/tools after migration; only the listed My_PostP folder is copied for posts.
+### Options Dialog (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/options-dialog
+
+**Purpose / where / options:** Edit > Options. Window layout saves tab pinned state, dialog layout, 2D/3D view layout and splash display; ruler colors set two-sided indicators. 3D settings: background style/color/gradient/image path, origin/material/model shaded defaults, print background and camera animation. Toolpath settings: keep operations visible, auto-open 3D, solid preview color/2D previews, select sheet on edit, geometry repair timeout, drop-tool projection, 2D/3D/V-carve tolerance, undo-stack size, duplicate path placement, new raster, V-carve intersection check. General: graphics tablet, user-file processing, recent-list size, clipart subfolders, local docs, smooth joins, default text anchor, file-dialog directory scope (Global/Operation/Job).
+
+**Dwi use / gotchas:** Many options need restart. Leave toolpath tolerances at defaults unless machine maker advises otherwise; manual warns that changing them trades file size, time and quality. Do not alter intersection/drop-tool settings without previewing.
+### PDF Export (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiPdfExportDialog
+
+**Purpose / where / options:** File > Export > PDF. Select all vectors or selected only; choose sheets (each sheet is a page) and visible/content layers or selected layers. Optional Export Job Bounds adds job-boundary vector; Export opens filename/location dialog.
+
+**Dwi use / gotchas:** For 2D proofs/drawing handoff. Confirm correct sheets/layers and whether job bounds should be included.
+### SketchUp Files (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/sketchup-files
+
+**Purpose / where / options:** File > Import Vectors with an open job. Layout: Exploded Flat Layout or Three Views (front/top/side). Exploded options: Auto Orientate largest outer face upward; Orientate by material uses painted face, falls back to largest face; gap between parts. Three Views preserves model scale. Refit circles/arcs converts faceted polygon segments to smooth geometry. Data-to-import filters visible selected layers. Group imported parts keeps parts selectable/nestable; nested components resolve to lowest-level parts by default; `__`-prefixed assembly names keep descendants as one part. Replace outer boundary builds a single contour and removes contributing vectors.
+
+**Dwi use / gotchas:** Check geometry/material thickness after import. Auto orientation may put a face with needed machining detail downward. Refit circles/arcs helps machining; boundary replacement can be slow and deletes shared-edge features. Grouping often needs ungrouping after nesting. 32/64-bit SketchUp compatibility must match software bit version.
+### View Controls (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/view-controls
+
+**Purpose / where / options:** 2D/3D windows share workspace area; switch tabs or F2/F3. Page Up/Page Down tile views horizontally/vertically; maximize a view to return to tabbed layout. Controls otherwise similar across views.
+
+**Dwi use / gotchas:** Use simultaneous views to compare 2D vectors to 3D model/preview. View switching does not alter geometry.
+### View Toolbar (Interface)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/view-toolbar
+
+**Purpose / where / options:** Above view. Toggles geometry/smart/grid snapping; view controls; toolpath drawing; 3D drawing; tile 2D/3D windows vertically/horizontally; layers dropdown. Two-sided jobs show flip direction indicator, active-side toggle and composite-relief display (active/model only or both sides). Rotary jobs toggle wrapped/flat display.
+
+**Dwi use / gotchas:** Two-sided direction indicator is informational; physical stock must be flipped as specified. Bottom-side ruler color marks active side.
+### Edit (Menus)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/edit-menu
+
+**Purpose / where / options:** Main menu. Undo/Redo, Cut/Copy/Paste/Delete; Selection submenu (visible vectors, open/duplicate/current-layer/all/deselect/vector selector); alignment, join, curve fit, nest, job setup, notes, document variables, snap options, program options. Selection commands include only visible vectors for relevant “all” operations.
+
+**Dwi use / gotchas:** Use select-open/duplicate vectors before machining to catch common geometry problems; “visible” excludes hidden layers. Job Notes can auto-open if text begins with dot and can be posted as comments.
+### File (Menus)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/file-menu
+
+**Purpose / where / options:** Main menu. New/Open/Close; Save/Save As/Increment and Save; Print/Preview/Setup; Import (vectors, bitmap, component/3D model, external PhotoVCarve/Cut3D toolpaths); Export vectors EPS/DXF/AI/SVG/PDF; open application data folder; Exit. Increment and Save increments trailing `_` or `-number` and will not overwrite existing iteration. DXF export preserves layer info. Printing scales the view to fit one page, not actual size/multi-page.
+
+**Dwi use / gotchas:** Save As before risky edits. Print is not a full-size machining drawing. Import requires reviewing job size/origins for foreign files.
+### Gadgets (Menus)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/gadgets
+
+**Purpose / where / options:** Main menu > Gadgets. Install New Gadget opens file chooser; Gadget Shortcuts assigns Ctrl+function-key shortcuts. Installed scripts build menu at startup; preinstalled gadgets include Celtic Weave, Dragknife, Keyhole, Setup Sheet Editor and wrapping items (Wrapped Fluting/Spiral, Rounding). User Lua development via SDK/tutorials is unsupported by Vectric.
+
+**Dwi use / gotchas:** Read each gadget’s requirements; selection/job prerequisites can cause errors. Gadgets are less polished than integrated commands; only install relevant trusted packages.
+### Help (Menus)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/help-menu
+
+**Purpose / where / options:** Main menu. Help Contents, keyboard shortcuts, tutorial browser, What’s New, Release Notes, third-party licenses, license code, FAQ, forum/support/user portal, postprocessor editing guide, migration, update check and About Aspire.
+
+**Dwi use / gotchas:** Use About to verify exact installed build; update and licensing actions require external account/network.
+### Model (Menus)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/model-menu
+
+**Purpose / where / options:** Main menu. Import/export component/model, STL, grayscale bitmap, 3DClip; sculpt/smooth/reset inside/outside selected vectors/split/create vector boundary/emboss/scale Z/distort/replace below/component properties. Create-component tools: shape from vectors, two-rail sweep, extrude/weave, turn/spin, textured area, zero plane; create from visible model, bake, draft, offset, slice. Create component from toolpath preview; Shift omits preview material outside original model, Ctrl produces difference/rest-material component.
+
+**Dwi use / gotchas:** Use reset/split/destructive model operations cautiously and save versions. Toolpath Preview conversion only makes sense when preview is active; default may include waste block unless selected options are used.
+### Right Mouse Click Menu (Menus)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/right-mouse-click-menus
+
+**Purpose / where / options:** Context menu depends on click target. 2D view includes copy/move to layer/sheet/other side, selection/edit functions. Node/span edit menus convert span type, insert/delete/cut/join/close/reverse, toggle Bezier tangency/mirror modes, adjust node properties/coordinates. Bitmap Object Properties fades display. Component Tree level menu controls combine/visibility/select, clipping/mirror/wrapping effects and level creation/deletion/rename/export. Component menu controls combine, grayscale front/back, copy/duplicate/export, group/ungroup, visibility/hide, properties, delete/rename/move level. Toolpath context menu shows/hides, edits/renames/duplicates/recalculates/deletes one or more paths.
+
+**Dwi use / gotchas:** Options are context-sensitive. Copy/move other side only applies to two-sided jobs; wrapping to rotary. Verify target and selection before destructive context actions.
+### Toolpaths (Menus)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/toolpaths-menu
+
+**Purpose / where / options:** Main menu. Show/pin Toolpaths tab; Recalculate All; Toolpath Drawing submenu; Preview Simulation Quality levels Standard, High (2× slower), Very High (4×), Extremely High (8×), Maximum (25×); Templates (save selected/all visible, load); merge visible toolpaths, create job sheet, install post, Tool Database Material. Drawing submenu toggles 2D previews/solid view/auto-open 3D and rapid (red), plunge (cyan), retract (green), join (purple) moves.
+
+**Dwi use / gotchas:** Higher preview resolution is slower and only affects simulation display. Choose post processor for the machine and validate output; job sheet is one-page HTML.
+### View (Menus)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/view-menu
+
+**Purpose / where / options:** Main menu. Zoom to Drawing, Refresh 2D View, Guide Lines submenu, Draw Origin/Modeling Plane/Material Block, Multi-Sided View, Auto-Wrapping View, Color Shaded View, Shaded Background, Light follows viewer, Shadow Shading, Save Shaded Image, tile horizontal/vertical, cascade windows. Refresh fixes faceted screen rendering of curves in very large jobs; it does not affect toolpath quality. Shaded image supports BMP/JPG/PNG/GIF; transparent PNG requires shaded background off.
+
+**Dwi use / gotchas:** Display-only controls except view output. Save image background/shading options for proofs; verify you are viewing both sides or wrapped mode when needed.
+### Alignment Tools (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Alignment%20Tools
+
+**Purpose/options:** Align to material: center both axes (F9), X only, or Y only. Align to selection: select objects, Shift-select reference object last, choose inside/outside edge or center alignment. Space Selection evenly distributes horizontally/vertically; Ctrl uses selection order; Inside last vector spaces within last-selected bounds. Form via F10; common tools can appear on Drawing tab.
+
+**Dwi use / gotchas:** For precise text/part layout. Last-selected reference vector matters; confirm which object remains fixed.
+### Auto Layout Text (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Auto%20Layout%20Text
+
+**Purpose/options:** Automatically sizes text to selected vector bounds, or to material if none selected. Select boundary, open Draw Text, enter content, choose TrueType/Single Line, alignment. Margin presets: None, Normal (80% width / 10% side margins), Wide (60% / 20% side margins). Vertical stretch includes none/line spacing; horizontal stretch can expand word spaces, kerning or character size.
+
+**Dwi use / gotchas:** Useful for text fitting a plaque border; verify margin/stretch visually and preserve designed type proportions.
+### Convert text to Curves (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Convert%20Text%20To%20Curves
+
+**Purpose/options:** Converts selected text into editable line, arc and Bezier vectors; after conversion it is no longer an editable text object. Aspire can often machine/model text without conversion. Some font loops may need node-edit repair.
+
+**Dwi use / gotchas:** Convert when vector editing is required; preserve an editable text copy because conversion is irreversible as text.
+### Copy Operation (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/copy-operation
+
+**Purpose / where / options:** Edit menu or Copy command. Copies selected object(s) to clipboard without removing originals; paste reuses it. Manual says one item can be Cut or Copied at a time.
+
+**Dwi use / gotchas:** For design reuse; check active document/clipboard before pasting.
+### Create Text (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Text
+
+**Purpose/options:** Creates text in job units. Click in 2D view for an anchor, enter text and style; changes apply automatically. Vertical fonts beginning @ run downward and are left-justified. **Single Line** filters the font list to fast-engraving fonts. Text Alignment applies relative to the full text block, especially for multiline. Anchor can be typed or placed/dragged interactively. Existing text can be edited by selecting it while the form is open, or selecting text in 2D view before reopening the form.
+
+**Dwi use / gotchas:** Use for nameplates/sign lettering; set job units first. Gotcha: @ fonts are vertical; single-line fonts are a distinct engraving list.
+### Create a New File (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-a-new-file
+
+**Purpose / where / options:** File > New or Startup Task. Opens Job Setup for blank job; choose type, units, size, XY/Z origins, modeling resolution, 3D appearance.
+
+**Dwi use / gotchas:** Set metric and machine-matched stock/datum before drawing.
+### Crop Bitmap (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/crop-bitmap
+
+**Purpose / where / options:** Drawing tab bitmap tools. Select bitmap first, Shift+left-click closed vector contour(s), click Crop Bitmap. Keeps image inside selected contours and clears outside. Multiple contours allowed.
+
+**Dwi use / gotchas:** Crop follows closed vector regions only; confirm correct bitmap selected first.
+### Cut Operation (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/cut-operation
+
+**Purpose / where / options:** Edit menu/Cut. Removes selected object(s) and places on clipboard for paste in current/new file; manual notes one item can be Cut or Copied at a time.
+
+**Dwi use / gotchas:** Destructive relative to current drawing; Undo or paste can restore if clipboard remains available.
+### Dimensions (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Dimensions
+
+**Purpose / where / options:** Drawing tab > Dimensions. Choose length, horizontal/vertical, angle, or arc radius/diameter. Click required measurement points, arrow-tip position, dimension line and annotation text. Shift-select existing dimension to edit. Configure font, text height, decimal places and offset; custom text per dimension; output to named Dimensions layer (created if absent). Angle uses center then two extents; up to six decimals. Arc dimension accepts arc spans, not Bezier; Show Diameter changes radius to diameter.
+
+**Dwi use / gotchas:** Polygonized circles/arcs cannot be dimensioned as true arcs. Dimensions are annotations, not machinable geometry; use a dedicated layer.
+### Distort Object (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Distort%20Object
+
+**Purpose / where / options:** Drawing tab > Distort Object. Distorts vectors or components via editable node/span envelope. Modes: rotated bounds (one object; local rotation), bounding box (multiple vectors or multiple components, not mixed), along single curve (last selected open curve, objects of one type), between two curves (last two selected open vectors). Edit envelope with node tools; Bake Distortion permanently applies shape for direct node editing. Grouped/multiple/distorted components may need baking first. Mixed vectors+components cannot be distorted together. Different-layer selection result lands on first-selected object’s layer.
+
+**Dwi use / gotchas:** Keep a source copy before baking. Selection order and object-type restrictions matter.
+### Draw Arc (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Arc
+
+**Purpose / where / options:** Drawing tab > Create Arc. Through 3 Points: start, end, third point sets radius. Center/Start/End: center, start, third point sets end. Exact form accepts absolute start/end XY and radius or height; Create. Right-click/Esc finishes where possible and closes form.
+
+**Dwi use / gotchas:** Use exact coordinates for repeatable arcs; check endpoint direction and closure before machining.
+### Draw Circle (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Draw%20Circle
+
+**Purpose / where / options:** Drawing tab > Draw Circle. Interactive click-drag defines center then radius/diameter; Alt drag centers from midpoint. Quick keys accept typed value plus D or R while dragging. Exact form sets XY origin and radius/diameter; edit selected circle and Apply, Shift-select another to edit without closing. Space reopens last vector creation form.
+
+**Dwi use / gotchas:** Ensure whether field/value is radius or diameter. Snapping affects interactive increments.
+### Draw Curve (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Draw%20Bezier
+
+**Purpose / where / options:** Drawing tab > Draw Curve. Click to begin; additional clicks produce smooth curve through points. Right-click/Esc finishes and closes; Space finishes one while keeping tool active. Left-click near first point closes curve. Ctrl-click existing open contour endpoint to extend; Ctrl-click start reverses it before extending.
+
+**Dwi use / gotchas:** Check closed/open status and smoothness; excessive nodes can complicate editing/toolpathing.
+### Draw Ellipse (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Draw%20Ellipse
+
+**Purpose / where / options:** Drawing tab > Draw Ellipse. Drag from corner; Alt makes center-based ellipse; Ctrl constrains to circle. Quick keys during drag: two comma-separated values set width,height; one value gives circle diameter; X/Y target width/height; W/H explicit width/height. Exact form sets center XY and width/height; select ellipse, edit fields, Apply; Shift-select next. Space reopens last vector creation form.
+
+**Dwi use / gotchas:** Check width/height orientation and anchor; Ctrl forces circular shape.
+### Draw Line (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Line%20-%20Polyline
+
+**Purpose / where / options:** Drawing tab > Draw Line/Polyline. Click points for straight segments; right-click/Esc ends; Space ends current polyline but keeps tool open; Tab closes. Quick entry: one value is segment length along current pointer direction; two comma-separated numbers are absolute X,Y; `A` and `L` specify angle and length. Form supports absolute XY, incremental angle/length or dx/dy with Add/Undo/Finish. T makes tangent from/to arc; arcs are not trimmed, Bezier tangency is unsupported.
+
+**Dwi use / gotchas:** Distinguish absolute coordinates from incremental angle/length/dx/dy. Check arcs after adding tangent because no automatic trimming.
+### Draw Polygon (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Draw%20Polygon
+
+**Purpose / where / options:** Drawing tab > Draw Polygon. Drag from center to outer radius; Alt creates from midpoint. Quick key single value sets radius; D sets diameter; S+R or S+D specifies sides and outer size. Exact form sets center XY, side count and radius/diameter; select to edit and Apply.
+
+**Dwi use / gotchas:** Check number of sides/orientation and dimensions. Radius and diameter are not interchangeable.
+### Draw Rectangle (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Draw%20Rectangle
+
+**Purpose / where / options:** Drawing tab > Draw Rectangle. Drag from first corner; Alt centers, Ctrl constrains square. Quick entries while dragging: width,height; single side for square; X/Y set individual width/height; R with X/Y sets radius and dimension; W/H explicit sizes. Form exact XY origin and width/height; corner types square, external radius, internal radius; edit selected and Apply; Shift select next.
+
+**Dwi use / gotchas:** Use the correct internal/external corner radius; verify units and dimension ordering.
+### Draw Star (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Draw%20Star
+
+**Purpose / where / options:** Drawing tab > Draw Star. Drag from center to outer radius; Alt centers. Quick single value sets outer radius; D outer diameter; I+R specifies inner-radius percentage and outer radius; P+R points and outer radius; P+I+R sets points/inner percentage/outer radius in listed order. Exact form sets point count, center, outer radius, inner radius percent.
+
+**Dwi use / gotchas:** Inner radius is a percentage of outer radius/diameter. Respect quick-key order.
+### Edit Picture (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Edit%20Picture
+
+**Purpose / where / options:** Drawing tab > Edit Picture on selected bitmap. Contrast adjusts light/dark separation; Brightness overall brightness; Gamma changes perceived lightness while retaining detail; invert reverses light/dark colors; Grayscale makes image monochrome. Rectangular/Oval Border options fade edges by border type and width.
+
+**Dwi use / gotchas:** Bitmap adjustments affect tracing/reference appearance; preserve source image and preview before applying.
+### Import Bitmap (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/import-bitmap
+
+**Purpose/options:** File Open dialog accepts BMP, JPG, TIF, GIF and PNG. Images can serve as tracing guides or generate vectors/3D components.
+
+**Dwi use / gotchas:** Use as reference artwork; source text truncates before all functions, so details beyond those stated are not asserted.
+### Import Vectors (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/import-vectors
+
+**Purpose/options:** File Open dialog imports 2D DXF, EPS, AI and PDF into 2D view at their source size/scale; vectors can then be scaled/edited. Separate File > Import functions handle PhotoVCarve/Cut3D toolpaths (.PVC/.V3D).
+
+**Dwi use / gotchas:** For incoming CAD/logo outlines. Verify units/scale and source coordinates after import; unsupported formats are not claimed.
+### Mirror (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Mirror
+
+**Purpose / where / options:** Drawing tab > Mirror. Mirrors selected vectors/bitmaps/component grayscale preview about symmetry axes of selection bounding box; optional mirrored copy. Use Rotated Bounds works for one object and mirrors about local rotated bounds. Shortcuts: H/Ctrl+H horizontal mirror/copy; Shift+H/Ctrl+Shift+H about material center; V/Ctrl+V vertical mirror/copy; Shift+V/Ctrl+Shift+V about material center.
+
+**Dwi use / gotchas:** Choose copy vs in-place and material center vs selection bounds; verify orientation for lettering and face-side machining.
+### Move Selection (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Move%20Selection
+
+**Purpose / where / options:** Drawing tab > Transform Objects > Move. Anchor selects bbox point to position. Absolute sets anchor to entered XY; Relative applies X/Y offsets and disables anchor. M opens Move form in interactive mode.
+
+**Dwi use / gotchas:** Use absolute for exact placement, relative for measured shifts; confirm anchor.
+### Open a File (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/open-a-file
+
+**Purpose / where / options:** File > Open. File dialog opens Aspire CRV jobs and importable 2D vector files.
+
+**Dwi use / gotchas:** Native jobs retain job parameters; imported vectors require setup/scale verification.
+### Paste Operation (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/paste-operation
+
+**Purpose / where / options:** Edit menu > Paste. Places clipboard contents created by Cut/Copy into design; can reuse in same or another Aspire part.
+
+**Dwi use / gotchas:** Check destination job units/origin and position after pasting.
+### Redo Operation (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/redo-operation
+
+**Purpose / where / options:** Edit > Redo. Moves forward through design states previously undone, up to history point before Undo.
+
+**Dwi use / gotchas:** Redo is only available after Undo and before new edits replace redo history.
+### Rotate (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Rotate
+
+**Purpose / where / options:** Drawing tab > Rotate. Precise form uses pivot point handle or six preset pivots (selection corners/center) and XY coordinates. Relative angle adds rotation (positive CCW, negative CW); Absolute sets target orientation, zero resets if rotation not baked. Interactive mode: select, click again, drag blue corner handles; Alt snaps to 15° increments. Shift temporarily disables snap when dragging pivot.
+
+**Dwi use / gotchas:** Rotation is retained parametrically until baked, allowing restore/scale by original axes; check pivot and angle sign.
+### Save a File (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/save-a-file
+
+**Purpose / where / options:** File > Save As. Choose folder and job name. Type dropdown can save CRV for VCarve Pro; that drops 3D clipart and other unsupported 3D data.
+
+**Dwi use / gotchas:** Save normal Aspire project as CRV3D when keeping 3D content; CRV conversion is lossy.
+### Set Size (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Set%20Size
+
+**Purpose/options:** Accurately scales/resizes selected 2D objects. Anchor chooses bounding-box point held to entered dimensions. Link XY preserves proportions; unchecked allows non-proportional scale. Auto Scale Z applies proportional scaling to component height. Interactive sizing uses two clicks then white handles; T opens Scale form in interactive mode.
+
+**Dwi use / gotchas:** For exact sign/letter dimensions; use Link XY unless intentional distortion. Check anchor and units.
+### Snapping Options Dialog (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/snapping-options-dialog
+
+**Purpose/options:** Rulers follow job units. Guides drag from rulers; Shift overrides guide snapping; right-click edits/locks/angles. F4 or Edit > Snap Options opens settings: coordinate text, guide/grid snaps, snap distances, job center/corners, fixed nudges, radius, geometry snapping and smart snapping. Toolbar toggles geometry/smart/grid. Smart snapping uses transient lines from nodes, spans, bounds, tangents, perpendiculars and job edges; Shift temporarily disables snapping.
+
+**Dwi use / gotchas:** For accurate vector construction and alignment without construction lines. Adjust snap radius and disable object bounds if cues become cluttered.
+### Text On A Curve (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Text%20On%20A%20Curve
+
+**Purpose/options:** Requires one line of text and one curve/line; can also wrap on a closed vector. Options: maintain size or scale to fill, adjust character/word spacing, offset from curve, left/middle/right alignment, orientation normal to or vertical relative to curve, interactive position handle, detach via right-click Remove Text From The Curve.
+
+**Dwi use / gotchas:** For curved sign text. Start node/direction affects alignment on closed curves.
+### Text Selection (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Text%20Selection
+
+**Purpose / where / options:** Drawing tab > Text Selection. Magenta text with green arc handles; text-on-curve objects do not show arch handles. Kerning: click between letters closes gap; Shift-click opens; Ctrl doubles movement; Shift+Ctrl uses larger close spacing. Line spacing analogous. Drag top/bottom green handle to arch up/down; red handles rotate around arc center (Ctrl snaps 15°); white handles move text; blue handles alter radius.
+
+**Dwi use / gotchas:** Can finely tune sign type. Distinguish ordinary arched text from text already attached to a curve.
+### Trace Bitmap (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Trace%20Bitmap
+
+**Purpose/options:** Import bitmap, select it, open Fit Vectors to Bitmap. Can trace an area or whole image. B/W threshold merges grayscale toward white/black; color images reduce to 16 colors and allow visible color count and linked-color merging. Corner Fit and Noise Filter affect fit/detail; use Preview, adjust, then Apply.
+
+**Dwi use / gotchas:** For logos and client artwork. Crop/select region, tune threshold/noise and preview before applying; inspect nodes and stray contours afterward.
+### Undo Operation (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/undo-operation
+
+**Purpose / where / options:** Edit > Undo / Ctrl+Z. Steps backward through user design changes.
+
+**Dwi use / gotchas:** Undo can recover recent edits; use Save As/versioning for larger operations.
+### Vector Texture (Drawing)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Vector%20Texture
+
+**Purpose / where / options:** Drawing tab > Create Vector Texture; optionally select closed contours to constrain pattern. Set angle (-90° to 90°), maximum line spacing and variation slider (low=even, high=variation toward zero to max), wave wavelength and amplitude, and noise randomness. Preview then OK. “Place Vectors on Layer” + Name sends results to named layer.
+
+**Dwi use / gotchas:** Potentially generates dense geometry; preview/test performance and put texture on its own layer for management.
+### 2D Design and Management (User Guides)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/2d-design-and-management
+
+**Purpose / where / options:** 2D View is for layout/design of vectors, bitmaps and component grayscale; layers organize 2D entities, and two-sided jobs switch Top/Bottom with optional Multi-Sided View. Vectors may be created/imported; listed import formats include DXF/EPS/AI/PDF/SKP/SVG. Bitmap formats include BMP/JPG/GIF/TIF/PNG/JPEG. These elements support toolpath boundaries, 3D modeling and component positioning.
+
+**Dwi use / gotchas:** Organize production geometry on meaningful layers and distinguish bitmap reference from machinable vectors.
+### General Workflow (User Guides)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/general-workflow
+
+**Purpose / where / options:** Recommended progression: layout 2D by import/draw vectors/bitmaps; create 3D components from vectors/bitmaps/import; manipulate/group components and relationships in Component Tree; create 2D/2.5D/3D toolpaths with boundaries/tool details; preview finished part/time/proof image; save CNC code using correct post.
+
+**Dwi use / gotchas:** Keep design/model and machining stages distinct, but revisit vectors as model evolves. Always preview and confirm post processor.
+### How to Get Started (User Guides)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/how-to-get-started
+
+**Purpose / where / options:** Start with new blank part or open/import data. Startup Tasks offer Create New or Open Existing and recent files. New defines work area, material thickness, datum, resolution and appearance; native CRV3D/CRV carry setup. Imported DXF/EPS/AI/PDF preserve source size/position but require Job Setup review. Tutorial Browser and online resource links open external browser and need internet until tutorial materials are downloaded.
+
+**Dwi use / gotchas:** Check imported geometry’s job setup/origin; native job files retain parameters. Tutorials are learning resources, not machine setup authority.
+### Interface Overview (User Guides)
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/interface-overview
+
+**Purpose / where / options:** Main menu across top; Design Panel left; Toolpath tab right (operations top, existing paths bottom); shared 2D Design/3D View workspace toggled F2/F3 or tabs; interface layout buttons change focus. Tool tabs auto-hide/pin via push-pin. Switch Layout buttons or F11/F12 alternate design vs machining layouts.
+
+**Dwi use / gotchas:** Pin panels needed for a workflow; watch for auto-hidden tool pages and active 2D/3D workspace.
+
+### V12.5 manual cross-reference notes (Wave 2)
+
+These current-manual pages were fetched for the video step files; they are supplemental to, not replacements for, the 63 requested V10.0 page summaries above.
+
+- [V12.5 Job Setup - Single Sided](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Single): job type, dimensions/units, Z-zero, XY datum, design scaling, modeling resolution and material appearance.
+- [V12.5 Draw Rectangle](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Draw%20Rectangle): cursor/quick-key/form creation; square and radiused corners; handles and in-view editing.
+- [V12.5 Draw Circle](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Draw%20Circle): radius/diameter quick keys; exact center; selected circle editing.
+- [V12.5 Draw Ellipse](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Draw%20Ellipse): width/height, quick keys and ellipse editing.
+- [V12.5 Draw Arc](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Create%20Arc): 3-point, center/start/end or exact-value arc creation.
+- [V12.5 Draw Line/Polyline](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Create%20Line%20-%20Polyline): straight/Bezier modes, close/finish keys, extensions, tangents and typed coordinates.
+- [V12.5 Draw Polygon](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Draw%20Polygon) and [Draw Star](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Draw%20Star): sides/points and outer/inner dimensions, quick keys and editing.
+- [V12.5 Create Text](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Create%20Text): text and Text-in-a-Box modes; anchor, alignment, fonts, margin/stretch, kerning/line spacing/arching and spell-check options. No separate V12.5 Auto Layout Text page was found at the expected URL (404); text-in-box controls are documented on Create Text.
+- [V12.5 Convert Text to Curves](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Convert%20Text%20To%20Curves): converts editable text to vector spans; conversion is not reversible as text.
+- [V12.5 Text On A Curve](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Text%20On%20A%20Curve): size, spacing, offset, placement, direction/alignment and detachment.
+- [V12.5 Dimensions](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Dimensions): length, horizontal/vertical, angle, arc dimensions, text settings, custom text/layers and V12 view handles.
+- [V12.5 Trace Bitmap](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Trace%20Bitmap): region, color/threshold, corner fit, noise filter, preview/apply.
+- [V12.5 Vector Texture](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Create%20Vector%20Texture): angle, spacing variation, waves, amplitude, noise and output layer.
+- [V12.5 Distort Object](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Distort%20Object), [Move Selection](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Move%20Selection), [Alignment Tools](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Alignment%20Tools), [Mirror](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Mirror), [Set Size](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Set%20Size), [Rotate](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Rotate), and [Snapping Options](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/snapping-options-dialog): current transform/snap forms and V12 2D/3D view controls.
+- [V12.5 Import Vectors/Bitmap](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/import-vectors), [Import Component/3D Model](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/import-a-component-or-3d-model), [Create Shape](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Create%20Shape), [Two Rail Sweep](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Two%20Rail%20Sweep), [3D Rough](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath) and [3D Finish](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath): documented inputs and model/toolpath strategies for sign/relief lessons.
+- [V12.5 V-Carve Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/VCarve%20Toolpath%20Creator), [Pocketing Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiPocketMachineForm), [Profile Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiProfileMachineForm), [Drilling](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Drilling%20Toolpath), [Material Setup](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Material%20Setup), [Preview Toolpaths](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Preview%20Toolpaths) and [Save Toolpaths](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Save%20Toolpaths): multi-tool clearing, safe clearances, preview and output controls.
+- [V12.5 Laser Cut and Fill](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Laser%20Cut%20-%20Fill) and [Laser Picture](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Laser%20Picture): both require the optional Laser Module; use the actual laser’s database values, test settings and suitable post.
+- The expected V12.5 [Freehand Drawing Tool](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/freehand-drawing-tool) and [Chamfer Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Chamfer%20Toolpath) URLs returned 404. Their matching video step files state this limit instead of inventing form options.
+
+## Tutorials in this area (47)
+
+- V12.5 · description · 21:02 · **How to add a clearance tool to your v-carving in Vectric VCarve & Aspire** → `steps/V12.5/01_drawing_setup/V12.5__how-to-add-a-clearance-tool-to-your-v-carving.md` · 10.5: same
+- V12.5 · description · 8:22 · **How to add dimensions to your drawings** → `steps/V12.5/01_drawing_setup/V12.5__add-dimensions-to-your-drawings.md` · 10.5: same
+- V12.5 · description · 2:03 · **How to convert text to curves** → `steps/V12.5/01_drawing_setup/V12.5__how-to-convert-text-to-curves.md` · 10.5: same
+- V12.5 · description · 36:26 · **How to create a relief model in Vectric Aspire** → `steps/V12.5/01_drawing_setup/V12.5__how-to-create-a-relief-model.md` · 10.5: unknown
+- V12.5 · description · 21:32 · **How to create a simple sign in Vectric software** → `steps/V12.5/01_drawing_setup/V12.5__how-to-create-a-simple-sign.md` · 10.5: same
+- V12.5 · description · 23:42 · **How to create a v-carved sign in Vectric software** → `steps/V12.5/01_drawing_setup/V12.5__how-to-create-a-v-carved-sign.md` · 10.5: same
+- V12.5 · description · 7:52 · **How to create text** → `steps/V12.5/01_drawing_setup/V12.5__how-to-create-text.md` · 10.5: same
+- V12.5 · description · 4:20 · **How to create text in a box** → `steps/V12.5/01_drawing_setup/V12.5__how-to-create-text-in-a-box.md` · 10.5: same
+- V12.5 · description · 17:02 · **How to create vector textures** → `steps/V12.5/01_drawing_setup/V12.5__how-to-create-vector-textures.md` · 10.5: same
+- V12.5 · description · 4:09 · **How to draw a circle** → `steps/V12.5/01_drawing_setup/V12.5__how-to-draw-a-circle.md` · 10.5: same
+- V12.5 · description · 4:00 · **How to draw a polygon** → `steps/V12.5/01_drawing_setup/V12.5__how-to-draw-a-polygon.md` · 10.5: same
+- V12.5 · description · 7:13 · **How to draw a rectangle** → `steps/V12.5/01_drawing_setup/V12.5__how-to-draw-a-rectangle.md` · 10.5: same
+- V12.5 · description · 4:34 · **How to draw a star** → `steps/V12.5/01_drawing_setup/V12.5__how-to-draw-a-star.md` · 10.5: same
+- V12.5 · description · 2:55 · **How to draw an arc** → `steps/V12.5/01_drawing_setup/V12.5__how-to-draw-an-arc.md` · 10.5: same
+- V12.5 · description · 5:09 · **How to draw an ellipse** → `steps/V12.5/01_drawing_setup/V12.5__how-to-draw-an-ellipse.md` · 10.5: same
+- V12.5 · description · 6:49 · **How to edit text spacing** → `steps/V12.5/01_drawing_setup/V12.5__how-to-edit-text-spacing.md` · 10.5: same
+- V12.5 · watched · 28:29 · **How to import and export 3D data** → `steps/V12.5/01_drawing_setup/V12.5__how-to-import-and-export-3d-data.md` · 10.5: differs
+- V12.5 · description · 30:08 · **How to import and machine a 3D model in Vectric VCarve & Aspire** → `steps/V12.5/01_drawing_setup/V12.5__how-to-import-and-machine-a-3d-model.md` · 10.5: not in 10.5
+- V12.5 · description · 14:08 · **How to import vectors and create profile toolpaths in Vectric software** → `steps/V12.5/01_drawing_setup/V12.5__import-vectors-and-create-profile-toolpaths.md` · 10.5: differs
+- V12.5 · description · 34:08 · **How to model a 3D sign in Vectric Aspire** → `steps/V12.5/01_drawing_setup/V12.5__how-to-model-a-3d-sign.md` · 10.5: not in 10.5
+- V12.5 · description · 8:50 · **How to trace a bitmap** → `steps/V12.5/01_drawing_setup/V12.5__how-to-trace-a-bitmap.md` · 10.5: same
+- V12.5 · description · 19:30 · **How to use guides and snap grid** → `steps/V12.5/01_drawing_setup/V12.5__how-to-use-guides-and-snap-grid.md` · 10.5: same
+- V12.5 · watched · 24:26 · **How to use layers** → `steps/V12.5/01_drawing_setup/V12.5__how-to-use-layers.md` · 10.5: differs
+- V12.5 · description · 17:23 · **How to use sheets** → `steps/V12.5/01_drawing_setup/V12.5__how-to-use-sheets.md` · 10.5: not in 10.5
+- V12.5 · description · 1:18 · **How to use the freehand drawing tool** → `steps/V12.5/01_drawing_setup/V12.5__freehand-drawing-tool.md` · 10.5: not in 10.5
+- V12.5 · description · 13:35 · **How to use the interface** → `steps/V12.5/01_drawing_setup/V12.5__how-to-use-the-interface.md` · 10.5: differs
+- V12.5 · description · 8:49 · **How to use the polyline tool** → `steps/V12.5/01_drawing_setup/V12.5__how-to-use-the-polyline-tool.md` · 10.5: same
+- V12.5 · description · 8:10 · **How to wrap text on a curve** → `steps/V12.5/01_drawing_setup/V12.5__how-to-wrap-text-on-a-curve.md` · 10.5: same
+- V10.5 · transcript · **Introduction to Drawing** → `steps/V10.5/01_drawing_setup/V10.5__introduction-to-drawing.md` · 10.5: same
+- V10 · description · **3 Legged Table** → `steps/V10/01_drawing_setup/V10__3-legged-table.md` · 10.5: likely same
+- V10 · transcript · **Avalon Nameplate** → `steps/V10/01_drawing_setup/V10__avalon-nameplate.md` · 10.5: differs
+- V10 · transcript · **Bulls Head** → `steps/V10/01_drawing_setup/V10__bulls-head.md` · 10.5: likely same
+- V10 · transcript · **Child's Name Plaque** → `steps/V10/01_drawing_setup/V10__childs-name-plaque.md` · 10.5: likely same
+- V10 · description · **Five Star Coffee Sign** → `steps/V10/01_drawing_setup/V10__five-star-coffee-sign.md` · 10.5: likely same
+- V10 · description · **Gothic Quatrefoil** → `steps/V10/01_drawing_setup/V10__gothic-quatrefoil.md` · 10.5: likely same
+- V10 · transcript · **Image to Vector Logo** → `steps/V10/01_drawing_setup/V10__image-to-vector-logo.md` · 10.5: likely same
+- V10 · transcript · **Import Flower Model** → `steps/V10/01_drawing_setup/V10__import-flower-model.md` · 10.5: likely same
+- V10 · transcript · **Importing 3D Toolpaths** → `steps/V10/01_drawing_setup/V10__importing-3d-toolpaths.md` · 10.5: likely same
+- V10 · transcript · **Introduction To Drawing Vectors** → `steps/V10/01_drawing_setup/V10__introduction-to-drawing-vectors.md` · 10.5: likely same
+- V10 · transcript · **Lily Leaf Molding** → `steps/V10/01_drawing_setup/V10__lily-leaf-molding.md` · 10.5: likely same
+- V10 · description · **Magic Beans Coffee Sign** → `steps/V10/01_drawing_setup/V10__magic-beans-coffee-sign-vector-drawing.md` · 10.5: likely same
+- V10 · transcript · **Open Sign** → `steps/V10/01_drawing_setup/V10__open-sign.md` · 10.5: likely same
+- V10 · transcript · **Rocket Nameplate** → `steps/V10/01_drawing_setup/V10__rocket-nameplate.md` · 10.5: likely same
+- V10 · transcript · **US Buckle** → `steps/V10/01_drawing_setup/V10__us-buckle.md` · 10.5: likely same
+- V10 · description · **Vector Textures** → `steps/V10/01_drawing_setup/V10__vector-textures.md` · 10.5: likely same
+- V10 · transcript · **Wing Rib** → `steps/V10/01_drawing_setup/V10__wing-rib.md` · 10.5: likely same
+- V10 · transcript · **Working With Imported Vectors Guide** → `steps/V10/01_drawing_setup/V10__working-with-imported-vectors-guide.md` · 10.5: likely same

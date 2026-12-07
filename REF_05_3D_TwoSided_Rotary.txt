@@ -1,0 +1,358 @@
+# Aspire reference: 3D, Two-Sided and Rotary Machining (build 2026-11-30)
+
+Companion file of the Aspire skill. Contents: playbook, full tool reference (V10.0 manual, cross-checked with V12.5), and every tutorial in this area with its step-file path inside Aspire_Tutorial_Steps.zip.
+
+## Playbook
+
+Scope: Aspire 10.514, mm, ISMATECH TPM 1325 flat-bed router with nominal 1300 × 2500 mm area, signage/fabrication. Base cutting parameters must come from validated tooling, material tests and machine documentation; tutorial feeds/speeds are examples only.
+
+### 1. Relief sign in MDF: rough, then ball-nose finish
+**Use when:** dimensional relief/model elements sit above a sign face. See [Fleur De Lys](steps/V10__fleur-de-lys.md), [3D Rough Toolpath](tools_reference.md#3d-rough-toolpath), and [3D Finish Toolpath](tools_reference.md#3d-finish-toolpath).
+
+1. Measure stock thickness; establish job size, datum, Z-zero and material surface gap. Check clamps and clearances.
+2. Preview the model and define the machining limit (Model Boundary for all composite components; Selected Vector for a deliberate perimeter; Selected Level to isolate selected modeling level).
+3. Rough with an appropriately robust cutter and leave machining allowance. Choose Z-Level for deep/high material removal; choose 3D Raster when a shallow relief needs a more even skin and time is acceptable. A profile-last option can tidy edges.
+4. Finish with a ball nose; manual gives 8–12% of diameter as a typical stepover range. Smaller stepover/smaller cutter improves detail at time cost. This is guidance, not a machine-safe preset.
+5. Preview rough then finish; inspect residual skin, edge coverage and small features. Add a profile cutout only after confirming hold-down/tabs.
+6. Save with correct post and tool assignments; verify actual feeds, RPM, pass settings and Z clearances for MDF and spindle.
+
+**Decision points:** if the model is deep and material removal dominates, test Z-Level roughing; if relief is shallow and uniform stock is important, compare Raster. If the ball nose leaves scallops, reduce stepover or tool size only after checking time and tool suitability.
+
+**Failure modes:** too little allowance overloads finish cutter; wrong boundary leaves an uncut rim; too-large boundary can engage fixtures; a profile cut without hold-down releases the part.
+
+### 2. Pick the limit boundary and boundary offset
+**Use when:** finishing a selected sign panel or raised relief without unnecessarily sweeping the whole sheet. Reference [3D Finish Toolpath](tools_reference.md#3d-finish-toolpath).
+
+1. For all visible model components, use **Model Boundary**. For whole stock use **Material Boundary** (usually slower). For a designed machining zone use **Selected Vector(s)**. For one component layer use **Selected Level**.
+2. Ensure the intended vector is closed/selected and visually encloses the area. Use a boundary offset only where cutter coverage at the edge requires overrun; roughing boundary safety is governed by the tool tip, finishing boundary by the tool cutting side.
+3. Preview around edges and verify toolpath remains clear of clamps, lettering and non-target geometry.
+
+**Decision points:** selected vector provides control for a relief island; model boundary is simpler for a full composition; selected level helps when unrelated component levels occupy the same job.
+
+**Failure modes:** confusing a selected component boundary with the composite Model Boundary; setting offset too small and leaving a rim; setting it too large and hitting clamps.
+
+### 3. Choose Raster or Offset finishing
+**Use when:** selecting finish pattern for relief surface quality vs machining time. Reference [3D Finish Toolpath](tools_reference.md#3d-finish-toolpath) and [Fleur De Lys](steps/V10__fleur-de-lys.md).
+
+1. **Raster** lays lace-like passes across the 3D surface, bounded by selected vector; set angle (0° mostly X, 90° mostly Y). Choose direction/orientation to suit grain, part shape and fixture.
+2. **Offset** follows nested contours. Consider a small **Stepover Retract** if radial perpendicular marks appear; heed retract warning if value is too small to clear cusp height.
+3. Compare previews and calculated times. Inspect tight corners, narrow details and edge finish; simulate likely tool marks and plan sanding.
+
+**Decision points:** raster is a good comparison for broad surfaces; offset may suit oval/center-out features. No universal strategy is fastest or best; evaluate the actual geometry/material/tool.
+
+### 4. Two-sided fabrication with pins and registration
+**Use when:** a component needs machining on both faces. Reference [Introduction to Two Sided Machining](steps/V10__introduction-to-two-sided-machining.md), [Con Rod](steps/V10__con-rod-two-sided.md), [Two Sided Marlin](steps/V10__two-sided-marlin.md), and [Job Setup - Double Sided](tools_reference.md#job-setup---double-sided).
+
+1. Choose and document the physical flip axis before setting job orientation. Use a rigid fixture and dowel pins/registration holes tied to the same XY datum on both operations.
+2. In **Job Setup - Double Sided**, enter measured width/height/thickness, datum and physical flip direction. Choose Z-zero arrangement that corresponds to how the stock is actually touched off.
+3. Assign geometry/toolpaths to the intended side; import models with **Create both sides** only when top/bottom components are actually needed.
+4. Preview each side, including cutout, limit planes/overcut where relevant. Confirm no path intersects pins, clamps or already-machined detail.
+5. Test registration with a sacrificial board or low-risk probe operation; flip in the same fixture and verify the second face aligns before full cut.
+
+**Failure modes:** wrong horizontal/vertical flip, inconsistent XY datum, pin clearance errors, wrong side assignment, thickness/Z-zero mismatch. A software preview does not prove the physical fixture repeats accurately.
+
+### 5. Tile an oversized 3D model (only if the usable bed is exceeded)
+**Use when:** the part is longer/wider than actual safe travel or limited stock piece size. See [3D Tiling](steps/V10__3d-tiling.md) and [Toolpath Tiling Manager](tools_reference.md#toolpath-tiling-manager).
+
+1. Compare finished geometry with usable 1300 × 2500 mm envelope, accounting for spindle, clamps, spoilboard, overhang and indexing fixtures.
+2. Calculate toolpaths normally, then open **Toolpath Tiling Manager**. Choose **Individual Tiles** for separate pieces or **Feed-through X/Y** for one strip repositioned between passes.
+3. Set tile width/height smaller than real safe travel; choose overlap only for a documented joint/margin need. Preview each active tile.
+4. Confirm origin/indexing repeatability, segment ordering, post output and filenames before running. Make marks/stops or a measured indexing fixture so every reposition is repeatable.
+
+**Decision points:** if a single setup fits safely, avoid tiling. If panels are separate materials, individual tiles are logical; if one continuous rail is indexed through, use feed-through. Do not set tile width equal to bed maximum if fixtures consume travel.
+
+**Failure modes:** cumulative indexing error, incorrect segment order, overlap too large, a visualization-only “original position” preview mistaken for machine coordinates.
+
+### 6. Rotary: when it applies, when it does not
+**Use when:** machining cylindrical columns, spindles or wrapped text on a real rotary attachment. See [Introduction to Rotary Wrapped Text](steps/V10__introduction-to-rotary-wrapped-text.md), [Fluted Column](steps/V10__creating-a-fluted-column.md), [Rotary Job Setup](tools_reference.md#job-setup---rotary) and [Rotary Machining and Wrapping](tools_reference.md#rotary-machining-and-wrapping).
+
+- Dwi's stated ISMATECH TPM 1325 configuration is flat-bed with no specified 4th axis. For ordinary sign panels, reliefs, ACP/ACM V-groove folding, acrylic letters and nested sheet parts, use flat-bed jobs; rotary software options alone do not rotate material.
+- Only proceed if a rotary attachment is physically installed and supported by controller and machine-specific post. Confirm the machine axis, stock length/diameter, chuck/tailstock clearance, centerline Z-zero and tool length.
+- Aspire's wrapped workflow replaces one linear axis with rotary movement through a compatible wrapped post. It is not simultaneous 4-axis tool motion. Verify the post maps the right axis and simulate safely.
+- For vector columns, a wrapping gadget makes vectors; Profile/Fluting toolpaths machine them. For full 3D, import and orient the model with correct Full 3D vs Flat model type; expect distortion toward the axis.
+
+**Failure modes:** assuming 3D wrapped preview is the actual motion; using a generic flat-bed post; wrong X/Y-to-A mapping; contacting chuck/tailstock; relying on surface zero for uneven stock.
+
+### 7. Import external 3D content into flat or two-sided signs
+**Use when:** an STL or other external mesh is part of a relief/ornamental panel. Reference [Import 3D Model into Single or Two Sided Job](tools_reference.md#import-3d-model-into-single-or-two-sided-job) and [Two Sided Marlin](steps/V10__two-sided-marlin.md).
+
+1. Import via Modeling tab. Check **Initial Orientation**, model unit scale and XYZ dimensions; keep **Lock XYZ ratio** on unless intentional distortion is required.
+2. Set zero plane deliberately. Choose **Create both sides** only for a two-sided job. Understand that undercuts can be discarded at the zero plane and become vertical walls.
+3. Check position in job and preview, then create 3D rough/finish operations and any vector toolpaths. For two-sided pieces, align both model halves to the physical fixture.
+
+**Failure modes:** importing mm mesh as inch (or vice versa), keeping unwanted below-plane data/discarding needed relief, incorrect surface top and out-of-job scale.
+
+### 8. VTransfer/controller output readiness
+**Use when:** the actual machine is confirmed compatible with a GRBL-based VTransfer workflow. Reference [VTransfer](tools_reference.md#vtransfer).
+
+- Confirm controller type, configuration, driver/COM port and postprocessor with the TPM supplier first; the manual states VTransfer does not configure or validate controller parameters.
+- Set homing, XY origin, Z-zero and correct cutter before output. The touch plate action starts an immediate probing move; verify plate placement first.
+- Keep emergency stop accessible and verify spindle behavior. After abort/reset, home and re-origin before the next run.
+
+**Failure modes:** assuming a GRBL workflow applies to the TPM controller; bad Z-zero; touching off against wrong stock datum; relying on direct output without verifying machine config.
+
+## Tool reference
+
+Scope: all manual pages named in assignment (c), with purpose, location, important options, Dwi use and gotchas. V10.0 help is the closest manual to Aspire 10.514; where a page failed retrieval it is explicitly marked. All links below are the requested source URLs from `docs_v10_toc.md`.
+
+### Toolpath forms
+
+#### 3D Rough Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath
+
+Location: Toolpaths tab → **3D Rough Toolpath**. Select/edit the tool from the Tool Database. **Machining Limit Boundary** accepts Model Boundary (all visible composite components), Material Boundary, Selected Vector(s), or Selected Level. **Boundary Offset** extends the machining region; **Machining Allowance** leaves a virtual skin for the finish cutter. **Z Level** uses pocket-like passes; choose profile before/after/none and level-by-level/depth-first order. **3D Raster** passes across the surface and can be more uniform but slower, particularly on deep relief. Raster direction is X or Y; reverse-step is available for Z-Level. Ramp plunge moves can reduce load. Safe Z and home position come from Material Setup. For Dwi's MDF relief signs: use larger roughing tool and leave stock for the ball-nose finish pass. Gotcha: the tool tip stays within the machining boundary; verify boundary/offset and allowance in preview.
+
+#### 3D Finish Toolpath
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath
+
+Location: Toolpaths tab → **3D Finish Toolpath**. Select/edit a tool. Limit-boundary choices are Model, Material, Selected Vector(s), and Selected Level; **Boundary Offset** expands reach, while the cutting side of the tool stays inside the boundary. **Area Machining Strategy** is Offset or Raster. Offset has climb/conventional cutting choice; Raster has an angle (0° mainly X, 90° mainly Y). **Stepover Retract** applies to Offset and lifts between contours to reduce perpendicular marks; an insufficient retract can trigger a warning. Manual guidance: ball-nose tools are typical; 8–12% of cutter diameter is a typical stepover in the manual, not a universal setting. Finish is one pass and does not use tool pass depth: ensure roughing allowance is appropriate for the finish tool. Preview for quality/time tradeoff.
+
+#### Toolpath Tiling Manager
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Toolpath%20Tiling%20Manager
+
+Location: Toolpaths pane → **Toolpath Tiling**. Create normal job toolpaths first, then open manager. **Individual Tiles** subdivides X/Y for separate stock pieces; set width, height and overlap. The manual notes overlap for 2.5D tools should generally be at least the cutter radius to allow the tool flank to finish edges. **Feed-through in X/Y** is for one long strip repositioned between setups; define the feed-through width/height, with overlap in that direction. **Update Tiles** refreshes previews. Double-click a 2D tile to activate it; simulate visible tiles individually. **Draw toolpaths in original position for visualization** helps visualize the final arrangement but does not represent actual origin offsets. Saving with **Output Tiled Toolpaths** produces tile outputs. For Dwi's 1300 × 2500 mm bed, only consider tiling when the usable envelope is exceeded and the stock can be indexed/repositioned safely. Gotcha: each tile uses the machineable origin; physical indexing repeatability is the operator's responsibility.
+
+### Job setup and material
+
+#### Job Setup - Double Sided
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Double
+
+Location: **File > New** or edit job size. Choose Double Sided, stock X/Y/Z dimensions and mm/in units. Set Z-zero at material surface or machine bed; **Zero off same side** references the same physical location through the flip. Set XY datum at a corner/center and optional **Use Offset**. **Flip Direction Between Sides** defines horizontal/vertical geometry transformation. **Design Scaling** controls whether existing drawings scale with changed stock. **Modeling Resolution** trades detail for compute/memory (Standard often sufficient; high/very-high resolution costs more). Appearance is preview only. For Dwi: define registration strategy before drawing, maintain consistent datum and stock thickness. Gotcha: flipping direction in software must match the physical fixture flip.
+
+#### Job Setup - Rotary
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Rotary
+
+Location: **File > New**; enter stock **Length**, **Diameter**, units, Z-zero surface/axis, XY datum and optional offset. **Orientation** chooses rotation along X (X is cylinder length, Y is wrapped angle) or along Y (Y is length, X is wrapped). **Flip Design** changes design orientation with the axis. Scaling applies to existing drawing on resize; Modeling Resolution balances model detail and speed; Appearance affects preview. The generated job provides rotary visualization and tools. Dwi's router is reported as flat-bed only: this interface does not create physical rotary capability.
+
+#### Material Setup - Rotary
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/material-setup-rotary
+
+Location: Toolpaths tab → **Set** / Material Setup. **Diameter** must match actual stock. **Z-Zero** chooses surface or cylinder center and must match CNC tool setting. **Model Position in Material** positions the model via gap outside/inside; **Model Thickness** reports visible composite thickness; **Modeling Plane Z** is informational. **Rapid Z Gaps**: Clearance (Z1) is safe traverse height; Plunge (Z2) may be lower for rapid approach before cutting feed. **Home/Start Position** defines absolute start/return. Avoid relying on default clearances; check chucks/tailstock and clamps.
+
+### Model imports and vector preparation
+
+#### Import 3D Model into Single or Two Sided Job
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Orientate%203D%20Model%20Flat
+
+Location: Modeling tab → **Import Component or 3D Model**. **Initial Orientation** chooses the top-facing direction; **Rotation about Z** refines rotation. **Interactive Rotation** has a view-only mode and model-rotation modes; do not confuse the two. **Lock XYZ ratio** preserves shape; uncheck only for intentional distortion. **Apply** applies typed dimensions. Set import units and use **Scale mm/inches** when unit interpretation is wrong (×25.4 to mm or ÷25.4 to inches). **Zero Plane Position in Model** controls component cutoff; undercuts are discarded into vertical walls at the plane. **Discard data below zero plane** is unsuitable for negative/dished data if enabled. In two-sided work, **Create both sides** creates top/bottom components; sliding the plane to the bottom can preserve a non-convex bowl on both sides. **Center Model** centers the bounding box at XYZ zero. **Apply Perspective along Z** distorts perspective; use only intentionally. Gotcha: confirm model scale, units, zero plane and “Create both sides” before importing.
+
+#### Importing a 3D Model into Rotary job
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Orientate%203D%20Model%20Rotary
+
+Location: Modeling tab → **Import Component or 3D Model** in a rotary job. Choose **Full 3D model** (rotary body) or **Flat model** (decorative relief on surface). **Initial Orientation** and **Rotation about Z** position the model; **Interactive Rotation** changes actual orientation only in model mode. **Rotation Axis Movement** moves the centerline for full 3D models. Full 3D scaling uses length/diameter, model units, **Lock ratio**, **Scale model to fit material**, **Reset to Original Size**, and **Resize material block**. Flat models scale X/Y/Z with lock ratio. The result is a component. Check that the centerline lies appropriately within curved/bent models and that the chosen import type matches intent.
+
+#### Vector Unwrapper
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Vector%20Unwrapper
+
+Location: Drawing tools in a rotary project. Select a contour, choose rotation center (center of contour, workspace or custom point/drag handle), then **Apply**. **Refine unwrapped vectors** reduces node count. Output is a profile vector for **Two Rail Sweep**, not a toolpath. Available only in rotary jobs. For non-convex cross-sections, some contour regions may not unwrap faithfully; verify geometry and fit against blank diameter.
+
+### Preinstalled rotary gadgets
+
+#### Wrapped Fluting Layout
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/wrapped-fluting-layout
+
+Location: **Gadgets > Wrapping > Fluted Layout** (label may vary by gadget menu). Defines number of flutes and start/end offsets; spacing is even around cylinder circumference. Optional end coves add vectors. It creates vectors only—not toolpaths. Machine flute vectors with Profile or Fluting toolpath; coves with Profile, **Machine Vectors On**. Reference-only cylinder dimension section. If a 3D surface exists, project toolpath onto the model as appropriate.
+
+#### Wrapped Spiral Layout
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/wrapped-spiral-layout
+
+Location: **Gadgets > Wrapping > Spiral Layout**. Set strand count and start/end distances. Choose spiral pitch or spacing between strands, left/right hand twist, optional end coves. Generates vectors only; use Profile toolpath with **Machine Vectors On**. It may intentionally generate vectors beyond 2D job bounds; rotary wrapping maps them around stock. Dialog reports revolutions/strand. Check the wrapped preview and post.
+
+### Module and output helper
+
+#### VTransfer
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/vtransfer
+
+Location: Companion VTransfer app; may accept direct output from supported Vectric postprocessors. It streams toolpaths to configured Grbl-based controllers, offers homing, jogging, origin setting, touch-plate probing (if configured), feed override and abort. Initial setup chooses controller and machine configuration; connection uses USB serial/COM. Jog tab sets XY/Z origins; Cut tab starts. It does not configure or validate controller parameters. Touch plate immediately probes; ensure correct position. Abort may reset controller; re-home/re-origin before next job. The TPM's actual controller/post must be verified; do not assume VTransfer compatibility.
+
+### User guides
+
+#### 3D Toolpath Files
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/3d-toolpath-files
+
+Menu: **File > Import > PhotoVCarve, Machinist or Cut3D Toolpaths**. Imported toolpath files must be sized before export in source application; Aspire can move/position them but not scale them. Select thumbnail by double-click then drag or use Move/Alignment. Toolpath follows thumbnail; can mirror/rotate, duplicate, preview with ordinary paths and edit speeds/feed. For Design & Make Machinist multi-toolpaths, check each imported Start Depth. Gotcha: origin may place artwork off-job; inspect XY placement.
+
+#### Advanced Modelling of 3D Rotary Projects
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/advanced-modelling-of-3d-rotary-projects
+
+Guide covers Level Wrapping for spiral strips, building helper vectors, texturing/positioning a component, wrapping component levels, and using separate wrapped levels for opposing spiral directions. It also shows twisted cross sections with Vector Unwrapper + Two Rail Sweep and importing a single-sided sweep into a rotary project. Important limits: 2D job boundaries crop a sweep; use a larger single-sided job for sweeps beyond them. Rotary distortion increases toward centerline; regions with substantially different diameters may need separate toolpaths. Shown example values are instructional, not machine recommendations.
+
+#### Creating a Rotary Job
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/creating-a-rotary-job
+
+Guide: set XY origin per orientation; choose rotary axis orientation and Z origin (manual recommends cylinder axis for consistency). A vector layout includes **2Rail Sweep Rails** and **Bounding Box** on hidden layers. Stock must extend beyond model for chuck/tailstock and safe clearance; actual design may be shorter than job to leave tabs. For varying-thickness 3D shapes, stronger end toward drive can reduce torsional breakage risk. Match physical zero and clearance.
+
+#### Importing External Models in a Rotary Project
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/importing-external-models-in-a-rotary-project
+
+Workflow: rotary job setup → import → orient → scale → finish. Full 3D models need rotation axis within the model to avoid distortion; choose correct model units/lock ratio/fit-to-stock/resize block. Flat STL models are positioned on the cylindrical surface; adjust orientation and modeling plane. Aspire is not 4-axis: tool motion is along rotary axis and Z, not sideways around the circumference. Wrapped output matches flat paths at stock surface; deeper paths compress toward axis, so split significantly varying diameters into separate boundaries/toolpaths. Dwi's flat-bed setup needs an actual rotary attachment and matching post.
+
+#### Modelling 3D Rotary Projects
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/modelling-3d-rotary-projects
+
+Methods: add clipart as surface decoration; model a tapered body via zero-plane height/tilt and adjust modeling plane; use **Two Rail Sweep** for turned profiles; use **Vector Unwrapper** to convert a cross-section into a sweep profile. Use cylinder-centered modeling plane for accurate cross-section. For cross-sections, fit within stock radius; concave outlines may not unwrap correctly where radial lines cross the boundary multiple times. Rotary-wrapped geometry compresses as it approaches the centerline.
+
+#### Rotary Machining and Wrapping
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/rotary-machining-and-wrapping
+
+Aspire wraps flat X/Y paths via specially configured postprocessors, replacing X or Y movement with rotary motion. Auto Wrapping/3D simulation is a visual aid and may distort shapes such as holes; not necessarily a literal preview of the machined geometry. Axis/controller combinations vary; use a matching wrapped post or configure one with machine documentation/support. Dwi's flat-bed router cannot produce rotary motion without 4th-axis hardware.
+
+#### Simple Rotary Modelling using 2D Toolpaths
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/simple-rotary-modelling-using-2d-toolpaths
+
+Guide shows vectors for coves/flutes using Copy Along Vectors, then Profile/Fluting toolpaths; spiral vectors can exceed 2D workspace intentionally and wrap on output. Example discusses 8 flutes, 9-inch length, a 90° line and `y * 3` to make 3 revolutions. Preview is approximate; final output needs appropriate wrapped post. Example tools/depths are explicitly illustrative only.
+
+#### Two-Sided Machining
+URL: https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/two-sided-machining
+
+Retrieval status: V10 guide page returned empty-content HTTP 500 on both the listed URL and its `/index.html` variant. The job setup manual confirms double-sided job purpose, Z-zero, same-side zero, XY datum/offset and horizontal/vertical flip direction. For safe practice, pair this with a physical registration strategy (pins/fixture), consistent datum, both-side previews and a test fit. This summary is limited to the separately fetched job setup page and V10 RSS tutorials; it is not a verified extraction of the unavailable guide page.
+
+Per-record citations are also embedded in `catalog.jsonl` and the matching step file. V12.5 pages document the matching controls; V10.0 cross-references come from the supplied TOC. AMM has no V10.0 manual topic in that TOC.
+
+### amm-3rd-party-software
+
+V12.5: [Advanced Machining Module](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/advanced-machining-module/index.html).
+
+V10.0: No AMM manual page in supplied V10 TOC.
+
+### amm-cabinet-cut-list-import
+
+V12.5: [Advanced Machining Module](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/advanced-machining-module/index.html).
+
+V10.0: No AMM manual page in supplied V10 TOC.
+
+### amm-cutter-comp
+
+V12.5: [Advanced Machining Module](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/advanced-machining-module/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiProfileMachineForm/index.html).
+
+V10.0: [2D Profile Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiProfileMachineForm/index.html).
+
+### amm-drill-bank
+
+V12.5: [Advanced Machining Module](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/advanced-machining-module/index.html), [Drill Bank Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Drill%20Bank%20Toolpath/index.html).
+
+V10.0: [Drilling Toolpaths](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Drilling%20Toolpath/index.html).
+
+### amm-template
+
+V12.5: [Advanced Machining Module](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/advanced-machining-module/index.html), [Toolpath Templates](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/toolpath-templates/index.html), [Nest Parts](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Nest%20Parts/index.html).
+
+V10.0: [Toolpath Templates](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/toolpath-templates/index.html), [Nest Parts](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Nest%20Parts/index.html).
+
+### how-to-create-2d-toolpaths-on-a-spindle-for-rotary-machining
+
+V12.5: [Job Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Material Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/material-setup-rotary/index.html), [3D Rough Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath/index.html), [Pocketing Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiPocketMachineForm/index.html), [3D Finish Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath/index.html), [Rotary Machining and Wrapping](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/rotary-machining-and-wrapping/index.html).
+
+V10.0: [Job Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Material Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/material-setup-rotary/index.html), [3D Rough Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath/index.html), [Pocketing Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiPocketMachineForm/index.html), [3D Finish Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath/index.html), [Rotary Machining and Wrapping](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/rotary-machining-and-wrapping/index.html).
+
+### how-to-create-a-column
+
+V12.5: [Job Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Clipart Tab](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Clipart%20Tab/index.html), [Dimensions](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Dimensions/index.html), [Component Tree](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/component-tree/index.html), [Component Properties](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Component%20Properties/index.html), [3D Rough Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath/index.html), [3D Finish Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiProfileMachineForm/index.html).
+
+V10.0: [Job Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Clipart Tab](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Clipart%20Tab/index.html), [Dimensions](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Dimensions/index.html), [Component Tree](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/component-tree/index.html), [Component Properties](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Component%20Properties/index.html), [3D Rough Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath/index.html), [3D Finish Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiProfileMachineForm/index.html).
+
+### how-to-create-a-fluted-column
+
+V12.5: [Job Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Wrapped Fluting Layout](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/wrapped-fluting-layout/index.html), [Material Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/material-setup-rotary/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiProfileMachineForm/index.html), [Fluting Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Fluting%20Toolpath/index.html), [Rotary Machining and Wrapping](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/rotary-machining-and-wrapping/index.html).
+
+V10.0: [Job Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Wrapped Fluting Layout](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/wrapped-fluting-layout/index.html), [Material Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/material-setup-rotary/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiProfileMachineForm/index.html), [Fluting Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Fluting%20Toolpath/index.html), [Rotary Machining and Wrapping](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/rotary-machining-and-wrapping/index.html).
+
+### how-to-create-a-rounded-toolpath
+
+V12.5: [Job Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Create Rounding Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/create-rounding-toolpath/index.html), [Material Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/material-setup-rotary/index.html), [Tool Database](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Tool%20Database/index.html), [Save Toolpaths](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Save%20Toolpaths/index.html).
+
+V10.0: [Job Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Create Rounding Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/create-rounding-toolpath/index.html), [Material Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/material-setup-rotary/index.html), [Tool Database](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Tool%20Database/index.html), [Save Toolpaths](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Save%20Toolpaths/index.html).
+
+### how-to-create-a-spiral-column
+
+V12.5: [Job Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Wrapped Spiral Layout](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/wrapped-spiral-layout/index.html), [Material Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/material-setup-rotary/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiProfileMachineForm/index.html), [Rotary Machining and Wrapping](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/rotary-machining-and-wrapping/index.html).
+
+V10.0: [Job Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Wrapped Spiral Layout](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/wrapped-spiral-layout/index.html), [Material Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/material-setup-rotary/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiProfileMachineForm/index.html), [Rotary Machining and Wrapping](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/rotary-machining-and-wrapping/index.html).
+
+### how-to-import-and-unwrap-a-full-3d-model-for-rotary-machining
+
+V12.5: [Job Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Importing a 3D Model into Rotary job](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Orientate%203D%20Model%20Rotary/index.html), [3D Rough Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath/index.html), [3D Finish Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath/index.html), [Save Toolpaths](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Save%20Toolpaths/index.html), [Rotary Machining and Wrapping](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/rotary-machining-and-wrapping/index.html).
+
+V10.0: [Job Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Importing a 3D Model into Rotary job](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Orientate%203D%20Model%20Rotary/index.html), [3D Rough Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath/index.html), [3D Finish Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath/index.html), [Save Toolpaths](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Save%20Toolpaths/index.html), [Rotary Machining and Wrapping](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/rotary-machining-and-wrapping/index.html).
+
+### how-to-model-a-simple-spindle-for-rotary-machining
+
+V12.5: [Job Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Two Rail Sweep](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Two%20Rail%20Sweep/index.html), [3D Toolpath Files](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/3d-toolpath-files/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiProfileMachineForm/index.html), [3D Rough Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath/index.html), [3D Finish Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath/index.html).
+
+V10.0: [Job Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Two Rail Sweep](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Two%20Rail%20Sweep/index.html), [3D Toolpath Files](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/3d-toolpath-files/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiProfileMachineForm/index.html), [3D Rough Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath/index.html), [3D Finish Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath/index.html).
+
+### how-to-use-the-vector-unwrapper-tool
+
+V12.5: [Job Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Vector Unwrapper](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Vector%20Unwrapper/index.html), [Two Rail Sweep](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Two%20Rail%20Sweep/index.html), [Export Model as an STL File](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Export%20Model%20as%20an%20STL%20file/index.html), [Recalculate All Toolpaths](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/recalculate-all-toolpaths/index.html).
+
+V10.0: [Job Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Vector Unwrapper](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Vector%20Unwrapper/index.html), [Two Rail Sweep](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Two%20Rail%20Sweep/index.html), [Export Model as an STL File](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Export%20Model%20as%20an%20STL%20file/index.html), [Recalculate All Toolpaths](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/recalculate-all-toolpaths/index.html).
+
+### import-relief-models-for-rotary-machining
+
+V12.5: [Job Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Importing a 3D Model into Rotary job](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Orientate%203D%20Model%20Rotary/index.html), [Modelling 3D Rotary Projects](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/modelling-3d-rotary-projects/index.html), [3D Rough Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath/index.html), [3D Finish Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiProfileMachineForm/index.html).
+
+V10.0: [Job Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Importing a 3D Model into Rotary job](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Orientate%203D%20Model%20Rotary/index.html), [Modelling 3D Rotary Projects](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/modelling-3d-rotary-projects/index.html), [3D Rough Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath/index.html), [3D Finish Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiProfileMachineForm/index.html).
+
+### introduction-to-wrapped-rotary
+
+V12.5: [Job Setup - Rotary](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Rotary Machining and Wrapping](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/rotary-machining-and-wrapping/index.html), [Pocketing Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiPocketMachineForm/index.html), [V-Carve Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/VCarve%20Toolpath%20Creator/index.html), [Save Toolpaths](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Save%20Toolpaths/index.html).
+
+V10.0: [Job Setup - Rotary](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Rotary/index.html), [Rotary Machining and Wrapping](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/rotary-machining-and-wrapping/index.html), [Pocketing Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiPocketMachineForm/index.html), [V-Carve Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/VCarve%20Toolpath%20Creator/index.html), [Save Toolpaths](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Save%20Toolpaths/index.html).
+
+### introduction-to-two-sided-machining
+
+V12.5: [Job Setup - Double Sided](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Double/index.html), [Two-Sided Machining (manual page not available in V12.5)](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/two-sided-machining/index.html), [Toolpath List](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/toolpath-list/index.html), [Drilling Toolpaths](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Drilling%20Toolpath/index.html).
+
+V10.0: [Job Setup - Double Sided](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Double/index.html), [Two-Sided Machining (manual page not available in V12.5)](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/two-sided-machining/index.html), [Toolpath List](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/toolpath-list/index.html), [Drilling Toolpaths](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Drilling%20Toolpath/index.html).
+
+### how-to-create-a-two-sided-model
+
+V12.5: [Job Setup - Double Sided](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Double/index.html), [Turn and Spin](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Turn%20and%20Spin/index.html), [Create Zero Plane](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Create%20Zero%20Plane/index.html), [Toolpath List](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/toolpath-list/index.html), [Material Setup](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Material%20Setup/index.html), [Drilling Toolpaths](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Drilling%20Toolpath/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/uiProfileMachineForm/index.html).
+
+V10.0: [Job Setup - Double Sided](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Double/index.html), [Turn and Spin](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Turn%20and%20Spin/index.html), [Create Zero Plane](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Create%20Zero%20Plane/index.html), [Toolpath List](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/toolpath-list/index.html), [Material Setup](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Material%20Setup/index.html), [Drilling Toolpaths](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Drilling%20Toolpath/index.html), [2D Profile Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/uiProfileMachineForm/index.html).
+
+### import-a-3d-model-for-two-sided-machining
+
+V12.5: [Job Setup - Double Sided](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Job%20Setup%20Double/index.html), [Import 3D Model into Single or Two Sided Job](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Orientate%203D%20Model%20Flat/index.html), [Material Setup](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Material%20Setup/index.html), [3D Rough Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath/index.html), [3D Finish Toolpath](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath/index.html), [Drilling Toolpaths](https://docs.vectric.com/docs/V12.5/Aspire/ENU/Help/form/Drilling%20Toolpath/index.html).
+
+V10.0: [Job Setup - Double Sided](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Job%20Setup%20Double/index.html), [Import 3D Model into Single or Two Sided Job](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Orientate%203D%20Model%20Flat/index.html), [Material Setup](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Material%20Setup/index.html), [3D Rough Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Rough%20Machining%20Toolpath/index.html), [3D Finish Toolpath](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Finish%20Machining%20Toolpath/index.html), [Drilling Toolpaths](https://docs.vectric.com/docs/V10.0/Aspire/ENU/Help/form/Drilling%20Toolpath/index.html).
+
+## Tutorials in this area (37)
+
+- V12.5 · description · 4:22 · **How to apply Cutter Compensation in Vectric’s Advanced Machining Module** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__amm-cutter-comp.md` · 10.5: not in 10.5
+- V12.5 · description · 13:08 · **How to create 2D Toolpaths on a Spindle for Rotary Machining** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-2d-toolpaths-on-a-spindle-for-rotary-machining.md` · 10.5: same
+- V12.5 · description · 29:29 · **How to Create a Column** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-a-column.md` · 10.5: same
+- V12.5 · description · 10:38 · **How to create a fluted column** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-a-fluted-column.md` · 10.5: same
+- V12.5 · description · 8:22 · **How to create a rounded toolpath** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-a-rounded-toolpath.md` · 10.5: same
+- V12.5 · watched · 14:33 · **How to create a simple two sided project** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-a-two-sided-project.md` · 10.5: same
+- V12.5 · description · 9:02 · **How to create a spiral column** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-a-spiral-column.md` · 10.5: same
+- V12.5 · description · 19:08 · **How to create a Template for Cabinet Import in Vectric’s Advanced Machining Module** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__amm-template.md` · 10.5: not in 10.5
+- V12.5 · description · 25:53 · **How to create your own two sided model** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-create-a-two-sided-model.md` · 10.5: same
+- V12.5 · description · 6:43 · **How to export cabinet files from 3rd party software** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__amm-3rd-party-software.md` · 10.5: not in 10.5
+- V12.5 · description · 29:14 · **How to import a 3D model for two sided machining** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__import-a-3d-model-for-two-sided-machining.md` · 10.5: same
+- V12.5 · description · 23:34 · **How to Import and Unwrap a Full 3D Model for Rotary Machining** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-import-and-unwrap-a-full-3d-model-for-rotary-machining.md` · 10.5: differs
+- V12.5 · description · 14:00 · **How to import relief models for rotary machining** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__import-relief-models-for-rotary-machining.md` · 10.5: differs
+- V12.5 · description · 15:54 · **How to Model a Simple Spindle for Rotary Machining** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-model-a-simple-spindle-for-rotary-machining.md` · 10.5: same
+- V12.5 · watched · 11:22 · **How to use the 3D Finishing Toolpath** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-use-the-3d-finishing-toolpath.md` · 10.5: differs
+- V12.5 · watched · 7:23 · **How to use the 3D Roughing Toolpath** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-use-the-3d-roughing-toolpath.md` · 10.5: differs
+- V12.5 · description · 15:31 · **How to use the cabinet cut list import and cabinet labelling feature Import in Vectric’s Advanced Machining Module** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__amm-cabinet-cut-list-import.md` · 10.5: not in 10.5
+- V12.5 · description · 16:19 · **How to use the Drill Bank Feature in Vectric’s Advanced Machining Module** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__amm-drill-bank.md` · 10.5: not in 10.5
+- V12.5 · description · 25:40 · **How to Use the Vector Unwrapper Tool** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__how-to-use-the-vector-unwrapper-tool.md` · 10.5: same
+- V12.5 · description · 9:17 · **Introduction to two-sided machining** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__introduction-to-two-sided-machining.md` · 10.5: same
+- V12.5 · description · 10:44 · **Introduction to wrapped rotary** → `steps/V12.5/05_3d_two_sided_rotary/V12.5__introduction-to-wrapped-rotary.md` · 10.5: same
+- V10 · transcript · **3D Tiling** → `steps/V10/05_3d_two_sided_rotary/V10__3d-tiling.md` · 10.5: likely same
+- V10 · description · **Con Rod** → `steps/V10/05_3d_two_sided_rotary/V10__con-rod-two-sided.md` · 10.5: likely same
+- V10 · description · **Creating a Column** → `steps/V10/05_3d_two_sided_rotary/V10__creating-a-column-3d.md` · 10.5: likely same
+- V10 · transcript · **Creating a Fluted Column** → `steps/V10/05_3d_two_sided_rotary/V10__creating-a-fluted-column.md` · 10.5: likely same
+- V10 · transcript · **Creating a Rounded Toolpath** → `steps/V10/05_3d_two_sided_rotary/V10__creating-a-rounded-toolpath-3d.md` · 10.5: likely same
+- V10 · description · **Creating a Spiral Column** → `steps/V10/05_3d_two_sided_rotary/V10__creating-a-spiral-column.md` · 10.5: likely same
+- V10 · transcript · **Fleur De Lys** → `steps/V10/05_3d_two_sided_rotary/V10__fleur-de-lys__ifb9bPNLvcM.md` · 10.5: likely same
+- V10 · transcript · **Golf Award** → `steps/V10/05_3d_two_sided_rotary/V10__golf-award__LAfY6kzOlm8.md` · 10.5: likely same
+- V10 · transcript · **Import and Unwrap a Full 3D Model for Rotary** → `steps/V10/05_3d_two_sided_rotary/V10__import-and-unwrap-full-3d-model-3d.md` · 10.5: likely same
+- V10 · description · **Importing Relief Models for Rotary Machining** → `steps/V10/05_3d_two_sided_rotary/V10__importing-relief-models-for-rotary-3d.md` · 10.5: likely same
+- V10 · transcript · **Introduction to Rotary Wrapped Text** → `steps/V10/05_3d_two_sided_rotary/V10__introduction-to-rotary-wrapped-text.md` · 10.5: likely same
+- V10 · transcript · **Introduction to Two Sided Machining** → `steps/V10/05_3d_two_sided_rotary/V10__introduction-to-two-sided-machining.md` · 10.5: likely same
+- V10 · description · **Lioness** → `steps/V10/05_3d_two_sided_rotary/V10__lioness__84mM5NCEgyQ.md` · 10.5: likely same
+- V10 · description · **Magic Beans Coffee Sign** → `steps/V10/05_3d_two_sided_rotary/V10__magic-beans-coffee-sign__BTmeUpfii1c.md` · 10.5: likely same
+- V10 · transcript · **Modeling a Spindle** → `steps/V10/05_3d_two_sided_rotary/V10__modeling-a-spindle-3d.md` · 10.5: likely same
+- V10 · transcript · **Two Sided Marlin** → `steps/V10/05_3d_two_sided_rotary/V10__two-sided-marlin.md` · 10.5: likely same
